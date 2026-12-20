@@ -22,12 +22,19 @@ func stop() -> void:
 
 @onready var _detector: InteractionDetector = $InteractionDetector
 @onready var _state_machine: StateMachine = $StateMachine
+@onready var visual: PlayerVisual = $Visual
 
 func _ready() -> void:
 	EventBus.dialog_requested.connect(_on_dialog_requested)
 	EventBus.dialog_finished.connect(_on_dialog_finished)
 	EventBus.day_ended.connect(_on_day_ended)
 	EventBus.day_started.connect(_on_day_started)
+
+func _process(delta: float) -> void:
+	# O visual só acompanha o estado: andando = Walk; parado, falando ou fim do dia = idle.
+	visual.set_pose(_state_machine.current_state.name == &"Walk", facing)
+	# Com o chinelo arrebentado o passo também fica mais lento (mesmo multiplicador do movimento).
+	visual.tick(delta, GameState.chinelo.speed_multiplier())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _state_machine.current_state.name != &"Interacting":
