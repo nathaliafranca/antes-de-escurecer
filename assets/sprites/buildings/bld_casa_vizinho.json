@@ -1,0 +1,16 @@
+{
+  "canvas": [
+    128,
+    96
+  ],
+  "origin": "bottom_left",
+  "interaction": [],
+  "map_symbol": "v",
+  "door_center_x": 56,
+  "footprint": {
+    "x": 0,
+    "y": 64,
+    "w": 128,
+    "h": 32
+  }
+}
