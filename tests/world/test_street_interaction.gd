@@ -30,7 +30,7 @@ func _go_to_casa() -> void:
 	await wait_physics_frames(3)
 
 func test_objetos_foram_criados_no_mapa():
-	assert_eq(street.get_node("Objects").get_child_count(), 4)
+	assert_eq(street.get_node("Objects").get_child_count(), 6)
 
 func test_perto_da_casa_o_alvo_e_a_casa_e_aparece_o_prompt():
 	await _go_to_casa()

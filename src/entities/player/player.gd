@@ -14,7 +14,7 @@ func read_direction() -> Vector2:
 
 func move(direction: Vector2) -> void:
 	facing = direction
-	velocity = direction * speed
+	velocity = direction * speed * GameState.chinelo.speed_multiplier()
 	move_and_slide()
 
 func stop() -> void:

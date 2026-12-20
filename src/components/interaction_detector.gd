@@ -27,7 +27,7 @@ static func closest(origin: Vector2, candidates: Array[Interactable]) -> Interac
 	return best
 
 func interact() -> bool:
-	if target == null:
+	if target == null or not is_instance_valid(target):
 		return false
 	target.interact(owner)
 	return true
@@ -43,6 +43,12 @@ func _on_area_exited(area: Area2D) -> void:
 		_refresh()
 
 func _refresh() -> void:
+	# objetos removidos (ex.: item pego do chão) saem da lista
+	var alive: Array[Interactable] = []
+	for c in _candidates:
+		if is_instance_valid(c):
+			alive.append(c)
+	_candidates = alive
 	var best := closest(global_position, _candidates)
 	if best != target:
 		target = best

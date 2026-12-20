@@ -41,12 +41,18 @@ func test_letras_minusculas_viram_objetos_sobre_calcada():
 	assert_eq(m.cells[Vector2i(1, 0)], 2, "o tile sob o objeto é calçada")
 	assert_eq(m.errors.size(), 0)
 
-func test_rua_tem_os_quatro_objetos_do_mvp():
+func test_digitos_viram_objetos_sobre_grama():
+	var m := MapLayout.parse("..1..")
+	assert_eq(m.objects.size(), 1)
+	assert_eq(m.objects[0].symbol, "1")
+	assert_eq(m.cells[Vector2i(2, 0)], 0, "o tile sob o objeto é grama")
+
+func test_rua_tem_os_objetos_do_mvp():
 	var m := MapLayout.load_file("res://data/maps/rua_01.txt")
 	var symbols := []
 	for o in m.objects:
 		symbols.append(o.symbol)
 	symbols.sort()
-	assert_eq(symbols, ["c", "m", "o", "v"])
+	assert_eq(symbols, ["1", "c", "e", "m", "o", "v"])
 
 const TILE := MapLayout.TILE_SIZE

@@ -9,6 +9,8 @@ const OBJECT_DATA: Array[InteractableData] = [
 	preload("res://data/interactables/mercearia.tres"),
 	preload("res://data/interactables/vizinho.tres"),
 	preload("res://data/interactables/orelhao.tres"),
+	preload("res://data/interactables/cadeira.tres"),
+	preload("res://data/interactables/prego_chao.tres"),
 ]
 
 @export_file("*.txt") var layout_path: String = "res://data/maps/rua_01.txt"

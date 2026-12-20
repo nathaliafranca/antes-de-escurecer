@@ -34,3 +34,6 @@ Sobe de 320x180 para 480x270 (tiles 16x16) para comportar cenário mais denso. M
 
 ## 011 — M4: relógio, paciência e inventário
 Lógica pura em `ClockModel`, `PatienceModel`, `Inventory`; estado global em autoloads `GameClock` e `GameState`; números em `data/config/balance.tres`. **Valores PROVISÓRIOS aguardando aprovação** (regra de negócio, ver decisão 004): dia 8h→19h em 420 s reais; paciência 0–100 começando em 100, caindo 5 por hora de jogo; barra amarela abaixo de 50 e vermelha abaixo de 25; inventário com 6 espaços. O relógio pausa durante diálogos. O dia termina às 19h ou com paciência zero; o fim de dia completo fica para o M6.
+
+## 012 — M5: missão do chinelo
+Regras puras em `ChineloQuest` (idle → broken → fixed), narração em `ChineloQuestController`, estado em `GameState.chinelo`. Pegar itens do chão é genérico (`InteractableData.give_item`). Mapa: dígito = objeto sobre grama. A cadeira de plástico (calçada) é onde se conserta. **Valores PROVISÓRIOS aguardando aprovação** (regra de negócio): chinelo arrebenta após 20 s andando (não há atividades ainda para ser o gatilho real) e a velocidade cai para 60% (40% mais lento). Em `data/config/balance.tres`.

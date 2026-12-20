@@ -12,3 +12,5 @@ extends Resource
 ## Retângulo do visual provisório, relativo ao centro do tile marcado no mapa.
 @export var visual_rect: Rect2 = Rect2(-6, -12, 12, 16)
 @export var color: Color = Color.WHITE
+## Se não vazio, interagir coloca este item no inventário e remove o objeto do mapa.
+@export var give_item: StringName = &""

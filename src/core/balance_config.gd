@@ -20,3 +20,9 @@ extends Resource
 
 @export_group("Inventário")
 @export var inventory_capacity: int = 6
+
+@export_group("Missão do chinelo")
+## Segundos andando até o chinelo arrebentar (provisório: não há atividades ainda).
+@export var chinelo_break_after_walk_seconds: float = 20.0
+## Multiplicador da velocidade com o chinelo arrebentado (0.6 = 40% mais lento).
+@export var chinelo_broken_speed_multiplier: float = 0.6

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InteractableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/components/interactable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_symbol = "1"
+id = &"prego_chao"
+prompt = "Pegar o prego"
+lines = PackedStringArray("Você achou um prego enferrujado no meio do mato.")
+visual_rect = Rect2(-4, -2, 8, 4)
+color = Color(0.75, 0.75, 0.8, 1)
+give_item = &"prego"

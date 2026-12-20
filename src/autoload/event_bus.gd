@@ -13,3 +13,8 @@ signal interaction_target_changed(target: Interactable)
 signal time_changed(minutes: int)
 ## O dia acabou. `reason`: &"sunset" (escureceu) ou &"patience" (a mãe perdeu a paciência).
 signal day_ended(reason: StringName)
+
+## O jogador andou (a cada quadro de física). Usado para contar o desgaste do chinelo.
+signal player_walked(seconds: float)
+## O jogador interagiu com um objeto. `id` é o id do InteractableData.
+signal interaction_performed(id: StringName)

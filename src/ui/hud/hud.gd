@@ -11,6 +11,7 @@ const COLOR_LOW := Color(0.9, 0.3, 0.3)
 @onready var clock_label: Label = $Clock
 @onready var patience_bar: ProgressBar = $PatienceBox/Bar
 @onready var inventory_bar: HBoxContainer = $InventoryBar
+@onready var quest_label: Label = $QuestLabel
 
 var _target: Interactable
 var _dialog_open := false
@@ -22,10 +23,13 @@ func _ready() -> void:
 	EventBus.time_changed.connect(_on_time_changed)
 	GameState.patience.changed.connect(_on_patience_changed)
 	GameState.inventory.changed.connect(_rebuild_inventory)
+	GameState.inventory.changed.connect(_update_quest)
+	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
 	patience_bar.max_value = GameState.patience.max_value
 	_on_time_changed(GameClock.model.whole_minutes())
 	_on_patience_changed(GameState.patience.value, 0.0, &"")
 	_rebuild_inventory()
+	_update_quest()
 	_update_prompt()
 
 func _on_target_changed(target: Interactable) -> void:
@@ -41,6 +45,14 @@ func _update_prompt() -> void:
 	prompt.visible = show_prompt
 	if show_prompt:
 		prompt.text = "E: %s" % _target.get_prompt()
+
+func _update_quest() -> void:
+	var quest := GameState.chinelo
+	quest_label.visible = quest.state == ChineloQuest.BROKEN
+	if quest_label.visible:
+		quest_label.text = "Chinelo arrebentado!\n" + (
+			"Consertar na cadeira" if GameState.inventory.has(ChineloQuest.NAIL)
+			else "Achar um prego")
 
 func _on_time_changed(minutes: int) -> void:
 	clock_label.text = ClockModel.format_minutes(minutes)

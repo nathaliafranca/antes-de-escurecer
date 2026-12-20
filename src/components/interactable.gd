@@ -21,5 +21,18 @@ func get_prompt() -> String:
 
 func interact(by: Node) -> void:
 	interacted.emit(by)
-	if data and not data.lines.is_empty():
-		EventBus.dialog_requested.emit(data.lines)
+	if data == null:
+		return
+	EventBus.interaction_performed.emit(data.id)
+	if data.give_item != &"":
+		if GameState.inventory.add(data.give_item):
+			_say(data.lines)
+			queue_free()
+		else:
+			_say(PackedStringArray(["Seu bolso está cheio."]))
+		return
+	_say(data.lines)
+
+func _say(lines: PackedStringArray) -> void:
+	if not lines.is_empty():
+		EventBus.dialog_requested.emit(lines)

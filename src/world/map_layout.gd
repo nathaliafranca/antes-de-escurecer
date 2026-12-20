@@ -4,6 +4,7 @@ extends RefCounted
 ## Legenda: . grama  = rua  - calçada  # construção (sólida)  T árvore (sólida)
 ##          P ponto de início do jogador (calçada)
 ##          a-z letra minúscula = objeto interagível sobre a calçada (ver data/interactables)
+##          0-9 dígito = objeto interagível sobre a grama
 
 const TILE_SIZE := 16
 const TILES := {".": 0, "=": 1, "-": 2, "#": 3, "T": 4, "P": 2}
@@ -22,6 +23,10 @@ static func parse(text: String) -> MapLayout:
 		layout.size.x = maxi(layout.size.x, line.length())
 		for x in line.length():
 			var ch := line[x]
+			if ch >= "0" and ch <= "9":
+				layout.cells[Vector2i(x, y)] = TILES["."]
+				layout.objects.append({"symbol": ch, "cell": Vector2i(x, y)})
+				continue
 			if ch >= "a" and ch <= "z":
 				layout.cells[Vector2i(x, y)] = TILES["-"]
 				layout.objects.append({"symbol": ch, "cell": Vector2i(x, y)})
