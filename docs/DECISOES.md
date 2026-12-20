@@ -19,3 +19,6 @@ Godot 4.8 (winget) e GUT 9.6.1 (em addons/gut). Renderer Compatibility.
 
 ## 006 — Movimento em 4 direções
 Na diagonal o personagem mantém o eixo anterior (padrão: vertical, pois começa virado para baixo). Evita zigue-zague entre eixos. Lógica pura em `MovementRules`.
+
+## 007 — Mapa em texto
+A rua é definida em `data/maps/rua_01.txt` (1 caractere = 1 tile) e montada por `Street` via `MapLayout` (lógica pura, testável). Tileset provisório gerado em `assets/placeholder/`. Trocar para pintura no editor do Godot fica para quando houver arte final.
