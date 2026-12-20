@@ -28,11 +28,11 @@ func test_camera_limitada_ao_tamanho_do_mapa():
 	assert_eq(cam.limit_bottom, layout.pixel_size().y)
 
 func test_construcao_bloqueia_o_jogador():
-	# o spawn fica na calçada logo abaixo de uma construção (linhas 2-5)
-	player.position = Vector2(8 * 16 + 8, 6 * 16 + 8)
+	# calçada (linha 9) logo abaixo de uma construção (linhas 3-8)
+	player.position = Vector2(8 * 16 + 8, 9 * 16 + 8)
 	Input.action_press("move_up")
 	await wait_physics_frames(60)
-	assert_gt(player.position.y, 5 * 16.0 + 16.0 - 1.0, "não entrou na construção")
+	assert_gt(player.position.y, 9 * 16.0 - 1.0, "não entrou na construção")
 
 func test_borda_de_arvores_prende_o_jogador_no_mapa():
 	player.speed = 300.0

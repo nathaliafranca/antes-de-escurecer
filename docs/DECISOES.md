@@ -22,3 +22,6 @@ Na diagonal o personagem mantém o eixo anterior (padrão: vertical, pois começ
 
 ## 007 — Mapa em texto
 A rua é definida em `data/maps/rua_01.txt` (1 caractere = 1 tile) e montada por `Street` via `MapLayout` (lógica pura, testável). Tileset provisório gerado em `assets/placeholder/`. Trocar para pintura no editor do Godot fica para quando houver arte final.
+
+## 008 — Resolução 480x270
+Sobe de 320x180 para 480x270 (tiles 16x16) para comportar cenário mais denso. Mapa ampliado para 48x24 tiles. Lista de assets e direção de arte em `docs/ASSETS.md`.

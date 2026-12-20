@@ -25,7 +25,12 @@ func test_caractere_desconhecido_gera_erro():
 func test_mapa_da_rua_e_valido():
 	var m := MapLayout.load_file("res://data/maps/rua_01.txt")
 	assert_eq(m.errors.size(), 0)
-	assert_gt(m.size.x * TILE, 320, "mapa maior que a tela, para a câmera ter o que mostrar")
+	var view := Vector2i(
+		ProjectSettings.get_setting("display/window/size/viewport_width"),
+		ProjectSettings.get_setting("display/window/size/viewport_height"))
+	assert_eq(view, Vector2i(480, 270), "resolução base do jogo")
+	assert_gt(m.size.x * TILE, view.x, "mapa mais largo que a tela")
+	assert_gt(m.size.y * TILE, view.y, "mapa mais alto que a tela (senão a câmera desalinha)")
 	assert_ne(m.spawn, Vector2i.ZERO)
 
 const TILE := MapLayout.TILE_SIZE

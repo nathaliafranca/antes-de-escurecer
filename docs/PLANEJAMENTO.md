@@ -181,7 +181,7 @@ Cada marco termina com algo **jogável ou verificável**.
 |---|---|---|
 | D1 | Versão do Godot | Última **4.x estável** (confirme se já tem instalado) |
 | D2 | Framework de testes | **GUT** (maduro, boa documentação) vs. gdUnit4 |
-| D3 | Tamanho de tile / resolução | **16×16**, viewport 320×180 escalado (look pixel art clássico, fácil de produzir) |
+| D3 | Tamanho de tile / resolução | **16×16**, viewport 480×270 escalado (look pixel art clássico, fácil de produzir) |
 | D4 | Idioma do código | Código/identificadores em **inglês**, textos do jogo em **pt-BR** com chaves de tradução desde o início |
 | D5 | Assets provisórios | Formas coloridas feitas por mim no início; depois pack **CC0** (ex.: Kenney), checando licença |
 | D6 | Duração de um dia | Proposta: 1 dia ≈ **8–10 min reais** (de 8h a 19h do jogo) |
