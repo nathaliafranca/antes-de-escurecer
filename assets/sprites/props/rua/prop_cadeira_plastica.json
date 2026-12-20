@@ -1,0 +1,15 @@
+{
+  "canvas": [
+    16,
+    22
+  ],
+  "origin": "bottom_center",
+  "interaction": [],
+  "map_symbol": "e",
+  "footprint": {
+    "x": 2,
+    "y": 16,
+    "w": 12,
+    "h": 6
+  }
+}

@@ -1,0 +1,841 @@
+{
+  "map": "rua_01",
+  "tile_size": 16,
+  "canvas": [
+    768,
+    384
+  ],
+  "spawn": [
+    168,
+    152
+  ],
+  "files": {
+    "bld_casa_familia": "assets/sprites/buildings/bld_casa_familia.png",
+    "bld_mercearia": "assets/sprites/buildings/bld_mercearia.png",
+    "bld_casa_vizinho": "assets/sprites/buildings/bld_casa_vizinho.png",
+    "prop_caixa_agua": "assets/sprites/props/rua/prop_caixa_agua.png",
+    "prop_antena_tv": "assets/sprites/props/rua/prop_antena_tv.png",
+    "prop_orelhao": "assets/sprites/props/rua/prop_orelhao.png",
+    "prop_cadeira_plastica": "assets/sprites/props/rua/prop_cadeira_plastica.png",
+    "prop_lixeira": "assets/sprites/props/rua/prop_lixeira.png",
+    "prop_prego_chao": "assets/sprites/props/rua/prop_prego_chao.png",
+    "prop_poste_concreto": "assets/sprites/props/rua/prop_poste_concreto.png",
+    "prop_fios_208": "assets/sprites/props/rua/prop_fios_208.png",
+    "prop_fios_272": "assets/sprites/props/rua/prop_fios_272.png",
+    "prop_pipa_sol": "assets/sprites/props/rua/prop_pipa_sol.png",
+    "prop_pipa_azul": "assets/sprites/props/rua/prop_pipa_azul.png",
+    "veg_arvore_grande": "assets/sprites/vegetation/veg_arvore_grande.png",
+    "veg_arvore_grande_overhead": "assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+    "veg_goiabeira": "assets/sprites/vegetation/veg_goiabeira.png",
+    "veg_goiabeira_overhead": "assets/sprites/vegetation/veg_goiabeira_overhead.png",
+    "fx_shadow_s": "assets/fx/fx_shadow_s.png",
+    "fx_shadow_m": "assets/fx/fx_shadow_m.png",
+    "fx_shadow_l": "assets/fx/fx_shadow_l.png",
+    "veg_margaridas": "assets/sprites/vegetation/veg_margaridas.png",
+    "veg_hibisco": "assets/sprites/vegetation/veg_hibisco.png",
+    "prop_muro_tijolo": "assets/sprites/props/rua/prop_muro_tijolo.png",
+    "prop_varal": "assets/sprites/props/rua/prop_varal.png",
+    "prop_bola_rua": "assets/sprites/props/rua/prop_bola_rua.png",
+    "prop_bicicleta": "assets/sprites/props/rua/prop_bicicleta.png",
+    "veg_capim": "assets/sprites/vegetation/veg_capim.png",
+    "prop_terra_batida": "assets/sprites/props/rua/prop_terra_batida.png"
+  },
+  "objects": [
+    {
+      "asset": "bld_casa_familia",
+      "base": [
+        64,
+        144
+      ],
+      "layer": "entities",
+      "symbol": "c",
+      "interaction_center": [
+        136,
+        152
+      ],
+      "replace": "placeholder_predio"
+    },
+    {
+      "asset": "bld_mercearia",
+      "base": [
+        304,
+        144
+      ],
+      "layer": "entities",
+      "symbol": "m",
+      "interaction_center": [
+        392,
+        152
+      ],
+      "replace": "placeholder_predio"
+    },
+    {
+      "asset": "bld_casa_vizinho",
+      "base": [
+        576,
+        144
+      ],
+      "layer": "entities",
+      "symbol": "v",
+      "interaction_center": [
+        632,
+        152
+      ],
+      "replace": "placeholder_predio"
+    },
+    {
+      "asset": "prop_caixa_agua",
+      "base": [
+        190,
+        56
+      ],
+      "layer": "roof"
+    },
+    {
+      "asset": "prop_antena_tv",
+      "base": [
+        94,
+        58
+      ],
+      "layer": "roof"
+    },
+    {
+      "asset": "prop_antena_tv",
+      "base": [
+        667,
+        57
+      ],
+      "layer": "roof"
+    },
+    {
+      "asset": "prop_orelhao",
+      "base": [
+        264,
+        150
+      ],
+      "layer": "entities",
+      "symbol": "o",
+      "interaction_center": [
+        264,
+        152
+      ]
+    },
+    {
+      "asset": "prop_cadeira_plastica",
+      "base": [
+        88,
+        149
+      ],
+      "layer": "entities",
+      "symbol": "e",
+      "interaction_center": [
+        88,
+        152
+      ]
+    },
+    {
+      "asset": "prop_lixeira",
+      "base": [
+        200,
+        239
+      ],
+      "layer": "entities",
+      "symbol": "l",
+      "interaction_center": [
+        200,
+        232
+      ]
+    },
+    {
+      "asset": "prop_prego_chao",
+      "base": [
+        584,
+        320
+      ],
+      "layer": "entities",
+      "symbol": "1",
+      "interaction_center": [
+        584,
+        312
+      ],
+      "hide_on_pickup": true
+    },
+    {
+      "asset": "prop_poste_concreto",
+      "base": [
+        32,
+        132
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_poste_concreto",
+      "base": [
+        240,
+        132
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_poste_concreto",
+      "base": [
+        512,
+        132
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_poste_concreto",
+      "base": [
+        720,
+        132
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_fios_208",
+      "base": [
+        136,
+        76
+      ],
+      "layer": "overhead"
+    },
+    {
+      "asset": "prop_fios_272",
+      "base": [
+        376,
+        76
+      ],
+      "layer": "overhead"
+    },
+    {
+      "asset": "prop_fios_208",
+      "base": [
+        616,
+        76
+      ],
+      "layer": "overhead"
+    },
+    {
+      "asset": "prop_pipa_sol",
+      "base": [
+        221,
+        86
+      ],
+      "layer": "overhead"
+    },
+    {
+      "asset": "prop_pipa_azul",
+      "base": [
+        536,
+        88
+      ],
+      "layer": "overhead"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        24,
+        136
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        294,
+        139
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        530,
+        140
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        737,
+        143
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        337,
+        259
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        150,
+        290
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        665,
+        327
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        209,
+        347
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        302,
+        306
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_hibisco",
+      "base": [
+        47,
+        340
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        55,
+        116
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        254,
+        107
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        277,
+        137
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        684,
+        127
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        734,
+        131
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        311,
+        245
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        152,
+        268
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        220,
+        292
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        466,
+        311
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        657,
+        284
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        409,
+        351
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        70,
+        35
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        445,
+        33
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        44,
+        352
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        473,
+        250
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        52,
+        266
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_margaridas",
+      "base": [
+        566,
+        355
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_muro_tijolo",
+      "base": [
+        40,
+        111
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_muro_tijolo",
+      "base": [
+        266,
+        111
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_muro_tijolo",
+      "base": [
+        548,
+        111
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_varal",
+      "base": [
+        380,
+        348
+      ],
+      "layer": "entities",
+      "supports": [
+        [
+          345,
+          344,
+          3,
+          4
+        ],
+        [
+          412,
+          344,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "asset": "prop_bola_rua",
+      "base": [
+        284,
+        266
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "prop_bicicleta",
+      "base": [
+        551,
+        118
+      ],
+      "layer": "entities"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        58,
+        83
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        263,
+        94
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        510,
+        34
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        597,
+        30
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        265,
+        40
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        544,
+        32
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        158,
+        39
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        230,
+        334
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        90,
+        306
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        431,
+        283
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        658,
+        256
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        594,
+        359
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        542,
+        334
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        503,
+        298
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        304,
+        343
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        64,
+        362
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_capim",
+      "base": [
+        32,
+        47
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        270,
+        280
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        307,
+        278
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        569,
+        334
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        613,
+        326
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        513,
+        267
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "prop_terra_batida",
+      "base": [
+        419,
+        353
+      ],
+      "layer": "ground"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        312,
+        48
+      ],
+      "layer": "entities",
+      "cell": [
+        19,
+        2
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        520,
+        48
+      ],
+      "layer": "entities",
+      "cell": [
+        32,
+        2
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        56,
+        256
+      ],
+      "layer": "entities",
+      "cell": [
+        3,
+        15
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        392,
+        272
+      ],
+      "layer": "entities",
+      "cell": [
+        24,
+        16
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        104,
+        288
+      ],
+      "layer": "entities",
+      "cell": [
+        6,
+        17
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_arvore_grande",
+      "base": [
+        664,
+        288
+      ],
+      "layer": "entities",
+      "cell": [
+        41,
+        17
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_arvore_grande",
+      "base": [
+        248,
+        304
+      ],
+      "layer": "entities",
+      "cell": [
+        15,
+        18
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_goiabeira",
+      "base": [
+        712,
+        320
+      ],
+      "layer": "entities",
+      "cell": [
+        44,
+        19
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_arvore_grande",
+      "base": [
+        536,
+        336
+      ],
+      "layer": "entities",
+      "cell": [
+        33,
+        20
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_arvore_grande",
+      "base": [
+        168,
+        352
+      ],
+      "layer": "entities",
+      "cell": [
+        10,
+        21
+      ],
+      "replace": "placeholder_arvore"
+    },
+    {
+      "asset": "veg_arvore_grande",
+      "base": [
+        456,
+        352
+      ],
+      "layer": "entities",
+      "cell": [
+        28,
+        21
+      ],
+      "replace": "placeholder_arvore"
+    }
+  ]
+}

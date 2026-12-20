@@ -127,6 +127,7 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
+| `bld_*`, `props/rua/`, `veg_*`, `fx_shadow_*`, `art_source/rua_nivel_1/` | Codex (IA), pixel art original por código | do projeto | estudos próprios dos PRs #2 e #3 (referências PixelLab) | 29 PNGs, metadados e mapa de montagem | 2026-12-20 |
 
 ## 5. Estratégia de arte
 
