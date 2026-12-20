@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="1"]
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(32, 32)
+
+[node name="TestWorld" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(80, 90)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(200, 90)
+
+[node name="Visual" type="ColorRect" parent="Wall"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.4, 0.4, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("wall")

@@ -16,3 +16,6 @@ Valores da paciência da mãe (e demais atributos) só são definidos na impleme
 
 ## 005 — Versões
 Godot 4.8 (winget) e GUT 9.6.1 (em addons/gut). Renderer Compatibility.
+
+## 006 — Movimento em 4 direções
+Na diagonal o personagem mantém o eixo anterior (padrão: vertical, pois começa virado para baixo). Evita zigue-zague entre eixos. Lógica pura em `MovementRules`.
