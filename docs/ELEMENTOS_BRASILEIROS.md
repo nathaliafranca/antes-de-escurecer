@@ -16,6 +16,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 1. Roupas (camisetas)
 
+🟦 [Jogador base com roupa Sol](../art_source/jogador/previa.png) · Camiseta amarela com faixa creme, bermuda verde-azulada e chinelo vermelho. Arte inicial fora da contagem de itens temáticos. Aguarda revisão e integração.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | Camisas dos maiores clubes brasileiros (lista a definir abaixo) | roupa | P2 | Opções de roupa na criação de personagem; amigos torcem para times diferentes (rivalidade no campinho?) |
@@ -89,5 +91,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | | | | |
 
 ## 7. Painel (conte quantos faltam)
+
+**Referência de arte** · 🟦 [Paleta Entardecer](../art_source/palette/entardecer.png) · 48 cores, aguardando aprovação. Fora da contagem de elementos do cenário.
 
 Atualize quando quiser: **total** 24 · ⬜ 24 · 🟨 0 · 🟦 0 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
