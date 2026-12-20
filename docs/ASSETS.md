@@ -122,6 +122,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 ## 4. Registro de licenças (obrigatório)
 
+**Interior da casa com mãe e avó** · 2026-12-20 · `tileset_interior_casa`, `props/interior_casa`, `npc_mae_idle`, `npc_avo_idle` e `art_source/interior_casa`. Codex + IA, desenho original com referência [PixelLab](https://www.pixellab.ai/) Pro Flash 407708bd-b26f-5fcd-8e43-176a552d4a9a e jogador do PR #2. Licença do projeto para o desenho. Conferir termos das referências antes da publicação.
+
 Todo asset de terceiros entra aqui **antes** de ser usado.
 
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
