@@ -1,0 +1,5 @@
+#!/bin/sh
+# Bloqueia mensagem de commit com termos proibidos.
+. "$(dirname "$0")/_guard.sh"
+cat "$1" | guard_check_text "a mensagem do commit" || exit 1
+exit 0

@@ -5,6 +5,13 @@ Projeto: **Antes de Escurecer**, cozy RPG 2D top-down em pixel art, interior do 
 ## Seu papel
 Direção e produção de arte (com PixelLab): personagens e animações, cenários, construções, tilesets, vegetação, itens, props, UI visual, e **validação dos assets**. A engenharia (código, mecânicas, integração no Godot) é do Claude Code. Leia `docs/COLABORACAO.md` e `docs/ART_GUIDELINES.md` antes de começar.
 
+## REGRA ABSOLUTA: identidade e privacidade
+**Nada pode subir com e-mail corporativo ou de trabalho da autora**: nem como autor/committer de commit, nem em mensagem de commit, arquivo, descrição de PR, issue ou imagem. Use **somente o e-mail pessoal da conta do GitHub dela**.
+- Antes do primeiro commit em qualquer clone ou worktree, rode `sh tools/setup-git-guard.sh <email-pessoal-do-github> "<nome>" "<termos-proibidos>"` (peça à autora o e-mail e os termos; eles ficam só na config local, **nunca** em arquivo do repositório) e confira `git config user.email`.
+- Os hooks em `tools/git-hooks/` bloqueiam commit e push fora da regra. **Nunca use `--no-verify`** nem desative `core.hooksPath`.
+- Se o `git config user.email` mostrar algo que não seja o pessoal, **pare e avise a autora**.
+- Não escreva nomes de empresas, e-mails ou dados de trabalho dela no repositório.
+
 ## Regras
 - **O contrato de arte é `docs/ART_GUIDELINES.md`**: tile 16×16, resolução 480×270, frame de criança 24×32 (adulto 24×40), âncora no centro-base (personagens/props) ou canto inferior esquerdo (construções), 4 direções na ordem baixo/esquerda/direita/cima, 4 quadros de andar, alpha só 0 ou 255, cores-chave para troca de paleta, nomes `categoria_nome_variante_animacao.png`. **Não mude o contrato sozinho**: proponha à autora.
 - Você é dono de `assets/` (exceto `placeholder/`) e `art_source/`. **Não edite** `src/`, `data/`, `tests/`, `project.godot`, `export_presets.cfg`, `.github/`, `tools/`. Precisa de algo no código? Escreva um "Pedido de integração" na descrição do PR (formato em `docs/COLABORACAO.md`).

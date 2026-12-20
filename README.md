@@ -13,6 +13,10 @@ Dois reais no bolso, uma tarde livre e a mãe prestes a chamar.
 - Contrato de arte: [docs/ART_GUIDELINES.md](docs/ART_GUIDELINES.md)
 - Elementos brasileiros (lista de acompanhamento): [docs/ELEMENTOS_BRASILEIROS.md](docs/ELEMENTOS_BRASILEIROS.md)
 
+## Antes de commitar (regra absoluta)
+
+Só com o e-mail pessoal do GitHub. Em cada clone: `sh tools/setup-git-guard.sh <email-pessoal> "<nome>" "<termos-proibidos>"`. Detalhes em [docs/COLABORACAO.md](docs/COLABORACAO.md) (seção 8).
+
 ## Rodar os testes
 
 ```

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bloqueia commit com identidade errada ou com termos proibidos nas linhas adicionadas.
+. "$(dirname "$0")/_guard.sh"
+ALLOWED=$(guard_allowed) || exit 1
+guard_check_email "o autor" "$(git var GIT_AUTHOR_IDENT | sed -n 's/.*<\(.*\)>.*/\1/p')"
+guard_check_email "o committer" "$(git var GIT_COMMITTER_IDENT | sed -n 's/.*<\(.*\)>.*/\1/p')"
+git diff --cached -U0 | grep '^+' | grep -v '^+++' | guard_check_text "o conteúdo do commit" || exit 1
+exit 0

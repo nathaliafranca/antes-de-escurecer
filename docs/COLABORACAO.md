@@ -48,6 +48,7 @@ Trabalhando em paralelo na mesma máquina: use pastas separadas com `git worktre
 - [ ] Arquivo editável em `art_source/`
 - [ ] Linha no registro de licenças do `ASSETS.md`, **com a origem** (feito à mão, gerado com PixelLab/IA, pack CC0 com URL)
 - [ ] Item marcado no `ELEMENTOS_BRASILEIROS.md`, se for o caso
+- [ ] Commits com o e-mail pessoal (ver seção 8)
 - [ ] `python tools/validate_assets.py` sem erros
 
 **Integração (Claude):** ao receber um pacote que passa no validador, o Claude liga a arte no Godot (cenas, colisão, y-sort, importação), roda os testes e abre o PR de integração. O que o código precisa mudar está na seção 12 do `ART_GUIDELINES.md`.
@@ -86,7 +87,21 @@ python tools/validate_assets.py assets/sprites/buildings    # só uma pasta
 python -m unittest discover -s tools -v
 ```
 
-## 8. O que exige aprovação da autora
+## 8. Regra absoluta: identidade e privacidade
+
+**Nada pode subir com e-mail corporativo ou de trabalho da autora**, em nenhum lugar (autor/committer, mensagem de commit, arquivos, descrição de PR, issues, imagens). Só o e-mail pessoal da conta do GitHub dela.
+
+Como é garantido:
+1. **Por clone/worktree:** `sh tools/setup-git-guard.sh <email-pessoal> "<nome>" "<termos-proibidos>"` fixa a identidade, guarda a lista de e-mails e termos proibidos **só na config local** (`.git/config`, nada vai para o repositório) e ativa `core.hooksPath=tools/git-hooks`.
+2. **`pre-commit`**: bloqueia se autor/committer não forem e-mails pessoais permitidos ou se as linhas adicionadas tiverem termo proibido.
+3. **`commit-msg`**: bloqueia termo proibido na mensagem.
+4. **`pre-push`**: confere todos os commits que seriam enviados (autor, committer, mensagem e conteúdo). É a última barreira (cobre rebase e cherry-pick).
+5. **Nunca** `--no-verify`; nunca desativar os hooks. Se a identidade estiver errada, pare e avise a autora.
+6. A configuração do Git global desta máquina pode ter o e-mail de trabalho: **não confie nela**; confira `git config user.email` em cada clone.
+
+Os hooks valem só nos clones onde o setup foi rodado. Em um clone novo (por exemplo o do Codex), rodar o setup é o **primeiro passo**.
+
+## 9. O que exige aprovação da autora
 
 - Qualquer número de regra de negócio (paciência, tempos, velocidades, etc.).
 - Mudança no contrato de arte (`ART_GUIDELINES.md`): tamanho de tile/frame, âncoras, ordem de camadas, paleta.

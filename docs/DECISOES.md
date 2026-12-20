@@ -46,3 +46,6 @@ Export templates do Godot 4.8 instalados (Web e Windows). O filtro de inclusão 
 
 ## 015 — Colaboração entre agentes
 Divisão: Codex + PixelLab produzem a arte; Claude Code faz engenharia e integração; a autora decide e faz o merge. Regras em `docs/COLABORACAO.md`, `CLAUDE.md` e `AGENTS.md`; validador de assets em `tools/validate_assets.py`; CI em `.github/workflows/ci.yml` (ainda não executado no GitHub).
+
+## 016 — Regra absoluta de identidade
+Nada sobe com e-mail corporativo/de trabalho. Hooks versionados em `tools/git-hooks/` (pre-commit, commit-msg, pre-push) + `tools/setup-git-guard.sh`; e-mails e termos proibidos ficam só na config local de cada clone. Regra também em `AGENTS.md`, `CLAUDE.md` e `docs/COLABORACAO.md` (sem nomes de empresa nem e-mails).
