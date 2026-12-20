@@ -10,6 +10,8 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 [autoload]
 
 EventBus="*res://src/autoload/event_bus.gd"
+GameClock="*res://src/autoload/game_clock.gd"
+GameState="*res://src/autoload/game_state.gd"
 
 [display]
 

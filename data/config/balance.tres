@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BalanceConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/balance_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+day_start_hour = 8
+day_end_hour = 19
+real_seconds_per_day = 420.0
+patience_max = 100.0
+patience_start = 100.0
+patience_decay_per_game_hour = 5.0
+patience_low_threshold = 25.0
+patience_warn_threshold = 50.0
+inventory_capacity = 6

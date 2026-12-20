@@ -36,4 +36,6 @@ func _on_dialog_requested(_lines: PackedStringArray) -> void:
 	_state_machine.transition_to(&"Interacting")
 
 func _on_dialog_finished() -> void:
+	if GameClock.day_over:
+		return  # o dia acabou: continua parado (o fim de dia completo vem no M6)
 	_state_machine.transition_to(&"Idle")

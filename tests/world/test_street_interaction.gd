@@ -83,3 +83,25 @@ func test_afastar_limpa_o_alvo():
 	await wait_physics_frames(3)
 	var detector: InteractionDetector = player.get_node("InteractionDetector")
 	assert_null(detector.target)
+
+func test_hud_mostra_relogio_paciencia_e_espacos_do_inventario():
+	assert_eq(street.get_node("HUD/Clock").text, "08:00")
+	assert_eq(street.get_node("HUD/PatienceBox/Bar").value, GameState.patience.max_value)
+	assert_eq(street.get_node("HUD/InventoryBar").get_child_count(), GameState.inventory.capacity)
+
+func test_hud_acompanha_o_tempo_e_a_paciencia():
+	GameClock.tick(100.0)
+	await wait_physics_frames(1)
+	assert_ne(street.get_node("HUD/Clock").text, "08:00")
+	assert_lt(street.get_node("HUD/PatienceBox/Bar").value, GameState.patience.max_value)
+
+func test_fim_do_dia_abre_dialogo_e_mantem_o_jogador_parado():
+	GameClock.tick(1000.0)
+	await wait_physics_frames(2)
+	var box: DialogBox = street.get_node("DialogBox")
+	assert_true(box.visible)
+	assert_eq(_state(), &"Interacting")
+	await _press_interact()   # fala 2
+	await _press_interact()   # fecha
+	assert_false(box.visible)
+	assert_eq(_state(), &"Interacting", "dia acabou: segue parado")

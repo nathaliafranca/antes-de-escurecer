@@ -1,0 +1,14 @@
+class_name ItemDB
+extends RefCounted
+## Consulta de itens por id. Lista explícita (e não DirAccess) para funcionar em build web.
+
+const ALL: Array[ItemData] = [
+	preload("res://data/items/prego.tres"),
+	preload("res://data/items/cartao_telefonico.tres"),
+]
+
+static func find(item_id: StringName) -> ItemData:
+	for item in ALL:
+		if item.id == item_id:
+			return item
+	return null

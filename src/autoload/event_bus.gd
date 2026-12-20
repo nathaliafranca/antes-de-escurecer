@@ -8,3 +8,8 @@ signal dialog_requested(lines: PackedStringArray)
 signal dialog_finished
 ## O objeto interagível mais próximo do jogador mudou (null = nenhum).
 signal interaction_target_changed(target: Interactable)
+
+## O relógio do jogo mudou de minuto. `minutes` = minutos desde 00:00.
+signal time_changed(minutes: int)
+## O dia acabou. `reason`: &"sunset" (escureceu) ou &"patience" (a mãe perdeu a paciência).
+signal day_ended(reason: StringName)

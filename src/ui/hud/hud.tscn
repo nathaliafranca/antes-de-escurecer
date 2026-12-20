@@ -1,9 +1,65 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="1"]
 
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.13, 0.09, 0.18, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.75, 0.45, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.45, 0.8, 0.4, 1)
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
+
+[node name="Clock" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 68.0
+offset_bottom = 24.0
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "08:00"
+
+[node name="InventoryBar" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 6.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="PatienceBox" type="HBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="PatienceBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Mãe"
+
+[node name="Bar" type="ProgressBar" parent="PatienceBox"]
+custom_minimum_size = Vector2(70, 10)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("bar_bg")
+theme_override_styles/fill = SubResource("bar_fill")
+value = 100.0
+show_percentage = false
 
 [node name="Prompt" type="Label" parent="."]
 visible = false

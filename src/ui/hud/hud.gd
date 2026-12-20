@@ -1,8 +1,16 @@
 class_name Hud
 extends CanvasLayer
-## HUD. Por enquanto só mostra o prompt "E: <ação>" do objeto interagível mais próximo.
+## HUD: relógio, paciência da mãe, inventário e o prompt "E: <ação>".
+
+const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
+const COLOR_OK := Color(0.45, 0.8, 0.4)
+const COLOR_WARN := Color(0.95, 0.75, 0.25)
+const COLOR_LOW := Color(0.9, 0.3, 0.3)
 
 @onready var prompt: Label = $Prompt
+@onready var clock_label: Label = $Clock
+@onready var patience_bar: ProgressBar = $PatienceBox/Bar
+@onready var inventory_bar: HBoxContainer = $InventoryBar
 
 var _target: Interactable
 var _dialog_open := false
@@ -11,18 +19,75 @@ func _ready() -> void:
 	EventBus.interaction_target_changed.connect(_on_target_changed)
 	EventBus.dialog_requested.connect(func(_l): _set_dialog_open(true))
 	EventBus.dialog_finished.connect(func(): _set_dialog_open(false))
-	_update()
+	EventBus.time_changed.connect(_on_time_changed)
+	GameState.patience.changed.connect(_on_patience_changed)
+	GameState.inventory.changed.connect(_rebuild_inventory)
+	patience_bar.max_value = GameState.patience.max_value
+	_on_time_changed(GameClock.model.whole_minutes())
+	_on_patience_changed(GameState.patience.value, 0.0, &"")
+	_rebuild_inventory()
+	_update_prompt()
 
 func _on_target_changed(target: Interactable) -> void:
 	_target = target
-	_update()
+	_update_prompt()
 
 func _set_dialog_open(value: bool) -> void:
 	_dialog_open = value
-	_update()
+	_update_prompt()
 
-func _update() -> void:
+func _update_prompt() -> void:
 	var show_prompt := _target != null and is_instance_valid(_target) and not _dialog_open
 	prompt.visible = show_prompt
 	if show_prompt:
 		prompt.text = "E: %s" % _target.get_prompt()
+
+func _on_time_changed(minutes: int) -> void:
+	clock_label.text = ClockModel.format_minutes(minutes)
+
+func _on_patience_changed(value: float, _delta: float, _reason: StringName) -> void:
+	patience_bar.value = value
+	var fill := patience_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	if fill:
+		if value <= BALANCE.patience_low_threshold:
+			fill.bg_color = COLOR_LOW
+		elif value <= BALANCE.patience_warn_threshold:
+			fill.bg_color = COLOR_WARN
+		else:
+			fill.bg_color = COLOR_OK
+
+func _rebuild_inventory() -> void:
+	for child in inventory_bar.get_children():
+		child.queue_free()
+		inventory_bar.remove_child(child)
+	var stacks := GameState.inventory.items()
+	var ids := stacks.keys()
+	for i in GameState.inventory.capacity:
+		inventory_bar.add_child(_make_slot(ids[i] if i < ids.size() else &"", stacks))
+
+func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
+	var slot := Panel.new()
+	slot.custom_minimum_size = Vector2(22, 22)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.13, 0.09, 0.18, 0.85)
+	style.set_border_width_all(1)
+	style.border_color = Color(0.95, 0.75, 0.45, 0.8)
+	slot.add_theme_stylebox_override("panel", style)
+	if item_id != &"":
+		var data := ItemDB.find(item_id)
+		var icon := ColorRect.new()
+		icon.color = data.color if data else Color.MAGENTA
+		icon.position = Vector2(5, 5)
+		icon.size = Vector2(12, 12)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.add_child(icon)
+		var qty: int = stacks[item_id]
+		if qty > 1:
+			var label := Label.new()
+			label.text = str(qty)
+			label.position = Vector2(12, 8)
+			label.add_theme_font_size_override("font_size", 10)
+			label.add_theme_constant_override("outline_size", 3)
+			label.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.15))
+			slot.add_child(label)
+	return slot
