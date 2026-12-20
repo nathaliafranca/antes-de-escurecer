@@ -52,3 +52,6 @@ Nada sobe com e-mail corporativo/de trabalho. Hooks versionados em `tools/git-ho
 
 ## 017 — M7: a mãe vira mecânica
 Entrar em casa (`MotherController`), tarefa do lixo (`ChoreQuest`), chamado no portão (`MotherSummons` + `SummonsSchedule`) e água no fim da tarde com risco de a mãe segurar em casa (`HomeEntry`). Regras puras e testáveis; sorte injetável (`roll_provider`). **Valores PROVISÓRIOS aguardando aprovação** (todos em `data/config/balance.tres`): tarefa do lixo +20 de paciência; 2 chamados por dia entre 10h e 17h (mín. 2 h entre eles), 40 s para atender, +10 se atender e -15 se ignorar; a partir das 17:30, entrar em casa tem 15% de chance de a mãe segurar (sobe até 65% com paciência zerada). O dia só termina depois da fala da mãe (motivo `home`).
+
+## 020 — Área de interação pode passar da base do objeto
+O contrato (§7) manda a área de interação ficar no chão, logo abaixo da base, mas o validador exigia que ela ficasse dentro do PNG (que termina na base). Regra nova: a interação começa entre o topo e a base do canvas (`0 <= y <= altura`) e pode ir até 16 px abaixo da base e 8 px para cada lado; o `footprint` continua sempre dentro do canvas. O texto da seção 7 de `ART_GUIDELINES.md` foi esclarecido. Conferido com as 15 propostas de interação do Codex (PRs #5 e #6).

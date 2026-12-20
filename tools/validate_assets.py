@@ -28,6 +28,12 @@ PALETTE_DIR = ROOT / "art_source" / "palette"
 # Pastas que não são validadas (arte provisória, fontes e áudio).
 SKIP_DIRS = {"placeholder", "fonts", "audio"}
 
+# A área de interação fica no chão, À FRENTE do objeto, logo abaixo da linha de base (contrato §7).
+# Por isso pode passar do canvas: até 16 px abaixo da base e 8 px dos lados. O início (y) tem de
+# estar na base ou acima dela. O footprint (colisão), esse sim, fica sempre dentro do canvas.
+INTERACTION_MARGIN_BELOW = 16
+INTERACTION_MARGIN_SIDES = 8
+
 NAME_RE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*\.(png|json)$")
 CATEGORIES = ("char", "npc", "tileset", "bld", "prop", "veg", "item", "ui", "fx", "portrait")
 
@@ -187,10 +193,25 @@ def check_sidecar(png: Path, category: str, size: tuple[int, int] | None, rep: R
         if x < 0 or y < 0 or x + rw > w or y + rh > h:
             rep.err(sidecar, f"'{label}' sai do canvas {w}×{h}")
 
+    def interaction_ok(rect: dict, label: str) -> None:
+        try:
+            x, y, rw, rh = rect["x"], rect["y"], rect["w"], rect["h"]
+        except KeyError:
+            rep.err(sidecar, f"'{label}' precisa de x, y, w, h")
+            return
+        if rw <= 0 or rh <= 0:
+            rep.err(sidecar, f"'{label}' precisa de largura e altura positivas")
+        elif y < 0 or y > h:
+            rep.err(sidecar, f"'{label}' começa em y={y}: tem de ficar entre o topo (0) e a base ({h}) do canvas")
+        elif y + rh > h + INTERACTION_MARGIN_BELOW:
+            rep.err(sidecar, f"'{label}' passa {y + rh - h} px da base: o máximo é {INTERACTION_MARGIN_BELOW}")
+        elif x < -INTERACTION_MARGIN_SIDES or x + rw > w + INTERACTION_MARGIN_SIDES:
+            rep.err(sidecar, f"'{label}' passa mais de {INTERACTION_MARGIN_SIDES} px dos lados do canvas {w}×{h}")
+
     if "footprint" in data:
         inside(data["footprint"], "footprint")
     for i, item in enumerate(data.get("interaction", [])):
-        inside(item, f"interaction[{i}]")
+        interaction_ok(item, f"interaction[{i}]")
     overhead = data.get("overhead")
     if overhead:
         over = png.parent / overhead
