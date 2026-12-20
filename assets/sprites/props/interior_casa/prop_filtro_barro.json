@@ -1,0 +1,14 @@
+{
+  "canvas": [
+    26,
+    43
+  ],
+  "origin": "bottom_center",
+  "footprint": {
+    "x": 1,
+    "y": 30,
+    "w": 24,
+    "h": 13
+  },
+  "interaction": []
+}

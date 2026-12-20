@@ -38,12 +38,12 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | Margarina Qualy (pote reaproveitado) | prop | P1 | A pegadinha clássica: abrir achando que é margarina e ter outra coisa dentro (feijão, linha, parafusos) ? |
-| ⬜ | Filtro de barro | prop | P0 | Beber água (sede); mãe aumenta a paciência se não deixar a água acabar? |
-| ⬜ | Jarra de abacaxi | prop | P2 | Suco na mesa; "o jarro bom" que não pode quebrar ? |
+| 🟦 | Filtro de barro | prop | P0 | Beber água (sede); mãe aumenta a paciência se não deixar a água acabar? |
+| 🟦 | Jarra de abacaxi | prop | P2 | Suco na mesa; "o jarro bom" que não pode quebrar ? |
 | ⬜ | Xícara marrom | prop/item | P1 | Café da avó; decoração de mesa |
 | ⬜ | Copo americano | prop/item | P1 | Tubaína e água; coleção de copos? |
-| ⬜ | Cortina de pia | prop | P1 | Esconde o produto de limpeza; esconde-esconde? |
-| ⬜ | Ímãs de geladeira | prop | P2 | Detalhe de cenário, cada casa com os seus (assumi "irmãs de geladeira" = ímãs; confirme) |
+| 🟦 | Cortina de pia | prop | P1 | Esconde o produto de limpeza; esconde-esconde? |
+| 🟦 | Ímãs de geladeira | prop | P2 | Detalhe de cenário, cada casa com os seus (assumi "irmãs de geladeira" = ímãs; confirme) |
 | ⬜ | Capa de crochê no botijão | prop | P1 | Detalhe de cozinha da casa e da avó |
 | ⬜ | Piso de caquinho | tile | P1 | Piso da cozinha ou da varanda da avó |
 | ⬜ | Pão francês | comida/item | P0 | Comprar na padaria; mandado da avó ou da mãe |
@@ -52,11 +52,11 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
-| ⬜ | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
-| ⬜ | Telefone com fio | prop | P1 | Recado pra mãe, ligação pra amigo, trote? |
+| 🟦 | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
+| 🟦 | Telefone com fio | prop | P1 | Recado pra mãe, ligação pra amigo, trote? |
 | ⬜ | Lista telefônica | prop/item | P2 | Achar o número de alguém fictício para o trote no orelhão |
 | ⬜ | Espelho laranja | prop | P2 | Detalhe de decoração (espelho com moldura laranja/âmbar) ? Confirmar o que você imaginou |
-| ⬜ | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
+| 🟦 | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
@@ -68,7 +68,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Orelhão | prop | **P0 (já no mapa)** | Trote com cartão telefônico (evento planejado) |
 | ⬜ | Cadeira de plástico | prop | P0 | Na calçada da mercearia/casas; sentar e bater papo com vizinho |
 | ⬜ | Piscina de mil litros | prop | P2 | Brincar no quintal do amigo no calor; consome energia, ganha diversão |
-| ⬜ | Espada-de-são-jorge | prop | P1 | Vaso na porta das casas |
+| 🟦 | Espada-de-são-jorge | prop | P1 | Vaso na porta das casas |
 | ⬜ | Cachorro | animal | P2 | O cachorro do vizinho (evento da bola) e vira-latas pela rua |
 
 ## 5. Brincadeiras
