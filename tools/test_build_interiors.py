@@ -14,14 +14,15 @@ class BuildInteriorsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.files = b.outputs()
 
-    def test_gera_tileset_e_sala_da_casa(self):
+    def test_gera_tileset_e_sala_da_casa_e_da_mercearia(self):
         names = {p.name for p in self.files}
-        self.assertIn("interior_casa.tres", names)
-        self.assertIn("casa.json", names)
+        for room in ("casa", "mercearia"):
+            self.assertIn(f"interior_{room}.tres", names)
+            self.assertIn(f"{room}.json", names)
 
     def test_tileset_tem_os_100_tiles_com_nome(self):
         text = next(t for p, t in self.files.items() if p.name == "interior_casa.tres")
-        self.assertEqual(len(re.findall(r'^\d+:\d+/0/custom_data_0 = "\d+"$', text, re.M)), 100)
+        self.assertEqual(len(re.findall(r"^\d+:\d+/0/custom_data_0 = \"\d+\"$", text, re.M)), 100)
 
     def test_sala_da_casa(self):
         room = json.loads(next(t for p, t in self.files.items() if p.name == "casa.json"))
@@ -31,8 +32,17 @@ class BuildInteriorsTest(unittest.TestCase):
         self.assertEqual(len(room["props"]), 12)
         self.assertEqual(sorted(p["id"] for p in room["props"] if p["kind"] == "npc"), ["avo", "mae"])
 
+    def test_sala_da_mercearia(self):
+        room = json.loads(next(t for p, t in self.files.items() if p.name == "mercearia.json"))
+        self.assertEqual(len(room["props"]), 10)
+        self.assertEqual([p["id"] for p in room["props"] if p["kind"] == "npc"], ["vendeiro"])
+        self.assertEqual(room["spawn"], [176, 167])
+
     def test_propostas_de_interacao_respeitam_a_regra_do_contrato(self):
-        room = json.loads(next(t for p, t in self.files.items() if p.name == "casa.json"))
+        for name in ("casa.json", "mercearia.json"):
+            self._check_interactions(json.loads(next(t for p, t in self.files.items() if p.name == name)))
+
+    def _check_interactions(self, room):
         for p in room["props"]:
             if p["interaction"] is None or p["kind"] == "npc":
                 continue
