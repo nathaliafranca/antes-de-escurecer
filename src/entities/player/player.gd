@@ -54,3 +54,8 @@ func _on_day_ended(_reason: StringName) -> void:
 
 func _on_day_started(_day: int) -> void:
 	_state_machine.transition_to(&"Idle")
+
+## Para o personagem e volta ao estado parado (usado nas transições entre áreas).
+func reset_to_idle() -> void:
+	stop()
+	_state_machine.transition_to(&"Idle")

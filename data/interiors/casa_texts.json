@@ -1,0 +1,36 @@
+{
+ "objects": {
+  "tv": {"prompt": "Ver a TV", "lines": [
+    "A TV de tubo está no chuvisco. Só pega o canal 2, e olhe lá.",
+    "Na tela, a Sessão da Tarde começando. A mãe não vai deixar você ficar."]},
+  "telefone": {"prompt": "Olhar o telefone", "lines": [
+    "Telefone com fio, daqueles em que a mãe controla o tempo da ligação.",
+    "Melhor não mexer: a conta chega no fim do mês."]},
+  "fogao": {"prompt": "Olhar o fogão", "lines": [
+    "Uma panela de feijão no fogo baixinho.",
+    "Cheirinho de alho. A mãe vigia de longe."]},
+  "geladeira": {"prompt": "Abrir a geladeira", "lines": [
+    "Ímãs de abacaxi e de pizzaria na porta.",
+    "Dentro: uma jarra de suco e um pote de margarina que NÃO tem margarina."]},
+  "filtro_barro": {"prompt": "Beber água", "lines": [
+    "Você bebeu uma caneca d'água do filtro de barro. Geladinha!"]},
+  "mesa_cafe": {"prompt": "Olhar a mesa", "lines": [
+    "Mesa posta: pão francês, jarra de abacaxi e xícara marrom.",
+    "Ninguém come antes de a mãe mandar."]}
+ },
+ "dynamic": {
+  "radio_relogio": {"prompt": "Olhar o rádio-relógio", "lines": [
+    "O rádio-relógio marca {hora}.",
+    "Toca uma moda de viola, baixinho."]}
+ },
+ "talk": {
+  "mae": {"prompt": "Falar com a mãe", "pools": [
+    ["\"Vai brincar, mas não demora.\""],
+    ["\"Lavou as mãos antes de mexer em tudo?\""],
+    ["\"Cuidado com esse chinelo, hein!\""]]},
+  "avo": {"prompt": "Falar com a avó", "pools": [
+    ["\"Chegou, meu bem! Senta aqui um pouquinho.\"", "\"Na minha época a gente brincava com o que tinha.\""],
+    ["\"Tem pão francês na mesa. Mas só depois que sua mãe deixar.\""],
+    ["\"Esse sol tá bom pra secar roupa e ruim pra criança.\""]]}
+ }
+}

@@ -1,0 +1,35 @@
+class_name InteriorTalk
+extends Node
+## Conversas e falas dos interiores que dependem do jogo: a avó (e outros), o rádio-relógio (hora).
+## Os textos ficam em data/interiors/<sala>_texts.json. A mãe é do MotherController.
+## Textos provisórios, aguardando aprovação.
+
+var _counters: Dictionary = {}   # id → quantas vezes já falou (para rodar as falas)
+
+func _ready() -> void:
+	EventBus.interaction_performed.connect(_on_interaction)
+
+func _on_interaction(id: StringName) -> void:
+	var parts := String(id).split(":")
+	if parts.size() != 2:
+		return
+	var area := StringName(parts[0])
+	var key := StringName(parts[1])
+	if area == &"casa" and key == &"mae":
+		return   # MotherController
+	if InteriorTexts.is_dynamic(area, key):
+		var hora := ClockModel.format_minutes(GameClock.model.whole_minutes())
+		var lines := PackedStringArray()
+		for line in InteriorTexts.dynamic_lines(area, key):
+			lines.append(line.replace("{hora}", hora))
+		EventBus.dialog_requested.emit(lines)
+	elif InteriorTexts.is_talk(area, key):
+		var pools := InteriorTexts.pools(area, key)
+		if pools.is_empty():
+			return
+		var n: int = _counters.get(id, 0)
+		_counters[id] = n + 1
+		var lines := PackedStringArray()
+		for line in pools[n % pools.size()]:
+			lines.append(str(line))
+		EventBus.dialog_requested.emit(lines)

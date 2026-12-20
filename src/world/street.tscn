@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://src/ui/day_end/day_end_screen.tscn" id="7"]
 
 [ext_resource type="Script" path="res://src/quests/mother_controller.gd" id="8"]
+
+[ext_resource type="Script" path="res://src/world/area_manager.gd" id="9"]
+[ext_resource type="Script" path="res://src/quests/interior_talk.gd" id="10"]
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1")
@@ -30,6 +33,12 @@ script = ExtResource("6")
 
 [node name="MotherController" type="Node" parent="."]
 script = ExtResource("8")
+
+[node name="AreaManager" type="Node" parent="."]
+script = ExtResource("9")
+
+[node name="InteriorTalk" type="Node" parent="."]
+script = ExtResource("10")
 
 [node name="HUD" parent="." instance=ExtResource("4")]
 

@@ -14,3 +14,5 @@ extends Resource
 @export var color: Color = Color.WHITE
 ## Se não vazio, interagir coloca este item no inventário e remove o objeto do mapa.
 @export var give_item: StringName = &""
+## Tamanho da área de interação em pixels (padrão: 20×20, centrada no ponto do objeto).
+@export var area_size: Vector2 = Vector2(20, 20)

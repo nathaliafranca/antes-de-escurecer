@@ -94,4 +94,4 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Referência de arte** · 🟦 [Paleta Entardecer](../art_source/palette/entardecer.png) · 48 cores, aguardando aprovação. Fora da contagem de elementos do cenário.
 
-Atualize quando quiser: **total** 28 · ⬜ 27 · 🟨 0 · 🟦 1 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
+Atualize quando quiser: **total** 28 · ⬜ 19 · 🟨 0 · 🟦 9 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final). Contagem conferida com a tabela depois de juntar os PRs #3 e #5.

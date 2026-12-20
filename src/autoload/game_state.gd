@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 
 ## Avança o tempo do chamado da mãe (pausa em diálogos e depois do fim do dia).
 func tick_summons(real_seconds: float) -> void:
-	if GameClock.day_over or GameClock.paused:
+	if GameClock.is_stopped():
 		return
 	summons.tick(real_seconds * GameClock.speed_scale)
 

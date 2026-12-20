@@ -6,6 +6,8 @@ const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 var model: ClockModel
 var day_over := false
 var paused := false
+## Congelado durante a transição entre áreas (o tempo não passa no fade).
+var frozen := false
 ## Multiplicador de velocidade (acessibilidade: <1 deixa o tempo mais lento).
 var speed_scale := 1.0
 
@@ -23,12 +25,13 @@ func start_day() -> void:
 	model.reset()
 	day_over = false
 	paused = false
+	frozen = false
 	_last_minute = model.whole_minutes()
 	EventBus.time_changed.emit(_last_minute)
 
 ## Avança o relógio (separado de _process para poder ser testado).
 func tick(real_seconds: float) -> void:
-	if day_over or paused:
+	if is_stopped():
 		return
 	model.advance(real_seconds * speed_scale)
 	var m := model.whole_minutes()
@@ -37,6 +40,9 @@ func tick(real_seconds: float) -> void:
 		EventBus.time_changed.emit(m)
 	if model.is_over():
 		end_day(&"sunset")
+
+func is_stopped() -> bool:
+	return day_over or paused or frozen
 
 func end_day(reason: StringName) -> void:
 	if day_over:

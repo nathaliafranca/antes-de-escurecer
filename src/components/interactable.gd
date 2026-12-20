@@ -8,7 +8,13 @@ var data: InteractableData
 
 func setup(new_data: InteractableData) -> void:
 	data = new_data
-	name = String(data.id) if data.id != &"" else name
+	name = String(data.id).replace(":", "_") if data.id != &"" else name
+	var shape_node := get_node("CollisionShape2D") as CollisionShape2D
+	var rect := RectangleShape2D.new()
+	rect.size = data.area_size
+	shape_node.shape = rect
+	if data.visual_rect.size == Vector2.ZERO:
+		return   # objetos com arte própria (interiores) não ganham o retângulo provisório
 	var visual := ColorRect.new()
 	visual.position = data.visual_rect.position
 	visual.size = data.visual_rect.size

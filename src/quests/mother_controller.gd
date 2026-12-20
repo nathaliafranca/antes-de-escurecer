@@ -9,18 +9,44 @@ const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 var roll_provider: Callable = func() -> float: return GameState.rng.randf()
 
 var _pending_end: StringName = &""
+var _talks := 0
 
 func _ready() -> void:
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.dialog_finished.connect(_on_dialog_finished)
+	EventBus.area_entered.connect(_on_area_entered)
 	EventBus.day_started.connect(func(_d): _pending_end = &"")
 
 func _on_interaction(id: StringName) -> void:
 	match id:
-		&"casa":
-			_enter_house()
+		&"casa:mae":
+			_talk_to_mother()
 		&"lixeira":
 			_trash_can()
+
+## A lógica da mãe roda UMA vez por entrada em casa (a porta da rua leva para dentro).
+func _on_area_entered(area_id: StringName) -> void:
+	if area_id == &"casa":
+		_enter_house()
+
+## Conversa com a mãe lá dentro: tarefa do lixo (pede, lembra ou reconhece) e, depois, papo.
+## Não sorteia a água de novo: isso só acontece na entrada.
+func _talk_to_mother() -> void:
+	if GameState.chore.state == ChoreQuest.REWARDED:
+		_say(_small_talk())
+	else:
+		_say(_chore_lines())
+
+func _small_talk() -> Array[String]:
+	var pools := InteriorTexts.pools(&"casa", &"mae")
+	var lines: Array[String] = []
+	if pools.is_empty():
+		lines.append("\"Vai brincar, mas não demora.\"")
+		return lines
+	for line in pools[_talks % pools.size()]:
+		lines.append(str(line))
+	_talks += 1
+	return lines
 
 func _enter_house() -> void:
 	var lines: Array[String] = []
