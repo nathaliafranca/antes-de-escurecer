@@ -13,6 +13,7 @@ const COLOR_LOW := Color(0.9, 0.3, 0.3)
 @onready var inventory_bar: HBoxContainer = $InventoryBar
 @onready var quest_label: Label = $QuestLabel
 @onready var call_banner: Label = $CallBanner
+@onready var summons_label: Label = $SummonsLabel
 
 var _target: Interactable
 var _dialog_open := false
@@ -24,7 +25,9 @@ func _ready() -> void:
 	EventBus.dialog_finished.connect(func(): _set_dialog_open(false))
 	EventBus.time_changed.connect(_on_time_changed)
 	EventBus.mother_called.connect(_on_mother_called)
-	EventBus.day_started.connect(func(_d): call_banner.visible = false; _on_time_changed(GameClock.model.whole_minutes()))
+	EventBus.summons_started.connect(_on_summons_started)
+	EventBus.summons_ended.connect(_on_summons_ended)
+	EventBus.day_started.connect(func(_d): call_banner.visible = false; summons_label.visible = false; _on_time_changed(GameClock.model.whole_minutes()))
 	GameState.patience.changed.connect(_on_patience_changed)
 	GameState.inventory.changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
@@ -108,10 +111,26 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 			slot.add_child(label)
 	return slot
 
+func _process(_delta: float) -> void:
+	if summons_label.visible:
+		summons_label.text = "A mãe está chamando! %ds" % ceili(GameState.summons.remaining)
+
 func _on_mother_called(reason: StringName) -> void:
 	# Texto provisório.
-	call_banner.text = "Mãe: \"Eu tô ficando sem paciência com você!\"" if reason == &"patience" \
-			else "Mãe: \"Já tá escurecendo, hein! Daqui a pouco é pra entrar!\""
+	_show_banner("Mãe: \"Eu tô ficando sem paciência com você!\"" if reason == &"patience" \
+			else "Mãe: \"Já tá escurecendo, hein! Daqui a pouco é pra entrar!\"")
+
+func _on_summons_started(_window: float) -> void:
+	summons_label.visible = true
+	_show_banner("Mãe: \"Vem cá um minutinho!\"")
+
+func _on_summons_ended(obeyed: bool) -> void:
+	summons_label.visible = false
+	if not obeyed:
+		_show_banner("Mãe: \"Eu chamei três vezes! Depois não reclama.\"")
+
+func _show_banner(text: String) -> void:
+	call_banner.text = text
 	call_banner.visible = true
 	_banner_id += 1
 	var id := _banner_id

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://assets/placeholder/tileset.tres" id="2"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://src/quests/chinelo_quest_controller.gd" id="6"]
 
 [ext_resource type="PackedScene" path="res://src/ui/day_end/day_end_screen.tscn" id="7"]
+
+[ext_resource type="Script" path="res://src/quests/mother_controller.gd" id="8"]
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1")
@@ -22,6 +24,9 @@ tile_set = ExtResource("2")
 
 [node name="ChineloQuest" type="Node" parent="."]
 script = ExtResource("6")
+
+[node name="MotherController" type="Node" parent="."]
+script = ExtResource("8")
 
 [node name="HUD" parent="." instance=ExtResource("4")]
 

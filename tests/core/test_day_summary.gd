@@ -24,3 +24,7 @@ func test_estado_do_chinelo():
 	assert_true("Chinelo: inteiro" in DaySummary.build(&"sunset", 1, 1.0, {}, ChineloQuest.IDLE).lines)
 	assert_true("Chinelo: consertado!" in DaySummary.build(&"sunset", 1, 1.0, {}, ChineloQuest.FIXED).lines)
 	assert_string_contains("\n".join(DaySummary.build(&"sunset", 1, 1.0, {}, ChineloQuest.BROKEN).lines), "arrebentado")
+
+func test_motivo_casa_tem_fala_propria():
+	var s := DaySummary.build(&"home", 1, 0.5, {}, ChineloQuest.IDLE)
+	assert_string_contains(s.lines[0], "segurou em casa")

@@ -9,6 +9,11 @@ var inventory: Inventory
 var chinelo: ChineloQuest
 ## Dia atual (começa em 1).
 var day := 1
+var chore: ChoreQuest
+var summons: MotherSummons
+## Minutos (desde 00:00) dos chamados que ainda vão acontecer hoje.
+var summons_schedule: Array[int] = []
+var rng := RandomNumberGenerator.new()
 
 var _last_minute := -1
 var _called_for_time := false
@@ -19,6 +24,10 @@ func _ready() -> void:
 	inventory = Inventory.new(BALANCE.inventory_capacity)
 	chinelo = ChineloQuest.new(BALANCE.chinelo_break_after_walk_seconds, BALANCE.chinelo_broken_speed_multiplier)
 	EventBus.player_walked.connect(chinelo.on_walked)
+	chore = ChoreQuest.new()
+	summons = MotherSummons.new()
+	rng.randomize()
+	summons.expired.connect(_on_summons_expired)
 	patience.changed.connect(_on_patience_changed)
 	EventBus.time_changed.connect(_on_time_changed)
 
@@ -39,13 +48,40 @@ func _begin_day() -> void:
 	_called_for_time = false
 	_called_for_patience = false
 	patience.reset(BALANCE.patience_start)
+	chore.reset()
+	if inventory.count(ChoreQuest.BAG) > 0:
+		inventory.remove(ChoreQuest.BAG, inventory.count(ChoreQuest.BAG))
+	summons.reset()
+	summons_schedule = SummonsSchedule.generate(rng, BALANCE.summons_per_day,
+			BALANCE.summons_from_hour * 60, BALANCE.summons_until_hour * 60, BALANCE.summons_min_gap_minutes)
 	GameClock.start_day()
 	EventBus.day_started.emit(day)
+
+func _process(delta: float) -> void:
+	tick_summons(delta)
+
+## Avança o tempo do chamado da mãe (pausa em diálogos e depois do fim do dia).
+func tick_summons(real_seconds: float) -> void:
+	if GameClock.day_over or GameClock.paused:
+		return
+	summons.tick(real_seconds * GameClock.speed_scale)
+
+func start_summons() -> void:
+	summons.start(BALANCE.summons_window_seconds)
+	EventBus.summons_started.emit(BALANCE.summons_window_seconds)
+
+func _on_summons_expired() -> void:
+	patience.change(-BALANCE.summons_ignored_penalty, &"ignorou_chamado")
+	EventBus.summons_ended.emit(false)
 
 func _on_time_changed(minutes: int) -> void:
 	if _last_minute >= 0 and minutes > _last_minute:
 		patience.decay(minutes - _last_minute, BALANCE.patience_decay_per_game_hour)
 	_last_minute = minutes
+	while not summons_schedule.is_empty() and minutes >= summons_schedule[0]:
+		summons_schedule.pop_front()
+		if not summons.active:
+			start_summons()
 	var call_at := BALANCE.day_end_hour * 60 - BALANCE.mother_call_minutes_before_end
 	if not _called_for_time and minutes >= call_at:
 		_called_for_time = true

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 map_symbol = "c"
 id = &"casa"
-prompt = "Olhar a casa"
-lines = PackedStringArray("É a sua casa. Dá pra ouvir a mãe cantando junto com o rádio.", "(Ainda não é hora de entrar.)")
+prompt = "Entrar em casa"
+lines = PackedStringArray()
 visual_rect = Rect2(-6, -24, 12, 16)
 color = Color(0.55, 0.33, 0.2, 1)

@@ -49,3 +49,6 @@ Divisão: Codex + PixelLab produzem a arte; Claude Code faz engenharia e integra
 
 ## 016 — Regra absoluta de identidade
 Nada sobe com e-mail corporativo/de trabalho. Hooks versionados em `tools/git-hooks/` (pre-commit, commit-msg, pre-push) + `tools/setup-git-guard.sh`; e-mails e termos proibidos ficam só na config local de cada clone. Regra também em `AGENTS.md`, `CLAUDE.md` e `docs/COLABORACAO.md` (sem nomes de empresa nem e-mails).
+
+## 017 — M7: a mãe vira mecânica
+Entrar em casa (`MotherController`), tarefa do lixo (`ChoreQuest`), chamado no portão (`MotherSummons` + `SummonsSchedule`) e água no fim da tarde com risco de a mãe segurar em casa (`HomeEntry`). Regras puras e testáveis; sorte injetável (`roll_provider`). **Valores PROVISÓRIOS aguardando aprovação** (todos em `data/config/balance.tres`): tarefa do lixo +20 de paciência; 2 chamados por dia entre 10h e 17h (mín. 2 h entre eles), 40 s para atender, +10 se atender e -15 se ignorar; a partir das 17:30, entrar em casa tem 15% de chance de a mãe segurar (sobe até 65% com paciência zerada). O dia só termina depois da fala da mãe (motivo `home`).

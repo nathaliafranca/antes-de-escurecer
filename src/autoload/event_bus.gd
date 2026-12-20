@@ -23,3 +23,8 @@ signal interaction_performed(id: StringName)
 signal day_started(day: int)
 ## A mãe chamou (aviso, sem pausar). `reason`: &"time" (está escurecendo) ou &"patience".
 signal mother_called(reason: StringName)
+
+## A mãe começou a chamar no portão. `window` = segundos reais para atender.
+signal summons_started(window: float)
+## O chamado terminou. `obeyed` = o jogador atendeu a tempo.
+signal summons_ended(obeyed: bool)

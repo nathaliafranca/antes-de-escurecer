@@ -53,6 +53,6 @@ func test_rua_tem_os_objetos_do_mvp():
 	for o in m.objects:
 		symbols.append(o.symbol)
 	symbols.sort()
-	assert_eq(symbols, ["1", "c", "e", "m", "o", "v"])
+	assert_eq(symbols, ["1", "c", "e", "l", "m", "o", "v"])
 
 const TILE := MapLayout.TILE_SIZE

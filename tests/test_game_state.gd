@@ -103,3 +103,39 @@ func test_aviso_da_mae_reinicia_no_dia_seguinte():
 	watch_signals(EventBus)
 	GameClock.tick(410.0)
 	assert_signal_emit_count(EventBus, "mother_called", 1)
+
+func test_chamado_da_mae_dispara_no_horario_sorteado():
+	GameState.summons_schedule = [600] as Array[int]   # 10:00
+	watch_signals(EventBus)
+	GameClock.tick(100.0)                              # ainda ~10:37? (>= 10:00)
+	assert_true(GameState.summons.active)
+	assert_signal_emit_count(EventBus, "summons_started", 1)
+	assert_true(GameState.summons_schedule.is_empty())
+
+func test_chamado_ignorado_tira_paciencia_e_avisa():
+	GameState.start_summons()
+	watch_signals(EventBus)
+	var antes := GameState.patience.value
+	GameState.tick_summons(1000.0)
+	assert_almost_eq(GameState.patience.value, antes - 15.0, 0.001)
+	assert_signal_emitted_with_parameters(EventBus, "summons_ended", [false])
+
+func test_chamado_nao_conta_durante_dialogo_nem_depois_do_fim_do_dia():
+	GameState.start_summons()
+	EventBus.dialog_requested.emit(PackedStringArray(["oi"]))
+	var restante := GameState.summons.remaining
+	GameState.tick_summons(10.0)
+	assert_eq(GameState.summons.remaining, restante)
+	EventBus.dialog_finished.emit()
+	GameClock.end_day(&"sunset")
+	GameState.tick_summons(10.0)
+	assert_eq(GameState.summons.remaining, restante)
+
+func test_novo_dia_cancela_chamado_e_sorteia_de_novo():
+	GameState.start_summons()
+	GameState.chore.ask(GameState.inventory)
+	GameState.start_new_day()
+	assert_false(GameState.summons.active)
+	assert_eq(GameState.chore.state, ChoreQuest.NOT_ASKED)
+	assert_eq(GameState.inventory.count(ChoreQuest.BAG), 0, "saco do dia anterior some")
+	assert_eq(GameState.summons_schedule.size(), 2)

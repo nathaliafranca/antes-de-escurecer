@@ -26,20 +26,20 @@ func _press_interact() -> void:
 		await wait_physics_frames(2)
 
 func _go_to_casa() -> void:
-	player.position = MapLayout.cell_center(Vector2i(8, 9))
+	player.position = MapLayout.cell_center(Vector2i(24, 9))
 	await wait_physics_frames(3)
 
 func test_objetos_foram_criados_no_mapa():
-	assert_eq(street.get_node("Objects").get_child_count(), 6)
+	assert_eq(street.get_node("Objects").get_child_count(), 7)
 
 func test_perto_da_casa_o_alvo_e_a_casa_e_aparece_o_prompt():
 	await _go_to_casa()
 	var detector: InteractionDetector = player.get_node("InteractionDetector")
 	assert_not_null(detector.target)
-	assert_eq(detector.target.data.id, &"casa")
+	assert_eq(detector.target.data.id, &"mercearia")
 	var prompt: Label = street.get_node("HUD/Prompt")
 	assert_true(prompt.visible)
-	assert_eq(prompt.text, "E: Olhar a casa")
+	assert_eq(prompt.text, "E: Olhar a mercearia")
 
 func test_longe_de_tudo_nao_ha_alvo_e_interagir_nao_faz_nada():
 	var detector: InteractionDetector = player.get_node("InteractionDetector")
@@ -75,7 +75,7 @@ func test_dialogo_avanca_e_fecha_devolvendo_o_controle():
 	assert_eq(_state(), &"Idle")
 	Input.action_press("move_right")
 	await wait_physics_frames(5)
-	assert_gt(player.position.x, MapLayout.cell_center(Vector2i(8, 9)).x)
+	assert_gt(player.position.x, MapLayout.cell_center(Vector2i(24, 9)).x)
 
 func test_afastar_limpa_o_alvo():
 	await _go_to_casa()

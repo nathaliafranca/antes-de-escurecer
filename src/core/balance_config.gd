@@ -21,6 +21,29 @@ extends Resource
 ## A mãe chama (aviso na tela) quando faltam tantos minutos de jogo para escurecer.
 @export var mother_call_minutes_before_end: int = 30
 
+@export_group("Tarefa da mãe")
+## Paciência que a mãe ganha quando o jogador leva o lixo e conta pra ela.
+@export var chore_patience_reward: float = 20.0
+
+@export_group("Chamado da mãe no portão")
+@export var summons_per_day: int = 2
+## Chamados acontecem entre estas horas de jogo, com no mínimo `summons_min_gap_minutes` entre eles.
+@export var summons_from_hour: int = 10
+@export var summons_until_hour: int = 17
+@export var summons_min_gap_minutes: int = 120
+## Segundos reais para o jogador chegar ao portão.
+@export var summons_window_seconds: float = 40.0
+@export var summons_obeyed_reward: float = 10.0
+@export var summons_ignored_penalty: float = 15.0
+
+@export_group("Água no fim da tarde")
+## A partir deste horário (minutos desde 00:00; 1050 = 17:30), entrar em casa pode trancar o jogador.
+@export var water_from_minutes: int = 1050
+## Chance mínima de a mãe segurar em casa (com paciência cheia).
+@export var lockout_base_chance: float = 0.15
+## Quanto a chance sobe quando a paciência está baixa (chance = base + (1 - paciência) * fator).
+@export var lockout_patience_factor: float = 0.5
+
 @export_group("Inventário")
 @export var inventory_capacity: int = 6
 
