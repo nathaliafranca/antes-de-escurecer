@@ -126,6 +126,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 Todo asset de terceiros entra aqui **antes** de ser usado.
 
+**Venda Sol com balcão, vendeiro e prateleiras** · 2026-12-20 · `tileset_interior_mercearia`, `props/interior_mercearia`, `npc_vendeiro_idle` e `art_source/interior_mercearia`. Desenho original por Codex (IA) na paleta Entardecer, licença do projeto. Prévia com jogador do PR #2.
+
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
 | `assets/sprites/characters/player/*/char_player_*.png` (10), `art_source/jogador/` (2 ORA e prévias) | Codex + PixelLab/IA | termos do PixelLab para a referência, licença de publicação a confirmar | [PixelLab](https://www.pixellab.ai/) · Pro Flash · 6e174a27-382d-576c-8167-fa97547b6c67 | Redesenho em camadas, cores-chave, quatro vistas e caminhada original | 2026-12-20 |

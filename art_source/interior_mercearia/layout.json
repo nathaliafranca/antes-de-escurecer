@@ -1,0 +1,148 @@
+{
+  "canvas": [
+    352,
+    192
+  ],
+  "offset": [
+    64,
+    40
+  ],
+  "spawn": [
+    176,
+    167
+  ],
+  "exit": [
+    160,
+    184,
+    32,
+    8
+  ],
+  "props": [
+    {
+      "asset": "prop_prateleira_pacotes",
+      "base": [
+        75,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "prateleira_0",
+        "x": 67,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_prateleira_mantimentos",
+      "base": [
+        269,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "prateleira_1",
+        "x": 261,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_geladeira_tubaina",
+      "base": [
+        23,
+        66
+      ],
+      "interaction_proposal": {
+        "id": "tubaina",
+        "x": 15,
+        "y": 66,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_cesto_pao",
+      "base": [
+        325,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "pao",
+        "x": 317,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "npc_vendeiro_idle",
+      "base": [
+        177,
+        80
+      ]
+    },
+    {
+      "asset": "prop_balcao_doces",
+      "base": [
+        174,
+        104
+      ],
+      "interaction_proposal": {
+        "id": "mercearia",
+        "x": 166,
+        "y": 104,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_freezer_picole",
+      "base": [
+        49,
+        136
+      ],
+      "interaction_proposal": {
+        "id": "picole",
+        "x": 41,
+        "y": 136,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_caixotes_fruta",
+      "base": [
+        281,
+        148
+      ],
+      "interaction_proposal": {
+        "id": "frutas",
+        "x": 273,
+        "y": 148,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_balanca",
+      "base": [
+        319,
+        109
+      ],
+      "interaction_proposal": {
+        "id": "balanca",
+        "x": 311,
+        "y": 109,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_engradado",
+      "base": [
+        82,
+        170
+      ]
+    }
+  ]
+}
