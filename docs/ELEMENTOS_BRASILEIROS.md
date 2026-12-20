@@ -50,6 +50,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 3. Sala e quarto
 
+🟦 [Retratos nos diálogos](../art_source/dialogo/previa.png) · Mãe, avó e vendeiro, com pipa na moldura e avisos sem retrato. Interface fora da contagem de objetos.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
