@@ -1,0 +1,155 @@
+{
+  "canvas": [
+    352,
+    192
+  ],
+  "offset": [
+    64,
+    40
+  ],
+  "spawn": [
+    176,
+    167
+  ],
+  "exit": [
+    160,
+    184,
+    32,
+    8
+  ],
+  "props": [
+    {
+      "asset": "prop_sofa_florido",
+      "base": [
+        85,
+        67
+      ]
+    },
+    {
+      "asset": "prop_tv_tubo",
+      "base": [
+        30,
+        74
+      ],
+      "interaction_proposal": {
+        "id": "tv",
+        "x": 22,
+        "y": 74,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_telefone_fio",
+      "base": [
+        137,
+        62
+      ],
+      "interaction_proposal": {
+        "id": "telefone",
+        "x": 129,
+        "y": 62,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_radio_relogio",
+      "base": [
+        28,
+        156
+      ],
+      "interaction_proposal": {
+        "id": "radio_relogio",
+        "x": 20,
+        "y": 156,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_espada_sao_jorge",
+      "base": [
+        141,
+        158
+      ]
+    },
+    {
+      "asset": "prop_pia_cortina",
+      "base": [
+        249,
+        65
+      ]
+    },
+    {
+      "asset": "prop_fogao_panela",
+      "base": [
+        294,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "fogao",
+        "x": 286,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_geladeira_imas",
+      "base": [
+        328,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "geladeira",
+        "x": 320,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_filtro_barro",
+      "base": [
+        203,
+        65
+      ],
+      "interaction_proposal": {
+        "id": "filtro_barro",
+        "x": 195,
+        "y": 65,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "prop_mesa_cafe",
+      "base": [
+        273,
+        139
+      ],
+      "interaction_proposal": {
+        "id": "mesa_cafe",
+        "x": 265,
+        "y": 139,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "asset": "npc_mae_idle",
+      "base": [
+        222,
+        97
+      ]
+    },
+    {
+      "asset": "npc_avo_idle",
+      "base": [
+        104,
+        116
+      ]
+    }
+  ]
+}
