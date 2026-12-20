@@ -1,0 +1,15 @@
+# Registro de decisões
+
+Formato: **Decisão** — por quê — consequência.
+
+## 001 — Jogo leve e acessível (2026-12-20)
+Cozy RPG estilo Stardew/Pokémon clássico, para qualquer pessoa. Build web (itch.io) + Windows, renderer Compatibility, controles mínimos, sem game over, acessibilidade desde o início.
+
+## 002 — Stack
+Godot 4.x, GDScript, Git/GitHub. Testes com GUT. Código em inglês, textos do jogo em pt-BR com chaves de tradução.
+
+## 003 — Visual
+Tiles 16x16, viewport 320x180, movimento suave em 4 direções (sem diagonal). Assets provisórios; packs só com licença CC0 verificada.
+
+## 004 — Regras de negócio
+Valores da paciência da mãe (e demais atributos) só são definidos na implementação do M4, com aprovação da autora.
