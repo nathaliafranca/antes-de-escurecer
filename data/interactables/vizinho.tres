@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InteractableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/components/interactable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_symbol = "v"
+id = &"vizinho"
+prompt = "Olhar a casa do vizinho"
+lines = PackedStringArray("Casa do vizinho. Dá pra ouvir o cachorro rosnando lá dentro.", "Melhor não pular esse muro.")
+visual_rect = Rect2(-6, -24, 12, 16)
+color = Color(0.35, 0.5, 0.7, 1)

@@ -19,3 +19,21 @@ func move(direction: Vector2) -> void:
 
 func stop() -> void:
 	velocity = Vector2.ZERO
+
+@onready var _detector: InteractionDetector = $InteractionDetector
+@onready var _state_machine: StateMachine = $StateMachine
+
+func _ready() -> void:
+	EventBus.dialog_requested.connect(_on_dialog_requested)
+	EventBus.dialog_finished.connect(_on_dialog_finished)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and _state_machine.current_state.name != &"Interacting":
+		if _detector.interact():
+			get_viewport().set_input_as_handled()
+
+func _on_dialog_requested(_lines: PackedStringArray) -> void:
+	_state_machine.transition_to(&"Interacting")
+
+func _on_dialog_finished() -> void:
+	_state_machine.transition_to(&"Idle")

@@ -1,5 +1,7 @@
 # Lista de assets e direção de arte
 
+> **Medidas, formatos, âncoras, camadas e nomes: ver [ART_GUIDELINES.md](ART_GUIDELINES.md) (fonte da verdade).** Este arquivo é a lista geral de assets e prioridades.
+
 Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Referência de vibe: cozy RPG (cenário denso, cores quentes) com **identidade brasileira de 2005**. As referências são só inspiração: **não usar nem copiar assets de outros jogos**.
 
 ## 1. Direção de arte
@@ -16,12 +18,12 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 | Item | Regra |
 |---|---|
 | Tile | 16×16 px |
-| Personagem | 16×24 px (corpo cabe em 16×16 de colisão + cabeça acima) |
+| Personagem | frame 24×32 px (criança) / 24×40 (adulto); ver ART_GUIDELINES.md |
 | Prédio | múltiplos de 16 px |
 | Formato | PNG com transparência, sem anti-aliasing, sem escala fracionada |
 | Nome | `categoria_nome_variante.png` (ex.: `prop_orelhao_01.png`) |
 | Pasta | `assets/sprites/` (personagens/props), `assets/tilesets/` (terreno), `assets/audio/` |
-| Sheets | andar em 4 direções × 4 quadros: 64×96 px por personagem |
+| Sheets | andar em 4 direções × 4 quadros: 96×128 px (criança); ver ART_GUIDELINES.md |
 
 ## 3. Lista de assets
 

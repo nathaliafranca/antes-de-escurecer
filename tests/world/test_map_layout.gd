@@ -33,4 +33,20 @@ func test_mapa_da_rua_e_valido():
 	assert_gt(m.size.y * TILE, view.y, "mapa mais alto que a tela (senão a câmera desalinha)")
 	assert_ne(m.spawn, Vector2i.ZERO)
 
+func test_letras_minusculas_viram_objetos_sobre_calcada():
+	var m := MapLayout.parse("-c-\n-o-")
+	assert_eq(m.objects.size(), 2)
+	assert_eq(m.objects[0].symbol, "c")
+	assert_eq(m.objects[0].cell, Vector2i(1, 0))
+	assert_eq(m.cells[Vector2i(1, 0)], 2, "o tile sob o objeto é calçada")
+	assert_eq(m.errors.size(), 0)
+
+func test_rua_tem_os_quatro_objetos_do_mvp():
+	var m := MapLayout.load_file("res://data/maps/rua_01.txt")
+	var symbols := []
+	for o in m.objects:
+		symbols.append(o.symbol)
+	symbols.sort()
+	assert_eq(symbols, ["c", "m", "o", "v"])
+
 const TILE := MapLayout.TILE_SIZE

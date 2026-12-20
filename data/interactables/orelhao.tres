@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InteractableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/components/interactable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_symbol = "o"
+id = &"orelhao"
+prompt = "Usar o orelhão"
+lines = PackedStringArray("O orelhão. Sem cartão telefônico, não tem trote.", "(Ligações: em breve.)")
+visual_rect = Rect2(-4, -14, 8, 20)
+color = Color(0.2, 0.75, 0.8, 1)

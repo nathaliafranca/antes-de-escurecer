@@ -25,3 +25,9 @@ A rua é definida em `data/maps/rua_01.txt` (1 caractere = 1 tile) e montada por
 
 ## 008 — Resolução 480x270
 Sobe de 320x180 para 480x270 (tiles 16x16) para comportar cenário mais denso. Mapa ampliado para 48x24 tiles. Lista de assets e direção de arte em `docs/ASSETS.md`.
+
+## 009 — Interação (M3)
+`Interactable` (Area2D, camada 2) + `InteractionDetector` no jogador escolhem o objeto mais próximo; `EventBus` (autoload) leva diálogo e alvo para HUD/DialogBox. Objetos definidos em `data/interactables/*.tres` e posicionados por letras minúsculas no mapa de texto. Jogador ganha o estado `Interacting`.
+
+## 010 — Art Asset Contract
+`docs/ART_GUIDELINES.md` v1.0 (proposta): frame de criança 24x32, âncora centro-base, camadas com palette swap, y-sort pela origem, sidecars .json. Nenhuma mudança visual aplicada no código ainda.
