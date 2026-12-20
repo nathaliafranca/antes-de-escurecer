@@ -124,11 +124,11 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 Todo asset de terceiros entra aqui **antes** de ser usado.
 
+**Chuva de verão e enxurrada** · 2026-12-20 · `assets/fx/chuva/` e `art_source/chuva/` · Efeitos originais por Codex (IA), licença do projeto. Prévia com o estudo de rua do #3 e jogador do #2.
+
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
-
-**Chuva de verão e enxurrada** · 2026-12-20 · `assets/fx/chuva/` e `art_source/chuva/` · Efeitos originais por Codex (IA), licença do projeto. Prévia com o estudo de rua do #3 e jogador do #2.
 
 ## 5. Estratégia de arte
 
