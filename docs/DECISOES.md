@@ -40,3 +40,6 @@ Regras puras em `ChineloQuest` (idle → broken → fixed), narração em `Chine
 
 ## 013 — M6: fim de dia, aviso da mãe e build
 O fim do dia mostra uma tela de resumo (`DaySummary`, lógica pura) e "dormir" começa o dia seguinte mantendo inventário e missões (`GameState.start_new_day`). A mãe avisa na tela, sem pausar, 30 min antes de escurecer e quando a paciência fica baixa (uma vez por dia). **Valor PROVISÓRIO aguardando aprovação:** `mother_call_minutes_before_end = 30`. Presets de exportação Web e Windows em `export_presets.cfg` (NÃO testados: faltam os export templates do Godot 4.8 na máquina).
+
+## 014 — Exportação
+Export templates do Godot 4.8 instalados (Web e Windows). O filtro de inclusão `data/maps/*.txt` é obrigatório: arquivos .txt não entram no pacote por padrão (sem ele o mapa some na build). Windows verificado rodando; Web exportada mas não confirmada em navegador real. Novos dados em formato não-recurso (txt/json) precisam entrar no `include_filter`.
