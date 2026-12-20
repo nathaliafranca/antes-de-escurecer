@@ -130,6 +130,12 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
 | `art_source/palette/entardecer.png` e `.gpl` | Codex (IA), seleção original de 48 cores por valores RGB | do projeto | criação própria, sem material externo | PNG e paleta editável | 2026-12-20 |
 
+### Rua Entardecer
+
+| Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
+|---|---|---|---|---|---|
+| `assets/tilesets/tileset_rua.{png,json}` e `art_source/rua/` | Codex + PixelLab/IA | autoria do projeto para o desenho, verificar termos das referências antes da publicação | [PixelLab](https://www.pixellab.ai/) Pro Flash 6821a345-1415-5d21-9a5d-b16fcc8befa1 e jogador do PR #2 | Arte original em grade, atlas, máscaras, estudo de fachadas e prévia | 2026-12-20 |
+
 ## 5. Estratégia de arte
 
 1. **Agora (placeholder):** tileset provisório do projeto.
