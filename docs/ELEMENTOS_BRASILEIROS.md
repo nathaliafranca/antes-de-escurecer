@@ -82,6 +82,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 6. Ideias novas (anote aqui)
 
+🟦 [Interior da Venda Sol](../art_source/interior_mercearia/previa.png) · Balcão, vendeiro, caderno de fiado, balança, doces e engradado. Conjunto fora do painel individual.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | | | | |
