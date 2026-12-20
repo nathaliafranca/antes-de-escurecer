@@ -126,6 +126,7 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
+| `assets/sprites/characters/player/*/char_player_*.png` (10), `art_source/jogador/` (2 ORA e prévias) | Codex + PixelLab/IA | termos do PixelLab para a referência, licença de publicação a confirmar | [PixelLab](https://www.pixellab.ai/) · Pro Flash · 6e174a27-382d-576c-8167-fa97547b6c67 | Redesenho em camadas, cores-chave, quatro vistas e caminhada original | 2026-12-20 |
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
 | `art_source/palette/entardecer.png` e `.gpl` | Codex (IA), seleção original de 48 cores por valores RGB | do projeto | criação própria, sem material externo | PNG e paleta editável | 2026-12-20 |
 

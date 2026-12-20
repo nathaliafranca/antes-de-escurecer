@@ -16,6 +16,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 1. Roupas (camisetas)
 
+🟦 [Jogador base com roupa Sol](../art_source/jogador/previa.png) · Camiseta amarela com faixa creme, bermuda verde-azulada e chinelo vermelho. Arte inicial fora da contagem de itens temáticos. Aguarda revisão e integração.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | Camisas dos maiores clubes brasileiros (lista a definir abaixo) | roupa | P2 | Opções de roupa na criação de personagem; amigos torcem para times diferentes (rivalidade no campinho?) |
