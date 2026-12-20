@@ -127,6 +127,7 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
+| `art_source/palette/entardecer.png` e `.gpl` | Codex (IA), seleção original de 48 cores por valores RGB | do projeto | criação própria, sem material externo | PNG e paleta editável | 2026-12-20 |
 
 ## 5. Estratégia de arte
 
