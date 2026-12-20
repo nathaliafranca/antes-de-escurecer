@@ -14,6 +14,7 @@ func before_each():
 	GameState.summons_schedule.clear()          # sem chamados surpresa durante o teste
 	mother.roll_provider = func() -> float: return 0.99   # sorte: a mãe deixa sair
 	street.get_node("DayEndScreen").input_delay_ms = 0
+	street.get_node("AreaManager").fade_seconds = 0.0   # transição instantânea nos testes
 	await wait_physics_frames(2)
 
 func after_each():
@@ -42,9 +43,27 @@ func _go_to(obj_name: String) -> void:
 func _dialog_text() -> String:
 	return street.get_node("DialogBox").label.text
 
-func _enter_house_and_close() -> void:
+func _manager() -> AreaManager:
+	return street.get_node("AreaManager")
+
+func _wait_until(cond: Callable, max_frames: int = 120) -> void:
+	var n := 0
+	while not cond.call() and n < max_frames:
+		await wait_physics_frames(1)
+		n += 1
+
+## A porta da rua leva para dentro; a mãe fala assim que a transição termina.
+func _enter_house() -> void:
 	await _go_to("casa")
 	await _press_interact()
+	await _wait_until(func(): return _manager().current == &"casa" and not _manager().busy)
+	await wait_physics_frames(3)
+
+func _leave_house() -> void:
+	await _close_dialog()
+	_manager().return_to_street()
+	await _wait_until(func(): return _manager().current == &"rua" and not _manager().busy)
+	await wait_physics_frames(2)
 
 # --- Passo 1: entrar em casa e a tarefa do lixo ---
 
@@ -53,7 +72,7 @@ func test_prompt_da_casa_e_entrar():
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Entrar em casa")
 
 func test_primeira_vez_a_mae_pede_o_lixo():
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.ASKED)
 	assert_eq(GameState.inventory.count(ChoreQuest.BAG), 1)
 	assert_string_contains(_dialog_text(), "lixo")
@@ -68,21 +87,21 @@ func test_lixeira_sem_saco_so_comenta():
 func test_jogar_o_lixo_e_contar_pra_mae_aumenta_a_paciencia():
 	GameState.patience.change(-30.0, &"teste")
 	var antes := GameState.patience.value
-	await _enter_house_and_close()
-	await _close_dialog()
+	await _enter_house()
+	await _leave_house()
 	await _go_to("lixeira")
 	await _press_interact()
 	assert_eq(GameState.chore.state, ChoreQuest.DONE)
 	assert_eq(GameState.inventory.count(ChoreQuest.BAG), 0)
 	await _close_dialog()
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.REWARDED)
 	assert_almost_eq(GameState.patience.value, antes + 20.0, 1.0)
 	await _close_dialog()
 
 func test_depois_de_recompensada_a_mae_so_manda_brincar():
 	GameState.chore.state = ChoreQuest.REWARDED
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_string_contains(_dialog_text(), "brincar")
 
 # --- Passo 2: a mãe chama no portão ---
@@ -98,7 +117,7 @@ func test_atender_o_chamado_sobe_a_paciencia():
 	GameState.patience.change(-30.0, &"teste")
 	var antes := GameState.patience.value
 	GameState.start_summons()
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_false(GameState.summons.active)
 	assert_almost_eq(GameState.patience.value, antes + 10.0, 1.0)
 	assert_string_contains(_dialog_text(), "Demorou")
@@ -125,14 +144,14 @@ func test_ignorar_demais_zera_a_paciencia_e_acaba_o_dia():
 
 func test_antes_da_hora_da_agua_nao_ha_risco_mesmo_com_azar():
 	mother.roll_provider = func() -> float: return 0.0
-	await _enter_house_and_close()
+	await _enter_house()
 	await _close_dialog()
 	assert_false(GameClock.day_over)
 
 func test_fim_da_tarde_mae_pode_segurar_em_casa():
 	GameClock.tick(370.0)                         # ~17:41
 	mother.roll_provider = func() -> float: return 0.0    # azar: a mãe segura
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_string_contains(_dialog_text(), "beber água")
 	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
 	await _close_dialog()
@@ -145,7 +164,7 @@ func test_fim_da_tarde_mae_pode_segurar_em_casa():
 func test_fim_da_tarde_com_sorte_a_mae_deixa_sair():
 	GameClock.tick(370.0)
 	mother.roll_provider = func() -> float: return 0.99
-	await _enter_house_and_close()
+	await _enter_house()
 	assert_string_contains(_dialog_text(), "bebeu água")
 	await _close_dialog()
 	assert_false(GameClock.day_over)

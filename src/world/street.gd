@@ -22,6 +22,8 @@ const OBJECT_DATA: Array[InteractableData] = [
 @onready var player: Player = $Player
 
 var _spawn_position := Vector2.ZERO
+## Limites da câmera na rua (as salas usam a tela inteira).
+var camera_limits := Rect2i()
 
 func _ready() -> void:
 	var layout := MapLayout.load_file(layout_path)
@@ -30,12 +32,8 @@ func _ready() -> void:
 	_paint_terrain(layout)
 	_spawn_objects(layout)
 	player.position = layout.spawn_position()
-	var camera: Camera2D = player.get_node("Camera2D")
-	var px := layout.pixel_size()
-	camera.limit_left = 0
-	camera.limit_top = 0
-	camera.limit_right = px.x
-	camera.limit_bottom = px.y
+	camera_limits = Rect2i(Vector2i.ZERO, layout.pixel_size())
+	apply_camera_limits(camera_limits)
 	_spawn_position = layout.spawn_position()
 	EventBus.day_started.connect(_on_day_started)
 	GameState.start_new_game()
@@ -43,6 +41,14 @@ func _ready() -> void:
 ## Cada dia começa na posição inicial (a calçada em frente à casa).
 func _on_day_started(_day: int) -> void:
 	player.position = _spawn_position
+
+## Aplica limites à câmera do jogador (a rua usa o tamanho do mapa; as salas, a tela inteira).
+func apply_camera_limits(limits: Rect2i) -> void:
+	var camera: Camera2D = player.get_node("Camera2D")
+	camera.limit_left = limits.position.x
+	camera.limit_top = limits.position.y
+	camera.limit_right = limits.end.x
+	camera.limit_bottom = limits.end.y
 
 ## Pinta o chão (calçada, asfalto, grama com transições) e as peças sólidas por cima.
 func _paint_terrain(layout: MapLayout) -> void:

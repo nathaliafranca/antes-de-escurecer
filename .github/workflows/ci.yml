@@ -21,6 +21,8 @@ jobs:
         run: python tools/validate_assets.py
       - name: TileSet da rua em dia com o JSON
         run: python tools/build_tileset.py --check
+      - name: Interiores em dia com a arte
+        run: python tools/build_interiors.py --check
 
   game-tests:
     name: Testes do jogo (Godot + GUT)

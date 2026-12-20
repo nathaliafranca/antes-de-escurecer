@@ -28,3 +28,8 @@ signal mother_called(reason: StringName)
 signal summons_started(window: float)
 ## O chamado terminou. `obeyed` = o jogador atendeu a tempo.
 signal summons_ended(obeyed: bool)
+
+## A área mudou (rua ou interior). Emitido quando a cena já foi trocada, ainda sob o fade.
+signal area_changed(area_id: StringName)
+## O jogador entrou numa área e a transição terminou (a tela já clareou).
+signal area_entered(area_id: StringName)
