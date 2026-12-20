@@ -53,7 +53,14 @@
         136,
         152
       ],
-      "replace": "placeholder_predio"
+      "replace": "placeholder_predio",
+      "interaction_proposal": {
+        "id": "casa",
+        "x": 126,
+        "y": 142,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "bld_mercearia",
@@ -67,7 +74,14 @@
         392,
         152
       ],
-      "replace": "placeholder_predio"
+      "replace": "placeholder_predio",
+      "interaction_proposal": {
+        "id": "mercearia",
+        "x": 382,
+        "y": 142,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "bld_casa_vizinho",
@@ -81,7 +95,14 @@
         632,
         152
       ],
-      "replace": "placeholder_predio"
+      "replace": "placeholder_predio",
+      "interaction_proposal": {
+        "id": "vizinho",
+        "x": 622,
+        "y": 142,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "prop_caixa_agua",
@@ -118,7 +139,14 @@
       "interaction_center": [
         264,
         152
-      ]
+      ],
+      "interaction_proposal": {
+        "id": "orelhao",
+        "x": 254,
+        "y": 142,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "prop_cadeira_plastica",
@@ -131,7 +159,14 @@
       "interaction_center": [
         88,
         152
-      ]
+      ],
+      "interaction_proposal": {
+        "id": "cadeira",
+        "x": 78,
+        "y": 142,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "prop_lixeira",
@@ -144,7 +179,14 @@
       "interaction_center": [
         200,
         232
-      ]
+      ],
+      "interaction_proposal": {
+        "id": "lixeira",
+        "x": 190,
+        "y": 222,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "prop_prego_chao",
@@ -158,7 +200,14 @@
         584,
         312
       ],
-      "hide_on_pickup": true
+      "hide_on_pickup": true,
+      "interaction_proposal": {
+        "id": "prego_chao",
+        "x": 574,
+        "y": 302,
+        "w": 20,
+        "h": 20
+      }
     },
     {
       "asset": "prop_poste_concreto",
@@ -837,5 +886,17 @@
       ],
       "replace": "placeholder_arvore"
     }
-  ]
+  ],
+  "shadows": {
+    "opacity": 0.35,
+    "player": "fx_shadow_s",
+    "objects": {
+      "prop_poste_concreto": "fx_shadow_l",
+      "veg_arvore_grande": "fx_shadow_l",
+      "veg_goiabeira": "fx_shadow_l",
+      "prop_orelhao": "fx_shadow_m",
+      "prop_lixeira": "fx_shadow_m",
+      "prop_cadeira_plastica": "fx_shadow_m"
+    }
+  }
 }
