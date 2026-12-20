@@ -19,6 +19,8 @@ jobs:
         run: python -m unittest discover -s tools -v
       - name: Validar assets
         run: python tools/validate_assets.py
+      - name: TileSet da rua em dia com o JSON
+        run: python tools/build_tileset.py --check
 
   game-tests:
     name: Testes do jogo (Godot + GUT)

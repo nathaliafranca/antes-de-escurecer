@@ -17,6 +17,7 @@ const OBJECT_DATA: Array[InteractableData] = [
 @export_file("*.txt") var layout_path: String = "res://data/maps/rua_01.txt"
 
 @onready var ground: TileMapLayer = $Ground
+@onready var structures: TileMapLayer = $Structures
 @onready var objects: Node2D = $Objects
 @onready var player: Player = $Player
 
@@ -26,8 +27,7 @@ func _ready() -> void:
 	var layout := MapLayout.load_file(layout_path)
 	for e in layout.errors:
 		push_error(e)
-	for cell in layout.cells:
-		ground.set_cell(cell, 0, Vector2i(layout.cells[cell], 0))
+	_paint_terrain(layout)
 	_spawn_objects(layout)
 	player.position = layout.spawn_position()
 	var camera: Camera2D = player.get_node("Camera2D")
@@ -43,6 +43,22 @@ func _ready() -> void:
 ## Cada dia começa na posição inicial (a calçada em frente à casa).
 func _on_day_started(_day: int) -> void:
 	player.position = _spawn_position
+
+## Pinta o chão (calçada, asfalto, grama com transições) e as peças sólidas por cima.
+func _paint_terrain(layout: MapLayout) -> void:
+	var plan := TerrainPlan.build(layout)
+	var tile_set := ground.tile_set
+	var by_source := {
+		TerrainPlan.SOURCE_STREET: TileNames.index(tile_set, TerrainPlan.SOURCE_STREET),
+		TerrainPlan.SOURCE_PLACEHOLDER: TileNames.index(tile_set, TerrainPlan.SOURCE_PLACEHOLDER),
+	}
+	for cell in plan.ground:
+		ground.set_cell(cell, TerrainPlan.SOURCE_STREET, by_source[TerrainPlan.SOURCE_STREET][plan.ground[cell]])
+	# Grama por último: o terreno automático escolhe as peças de transição nas bordas.
+	ground.set_cells_terrain_connect(plan.grass, 0, 0, false)
+	for cell in plan.structures:
+		var piece: Dictionary = plan.structures[cell]
+		structures.set_cell(cell, piece.source, by_source[piece.source][piece.name])
 
 func _spawn_objects(layout: MapLayout) -> void:
 	var by_symbol := {}
