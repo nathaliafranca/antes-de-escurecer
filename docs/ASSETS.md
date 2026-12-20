@@ -128,6 +128,8 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 |---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
 
+**Chuva de verão e enxurrada** · 2026-12-20 · `assets/fx/chuva/` e `art_source/chuva/` · Efeitos originais por Codex (IA), licença do projeto. Prévia com o estudo de rua do #3 e jogador do #2.
+
 ## 5. Estratégia de arte
 
 1. **Agora (placeholder):** tileset provisório do projeto.
