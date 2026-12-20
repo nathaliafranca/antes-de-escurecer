@@ -124,6 +124,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 Todo asset de terceiros entra aqui **antes** de ser usado.
 
+**Venda Sol com balcão, vendeiro e prateleiras** · 2026-12-20 · `tileset_interior_mercearia`, `props/interior_mercearia`, `npc_vendeiro_idle` e `art_source/interior_mercearia`. Desenho original por Codex (IA) na paleta Entardecer, licença do projeto. Prévia com jogador do PR #2.
+
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
