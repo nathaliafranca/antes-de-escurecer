@@ -103,7 +103,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Menu, inventário (grade) | P1 |
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
 
-##### Registro de licenças da interface de diálogo
+#### Registro de licenças da interface de diálogo
 
 | Pacote | Origem | Licença | Data |
 |---|---|---|---|
@@ -115,7 +115,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 - Avó `51190759-590f-5e66-a18e-9329e354d456`
 - Vendeiro `56ef9390-6d0d-5682-9e37-166c29d5cf7f`
 
-## 3.7 Efeitos
+### 3.7 Efeitos
 | Asset | Prio |
 |---|---|
 | Sombras (círculo suave sob personagens e objetos) | P0 |
