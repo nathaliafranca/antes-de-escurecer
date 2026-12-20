@@ -43,3 +43,6 @@ O fim do dia mostra uma tela de resumo (`DaySummary`, lógica pura) e "dormir" c
 
 ## 014 — Exportação
 Export templates do Godot 4.8 instalados (Web e Windows). O filtro de inclusão `data/maps/*.txt` é obrigatório: arquivos .txt não entram no pacote por padrão (sem ele o mapa some na build). Windows verificado rodando; Web exportada mas não confirmada em navegador real. Novos dados em formato não-recurso (txt/json) precisam entrar no `include_filter`.
+
+## 015 — Colaboração entre agentes
+Divisão: Codex + PixelLab produzem a arte; Claude Code faz engenharia e integração; a autora decide e faz o merge. Regras em `docs/COLABORACAO.md`, `CLAUDE.md` e `AGENTS.md`; validador de assets em `tools/validate_assets.py`; CI em `.github/workflows/ci.yml` (ainda não executado no GitHub).

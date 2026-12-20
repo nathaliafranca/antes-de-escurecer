@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  assets:
+    name: Validar assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Testes do validador
+        run: python -m unittest discover -s tools -v
+      - name: Validar assets
+        run: python tools/validate_assets.py
+
+  game-tests:
+    name: Testes do jogo (Godot + GUT)
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.8-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot
+        run: |
+          curl -sL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+          chmod +x godot
+      - name: Importar projeto
+        run: ./godot --headless --path . --import || true
+      - name: Rodar testes
+        run: ./godot --headless --path . -s addons/gut/gut_cmdln.gd -gexit

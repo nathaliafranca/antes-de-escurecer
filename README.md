@@ -9,6 +9,8 @@ Dois reais no bolso, uma tarde livre e a mãe prestes a chamar.
 - Alvo: navegador (web) e Windows
 - Planejamento: [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md)
 - Decisões técnicas: [docs/DECISOES.md](docs/DECISOES.md)
+- Colaboração entre agentes (Claude Code e Codex): [docs/COLABORACAO.md](docs/COLABORACAO.md)
+- Contrato de arte: [docs/ART_GUIDELINES.md](docs/ART_GUIDELINES.md)
 - Elementos brasileiros (lista de acompanhamento): [docs/ELEMENTOS_BRASILEIROS.md](docs/ELEMENTOS_BRASILEIROS.md)
 
 ## Rodar os testes
