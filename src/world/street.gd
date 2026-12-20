@@ -19,6 +19,8 @@ const OBJECT_DATA: Array[InteractableData] = [
 @onready var objects: Node2D = $Objects
 @onready var player: Player = $Player
 
+var _spawn_position := Vector2.ZERO
+
 func _ready() -> void:
 	var layout := MapLayout.load_file(layout_path)
 	for e in layout.errors:
@@ -33,19 +35,13 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_right = px.x
 	camera.limit_bottom = px.y
-	EventBus.day_ended.connect(_on_day_ended)
+	_spawn_position = layout.spawn_position()
+	EventBus.day_started.connect(_on_day_started)
 	GameState.start_new_game()
 
-func _on_day_ended(reason: StringName) -> void:
-	# Texto provisório; o fim de dia completo (resumo, novo dia) vem no M6.
-	if reason == &"patience":
-		EventBus.dialog_requested.emit(PackedStringArray([
-			"A mãe perdeu a paciência: \"Entra agora, menino(a)!\"",
-			"(Fim do dia.)"]))
-	else:
-		EventBus.dialog_requested.emit(PackedStringArray([
-			"Escureceu! A mãe chamou lá de dentro: \"Já deu a hora!\"",
-			"(Fim do dia.)"]))
+## Cada dia começa na posição inicial (a calçada em frente à casa).
+func _on_day_started(_day: int) -> void:
+	player.position = _spawn_position
 
 func _spawn_objects(layout: MapLayout) -> void:
 	var by_symbol := {}

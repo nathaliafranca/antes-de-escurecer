@@ -37,3 +37,6 @@ Lógica pura em `ClockModel`, `PatienceModel`, `Inventory`; estado global em aut
 
 ## 012 — M5: missão do chinelo
 Regras puras em `ChineloQuest` (idle → broken → fixed), narração em `ChineloQuestController`, estado em `GameState.chinelo`. Pegar itens do chão é genérico (`InteractableData.give_item`). Mapa: dígito = objeto sobre grama. A cadeira de plástico (calçada) é onde se conserta. **Valores PROVISÓRIOS aguardando aprovação** (regra de negócio): chinelo arrebenta após 20 s andando (não há atividades ainda para ser o gatilho real) e a velocidade cai para 60% (40% mais lento). Em `data/config/balance.tres`.
+
+## 013 — M6: fim de dia, aviso da mãe e build
+O fim do dia mostra uma tela de resumo (`DaySummary`, lógica pura) e "dormir" começa o dia seguinte mantendo inventário e missões (`GameState.start_new_day`). A mãe avisa na tela, sem pausar, 30 min antes de escurecer e quando a paciência fica baixa (uma vez por dia). **Valor PROVISÓRIO aguardando aprovação:** `mother_call_minutes_before_end = 30`. Presets de exportação Web e Windows em `export_presets.cfg` (NÃO testados: faltam os export templates do Godot 4.8 na máquina).

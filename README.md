@@ -17,3 +17,11 @@ Dois reais no bolso, uma tarde livre e a mãe prestes a chamar.
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gexit
 ```
 (no Windows via winget, use o executável `Godot_..._console.exe` se o alias `godot` não existir)
+
+## Gerar a build
+
+1. No Godot: **Editor → Gerenciar Templates de Exportação → Baixar e Instalar** (uma vez só).
+2. **Projeto → Exportar**, escolha **Web** (navegador, pasta `build/web/`) ou **Windows** (`build/windows/`).
+3. Web: para testar localmente, sirva a pasta `build/web/` com um servidor (ex.: `python -m http.server`) e abra `http://localhost:8000`. No itch.io, envie a pasta zipada como "HTML".
+
+As configurações estão em `export_presets.cfg` (a pasta `build/` não vai para o Git).

@@ -18,6 +18,9 @@ extends Resource
 @export var patience_low_threshold: float = 25.0
 @export var patience_warn_threshold: float = 50.0
 
+## A mãe chama (aviso na tela) quando faltam tantos minutos de jogo para escurecer.
+@export var mother_call_minutes_before_end: int = 30
+
 @export_group("Inventário")
 @export var inventory_capacity: int = 6
 

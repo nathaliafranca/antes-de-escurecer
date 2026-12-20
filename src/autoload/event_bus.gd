@@ -18,3 +18,8 @@ signal day_ended(reason: StringName)
 signal player_walked(seconds: float)
 ## O jogador interagiu com um objeto. `id` é o id do InteractableData.
 signal interaction_performed(id: StringName)
+
+## Um novo dia começou (também no primeiro). `day` conta a partir de 1.
+signal day_started(day: int)
+## A mãe chamou (aviso, sem pausar). `reason`: &"time" (está escurecendo) ou &"patience".
+signal mother_called(reason: StringName)

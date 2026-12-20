@@ -26,6 +26,8 @@ func stop() -> void:
 func _ready() -> void:
 	EventBus.dialog_requested.connect(_on_dialog_requested)
 	EventBus.dialog_finished.connect(_on_dialog_finished)
+	EventBus.day_ended.connect(_on_day_ended)
+	EventBus.day_started.connect(_on_day_started)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _state_machine.current_state.name != &"Interacting":
@@ -38,4 +40,10 @@ func _on_dialog_requested(_lines: PackedStringArray) -> void:
 func _on_dialog_finished() -> void:
 	if GameClock.day_over:
 		return  # o dia acabou: continua parado (o fim de dia completo vem no M6)
+	_state_machine.transition_to(&"Idle")
+
+func _on_day_ended(_reason: StringName) -> void:
+	_state_machine.transition_to(&"Interacting")  # parado até o jogador escolher dormir
+
+func _on_day_started(_day: int) -> void:
 	_state_machine.transition_to(&"Idle")

@@ -12,6 +12,7 @@ patience_start = 100.0
 patience_decay_per_game_hour = 5.0
 patience_low_threshold = 25.0
 patience_warn_threshold = 50.0
+mother_call_minutes_before_end = 30
 inventory_capacity = 6
 chinelo_break_after_walk_seconds = 20.0
 chinelo_broken_speed_multiplier = 0.6

@@ -12,15 +12,19 @@ const COLOR_LOW := Color(0.9, 0.3, 0.3)
 @onready var patience_bar: ProgressBar = $PatienceBox/Bar
 @onready var inventory_bar: HBoxContainer = $InventoryBar
 @onready var quest_label: Label = $QuestLabel
+@onready var call_banner: Label = $CallBanner
 
 var _target: Interactable
 var _dialog_open := false
+var _banner_id := 0
 
 func _ready() -> void:
 	EventBus.interaction_target_changed.connect(_on_target_changed)
 	EventBus.dialog_requested.connect(func(_l): _set_dialog_open(true))
 	EventBus.dialog_finished.connect(func(): _set_dialog_open(false))
 	EventBus.time_changed.connect(_on_time_changed)
+	EventBus.mother_called.connect(_on_mother_called)
+	EventBus.day_started.connect(func(_d): call_banner.visible = false; _on_time_changed(GameClock.model.whole_minutes()))
 	GameState.patience.changed.connect(_on_patience_changed)
 	GameState.inventory.changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
@@ -55,7 +59,7 @@ func _update_quest() -> void:
 			else "Achar um prego")
 
 func _on_time_changed(minutes: int) -> void:
-	clock_label.text = ClockModel.format_minutes(minutes)
+	clock_label.text = "Dia %d  %s" % [GameState.day, ClockModel.format_minutes(minutes)]
 
 func _on_patience_changed(value: float, _delta: float, _reason: StringName) -> void:
 	patience_bar.value = value
@@ -103,3 +107,14 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 			label.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.15))
 			slot.add_child(label)
 	return slot
+
+func _on_mother_called(reason: StringName) -> void:
+	# Texto provisório.
+	call_banner.text = "Mãe: \"Eu tô ficando sem paciência com você!\"" if reason == &"patience" \
+			else "Mãe: \"Já tá escurecendo, hein! Daqui a pouco é pra entrar!\""
+	call_banner.visible = true
+	_banner_id += 1
+	var id := _banner_id
+	await get_tree().create_timer(5.0).timeout
+	if id == _banner_id and is_instance_valid(call_banner):
+		call_banner.visible = false

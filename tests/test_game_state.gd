@@ -59,3 +59,47 @@ func test_velocidade_reduzida_deixa_o_tempo_mais_lento():
 	GameState.start_new_game()
 	GameClock.tick(100.0)
 	assert_lt(lento, GameClock.model.minutes)
+
+func test_novo_dia_mantem_inventario_e_chinelo_mas_reinicia_relogio_e_paciencia():
+	GameState.inventory.add(&"prego")
+	GameState.chinelo.on_walked(1000.0)
+	GameClock.tick(100.0)
+	GameState.start_new_day()
+	assert_eq(GameState.day, 2)
+	assert_eq(GameState.inventory.count(&"prego"), 1)
+	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN)
+	assert_eq(GameClock.model.whole_minutes(), 8 * 60)
+	assert_eq(GameState.patience.value, GameState.patience.max_value)
+	assert_false(GameClock.day_over)
+
+func test_novo_jogo_volta_ao_dia_1():
+	GameState.start_new_day()
+	GameState.start_new_game()
+	assert_eq(GameState.day, 1)
+
+func test_novo_dia_emite_day_started():
+	watch_signals(EventBus)
+	GameState.start_new_day()
+	assert_signal_emitted_with_parameters(EventBus, "day_started", [2])
+
+func test_mae_chama_antes_de_escurecer_uma_vez_so():
+	watch_signals(EventBus)
+	GameClock.tick(410.0)  # 18:44: passou das 18:30 e ainda é antes das 19:00
+	assert_signal_emit_count(EventBus, "mother_called", 1)
+	assert_signal_emitted_with_parameters(EventBus, "mother_called", [&"time"])
+	GameClock.tick(10.0)
+	assert_signal_emit_count(EventBus, "mother_called", 1)
+
+func test_mae_chama_quando_a_paciencia_fica_baixa():
+	watch_signals(EventBus)
+	GameState.patience.change(-80.0, &"teste")
+	assert_signal_emitted_with_parameters(EventBus, "mother_called", [&"patience"])
+	GameState.patience.change(-5.0, &"teste")
+	assert_signal_emit_count(EventBus, "mother_called", 1)
+
+func test_aviso_da_mae_reinicia_no_dia_seguinte():
+	GameClock.tick(410.0)
+	GameState.start_new_day()
+	watch_signals(EventBus)
+	GameClock.tick(410.0)
+	assert_signal_emit_count(EventBus, "mother_called", 1)
