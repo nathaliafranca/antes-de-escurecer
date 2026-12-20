@@ -92,4 +92,4 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 7. Painel (conte quantos faltam)
 
-Acompanhe as linhas marcadas em cada seção. 🟦 indica arte entregue e ✅ indica integração confirmada no jogo.
+Atualize quando quiser: **total** 24 · ⬜ 24 · 🟨 0 · 🟦 0 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
