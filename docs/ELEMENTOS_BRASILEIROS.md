@@ -45,7 +45,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Cortina de pia | prop | P1 | Esconde o produto de limpeza; esconde-esconde? |
 | ⬜ | Ímãs de geladeira | prop | P2 | Detalhe de cenário, cada casa com os seus (assumi "irmãs de geladeira" = ímãs; confirme) |
 | ⬜ | Capa de crochê no botijão | prop | P1 | Detalhe de cozinha da casa e da avó |
-| ⬜ | Piso de caquinho | tile | P1 | Piso da cozinha ou da varanda da avó |
+| 🟦 | Piso de caquinho | tile | P1 | [Calçada da venda](../art_source/rua/previa_rua.png), com meio-fio ao sul. Adaptar para uso interno na cozinha ou varanda da avó |
 | ⬜ | Pão francês | comida/item | P0 | Comprar na padaria; mandado da avó ou da mãe |
 
 ## 3. Sala e quarto
