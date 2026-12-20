@@ -196,7 +196,7 @@ Cada construção, prop ou vegetação com colisão ou interação vem com um **
 ```
 
 - **`footprint`**: área do chão que o objeto ocupa (colisão sólida). Em construções, por padrão fica nos **2 tiles (32 px) de baixo**, na largura toda. O artista só *indica* a área; a colisão é montada no jogo.
-- **`interaction`**: ponto no chão, **logo abaixo da linha de base**, onde o jogador pode interagir (ex.: em frente à porta). O ícone/visual da porta faz parte da arte.
+- **`interaction`**: ponto no chão, **logo abaixo da linha de base**, onde o jogador pode interagir (ex.: em frente à porta). O ícone/visual da porta faz parte da arte. Por ficar à frente do objeto, a área **pode passar do canvas**: começa na base ou acima dela (`y` de 0 até a altura do canvas) e vai **até 16 px abaixo da base** e 8 px para cada lado. O `footprint` (colisão), ao contrário, fica sempre dentro do canvas. (Esclarecido junto com o validador em `tools/validate_assets.py`.)
 - **`overhead`** (opcional): PNG de **mesmo canvas e origem** só com o que desenha **por cima** do jogador (toldo, beiral, copa de árvore onde se anda por baixo). O PNG principal vem sem esses pixels.
 - Colisão de **árvore e poste**: só o tronco/base, por exemplo 8×6 px na base.
 - O **orelhão passa a ser sólido** (footprint pequeno, ex.: 10×6), com a interação na frente. Hoje ele é atravessável.

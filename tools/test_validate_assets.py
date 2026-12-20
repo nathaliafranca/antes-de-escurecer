@@ -79,6 +79,50 @@ class ValidatorTest(unittest.TestCase):
             "overhead": "bld_casa_overhead.png"}))
         self.assertEqual(self.run_v().errors, [])
 
+    def _bld(self, interaction):
+        base = self.assets / "sprites/buildings"
+        png(base / "bld_casa.png", (160, 96))
+        (base / "bld_casa.json").write_text(json.dumps({
+            "canvas": [160, 96], "origin": "bottom_left",
+            "footprint": {"x": 0, "y": 64, "w": 160, "h": 32}, "interaction": interaction}))
+        return self.run_v().errors
+
+    def test_interacao_abaixo_da_base_e_valida(self):
+        # exemplo do contrato: ponto no chão logo abaixo da linha de base
+        self.assertEqual(self._bld([{"id": "porta", "x": 72, "y": 96, "w": 16, "h": 16}]), [])
+
+    def test_interacao_pode_comecar_acima_da_base_e_invadir_o_chao(self):
+        self.assertEqual(self._bld([{"id": "porta", "x": 72, "y": 80, "w": 16, "h": 32}]), [])
+
+    def test_interacao_nao_pode_passar_de_16px_abaixo_da_base(self):
+        errs = self._bld([{"id": "porta", "x": 72, "y": 96, "w": 16, "h": 17}])
+        self.assertTrue(any("o máximo é 16" in e for e in errs), errs)
+
+    def test_interacao_nao_pode_comecar_abaixo_da_base(self):
+        errs = self._bld([{"id": "porta", "x": 72, "y": 97, "w": 16, "h": 8}])
+        self.assertTrue(any("começa em y=97" in e for e in errs), errs)
+
+    def test_interacao_acima_do_topo_e_erro(self):
+        errs = self._bld([{"id": "porta", "x": 72, "y": -1, "w": 16, "h": 16}])
+        self.assertTrue(any("começa em y=-1" in e for e in errs), errs)
+
+    def test_interacao_pode_passar_8px_dos_lados_mas_nao_mais(self):
+        self.assertEqual(self._bld([{"id": "a", "x": -8, "y": 96, "w": 16, "h": 16}]), [])
+        errs = self._bld([{"id": "a", "x": -9, "y": 96, "w": 16, "h": 16}])
+        self.assertTrue(any("dos lados" in e for e in errs), errs)
+
+    def test_interacao_com_tamanho_zero_e_erro(self):
+        errs = self._bld([{"id": "a", "x": 10, "y": 96, "w": 0, "h": 16}])
+        self.assertTrue(any("positivas" in e for e in errs), errs)
+
+    def test_footprint_continua_exigindo_ficar_dentro_do_canvas(self):
+        base = self.assets / "sprites/props"
+        png(base / "prop_tv.png", (46, 48))
+        (base / "prop_tv.json").write_text(json.dumps({
+            "canvas": [46, 48], "origin": "bottom_center",
+            "footprint": {"x": 1, "y": 36, "w": 44, "h": 13}}))
+        self.assertTrue(any("'footprint' sai do canvas" in e for e in self.run_v().errors))
+
     def test_footprint_fora_do_canvas(self):
         base = self.assets / "sprites/buildings"
         png(base / "bld_casa.png", (160, 96))
