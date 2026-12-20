@@ -90,4 +90,4 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 7. Painel (conte quantos faltam)
 
-Atualize quando quiser: **total** 28 · ⬜ 27 · 🟨 0 · 🟦 1 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
+Atualize quando quiser: **total** 24 · ⬜ 24 · 🟨 0 · 🟦 0 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
