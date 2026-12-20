@@ -1,0 +1,30 @@
+{
+ "objects": {
+  "prateleira_0": {"prompt": "Olhar a prateleira", "lines": [
+    "Pacotes e mais pacotes: bolacha, biscoito de polvilho e salgadinho.",
+    "Tudo por um real, ou perto disso."]},
+  "prateleira_1": {"prompt": "Olhar a prateleira", "lines": [
+    "Arroz, feijão, farinha e macarrão, em fila indiana.",
+    "As latas de goiabada ficam lá em cima, onde criança não alcança."]},
+  "tubaina": {"prompt": "Olhar a geladeira", "lines": [
+    "Tubaína geladinha, de garrafa e de saquinho.",
+    "(Comprar: em breve.)"]},
+  "pao": {"prompt": "Olhar o cesto", "lines": [
+    "Pão francês quentinho no cesto, com cheiro de manhã.",
+    "(Comprar: em breve.)"]},
+  "picole": {"prompt": "Olhar o freezer", "lines": [
+    "Picolé de coco, de uva e de limão, com a neve do freezer ainda saindo.",
+    "(Comprar: em breve.)"]},
+  "frutas": {"prompt": "Olhar as frutas", "lines": [
+    "Banana, maçã e mamão. A manga ainda tá verde."]},
+  "balanca": {"prompt": "Olhar a balança", "lines": [
+    "Balança de ponteiro. Dizem que o vendedor pesa com o dedão."]}
+ },
+ "talk": {
+  "vendeiro": {"prompt": "Falar com o vendedor", "pools": [
+    ["Mercearia. O dono está de olho no troco de todo mundo.", "(Compras: em breve.)"],
+    ["\"Fiado só anotando na caderneta, hein.\"", "(Compras: em breve.)"],
+    ["\"Cuidado com a tubaína, que tá geladinha demais!\""]]},
+  "mercearia": {"prompt": "Falar com o vendedor", "alias": "vendeiro"}
+ }
+}

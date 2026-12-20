@@ -6,7 +6,7 @@
 script = ExtResource("1")
 map_symbol = "m"
 id = &"mercearia"
-prompt = "Olhar a mercearia"
-lines = PackedStringArray("Mercearia. O dono está de olho no troco de todo mundo.", "(Compras: em breve.)")
+prompt = "Entrar na mercearia"
+lines = PackedStringArray()
 visual_rect = Rect2(-6, -24, 12, 16)
 color = Color(0.9, 0.75, 0.2, 1)

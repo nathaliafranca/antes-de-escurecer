@@ -8,7 +8,7 @@ extends Node
 
 const STREET := &"rua"
 ## id do objeto-porta na rua → sala.
-const DOORS := {&"casa": &"casa"}
+const DOORS := {&"casa": &"casa", &"mercearia": &"mercearia"}
 const INTERIOR_SCENE := preload("res://src/world/interior.tscn")
 const SCREEN := Rect2i(0, 0, 480, 270)
 
