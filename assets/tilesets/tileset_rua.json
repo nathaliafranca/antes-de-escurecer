@@ -1,0 +1,1009 @@
+{
+  "tile_size": 16,
+  "canvas": [
+    256,
+    128
+  ],
+  "mask_bits": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "tiles": {
+    "grama_0": {
+      "atlas": [
+        0,
+        0
+      ],
+      "solid": false
+    },
+    "grama_1": {
+      "atlas": [
+        1,
+        0
+      ],
+      "solid": false
+    },
+    "grama_2": {
+      "atlas": [
+        2,
+        0
+      ],
+      "solid": false
+    },
+    "grama_3": {
+      "atlas": [
+        3,
+        0
+      ],
+      "solid": false
+    },
+    "asfalto_0": {
+      "atlas": [
+        4,
+        0
+      ],
+      "solid": false
+    },
+    "asfalto_1": {
+      "atlas": [
+        5,
+        0
+      ],
+      "solid": false
+    },
+    "asfalto_2": {
+      "atlas": [
+        6,
+        0
+      ],
+      "solid": false
+    },
+    "asfalto_3": {
+      "atlas": [
+        7,
+        0
+      ],
+      "solid": false
+    },
+    "calcada_0": {
+      "atlas": [
+        8,
+        0
+      ],
+      "solid": false
+    },
+    "calcada_1": {
+      "atlas": [
+        9,
+        0
+      ],
+      "solid": false
+    },
+    "calcada_2": {
+      "atlas": [
+        10,
+        0
+      ],
+      "solid": false
+    },
+    "calcada_3": {
+      "atlas": [
+        11,
+        0
+      ],
+      "solid": false
+    },
+    "terra_0": {
+      "atlas": [
+        12,
+        0
+      ],
+      "solid": false
+    },
+    "terra_1": {
+      "atlas": [
+        13,
+        0
+      ],
+      "solid": false
+    },
+    "terra_2": {
+      "atlas": [
+        14,
+        0
+      ],
+      "solid": false
+    },
+    "terra_3": {
+      "atlas": [
+        15,
+        0
+      ],
+      "solid": false
+    },
+    "meio_fio_norte_0": {
+      "atlas": [
+        0,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_norte_1": {
+      "atlas": [
+        1,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_norte_2": {
+      "atlas": [
+        2,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_norte_3": {
+      "atlas": [
+        3,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_sul_0": {
+      "atlas": [
+        4,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_sul_1": {
+      "atlas": [
+        5,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_sul_2": {
+      "atlas": [
+        6,
+        1
+      ],
+      "solid": false
+    },
+    "meio_fio_sul_3": {
+      "atlas": [
+        7,
+        1
+      ],
+      "solid": false
+    },
+    "faixa_superior": {
+      "atlas": [
+        8,
+        1
+      ],
+      "solid": false
+    },
+    "faixa_inferior": {
+      "atlas": [
+        9,
+        1
+      ],
+      "solid": false
+    },
+    "caquinho_0": {
+      "atlas": [
+        10,
+        1
+      ],
+      "solid": false
+    },
+    "caquinho_1": {
+      "atlas": [
+        11,
+        1
+      ],
+      "solid": false
+    },
+    "mata_0": {
+      "atlas": [
+        12,
+        1
+      ],
+      "solid": true
+    },
+    "mata_1": {
+      "atlas": [
+        13,
+        1
+      ],
+      "solid": true
+    },
+    "mata_2": {
+      "atlas": [
+        14,
+        1
+      ],
+      "solid": true
+    },
+    "mata_3": {
+      "atlas": [
+        15,
+        1
+      ],
+      "solid": true
+    },
+    "bueiro_norte": {
+      "atlas": [
+        0,
+        2
+      ],
+      "solid": false
+    },
+    "bueiro_sul": {
+      "atlas": [
+        1,
+        2
+      ],
+      "solid": false
+    },
+    "grama_calcada_000": {
+      "atlas": [
+        2,
+        2
+      ],
+      "solid": false,
+      "mask": 0
+    },
+    "grama_calcada_001": {
+      "atlas": [
+        3,
+        2
+      ],
+      "solid": false,
+      "mask": 1
+    },
+    "grama_calcada_004": {
+      "atlas": [
+        4,
+        2
+      ],
+      "solid": false,
+      "mask": 4
+    },
+    "grama_calcada_005": {
+      "atlas": [
+        5,
+        2
+      ],
+      "solid": false,
+      "mask": 5
+    },
+    "grama_calcada_007": {
+      "atlas": [
+        6,
+        2
+      ],
+      "solid": false,
+      "mask": 7
+    },
+    "grama_calcada_016": {
+      "atlas": [
+        7,
+        2
+      ],
+      "solid": false,
+      "mask": 16
+    },
+    "grama_calcada_017": {
+      "atlas": [
+        8,
+        2
+      ],
+      "solid": false,
+      "mask": 17
+    },
+    "grama_calcada_020": {
+      "atlas": [
+        9,
+        2
+      ],
+      "solid": false,
+      "mask": 20
+    },
+    "grama_calcada_021": {
+      "atlas": [
+        10,
+        2
+      ],
+      "solid": false,
+      "mask": 21
+    },
+    "grama_calcada_023": {
+      "atlas": [
+        11,
+        2
+      ],
+      "solid": false,
+      "mask": 23
+    },
+    "grama_calcada_028": {
+      "atlas": [
+        12,
+        2
+      ],
+      "solid": false,
+      "mask": 28
+    },
+    "grama_calcada_029": {
+      "atlas": [
+        13,
+        2
+      ],
+      "solid": false,
+      "mask": 29
+    },
+    "grama_calcada_031": {
+      "atlas": [
+        14,
+        2
+      ],
+      "solid": false,
+      "mask": 31
+    },
+    "grama_calcada_064": {
+      "atlas": [
+        15,
+        2
+      ],
+      "solid": false,
+      "mask": 64
+    },
+    "grama_calcada_065": {
+      "atlas": [
+        0,
+        3
+      ],
+      "solid": false,
+      "mask": 65
+    },
+    "grama_calcada_068": {
+      "atlas": [
+        1,
+        3
+      ],
+      "solid": false,
+      "mask": 68
+    },
+    "grama_calcada_069": {
+      "atlas": [
+        2,
+        3
+      ],
+      "solid": false,
+      "mask": 69
+    },
+    "grama_calcada_071": {
+      "atlas": [
+        3,
+        3
+      ],
+      "solid": false,
+      "mask": 71
+    },
+    "grama_calcada_080": {
+      "atlas": [
+        4,
+        3
+      ],
+      "solid": false,
+      "mask": 80
+    },
+    "grama_calcada_081": {
+      "atlas": [
+        5,
+        3
+      ],
+      "solid": false,
+      "mask": 81
+    },
+    "grama_calcada_084": {
+      "atlas": [
+        6,
+        3
+      ],
+      "solid": false,
+      "mask": 84
+    },
+    "grama_calcada_085": {
+      "atlas": [
+        7,
+        3
+      ],
+      "solid": false,
+      "mask": 85
+    },
+    "grama_calcada_087": {
+      "atlas": [
+        8,
+        3
+      ],
+      "solid": false,
+      "mask": 87
+    },
+    "grama_calcada_092": {
+      "atlas": [
+        9,
+        3
+      ],
+      "solid": false,
+      "mask": 92
+    },
+    "grama_calcada_093": {
+      "atlas": [
+        10,
+        3
+      ],
+      "solid": false,
+      "mask": 93
+    },
+    "grama_calcada_095": {
+      "atlas": [
+        11,
+        3
+      ],
+      "solid": false,
+      "mask": 95
+    },
+    "grama_calcada_112": {
+      "atlas": [
+        12,
+        3
+      ],
+      "solid": false,
+      "mask": 112
+    },
+    "grama_calcada_113": {
+      "atlas": [
+        13,
+        3
+      ],
+      "solid": false,
+      "mask": 113
+    },
+    "grama_calcada_116": {
+      "atlas": [
+        14,
+        3
+      ],
+      "solid": false,
+      "mask": 116
+    },
+    "grama_calcada_117": {
+      "atlas": [
+        15,
+        3
+      ],
+      "solid": false,
+      "mask": 117
+    },
+    "grama_calcada_119": {
+      "atlas": [
+        0,
+        4
+      ],
+      "solid": false,
+      "mask": 119
+    },
+    "grama_calcada_124": {
+      "atlas": [
+        1,
+        4
+      ],
+      "solid": false,
+      "mask": 124
+    },
+    "grama_calcada_125": {
+      "atlas": [
+        2,
+        4
+      ],
+      "solid": false,
+      "mask": 125
+    },
+    "grama_calcada_127": {
+      "atlas": [
+        3,
+        4
+      ],
+      "solid": false,
+      "mask": 127
+    },
+    "grama_calcada_193": {
+      "atlas": [
+        4,
+        4
+      ],
+      "solid": false,
+      "mask": 193
+    },
+    "grama_calcada_197": {
+      "atlas": [
+        5,
+        4
+      ],
+      "solid": false,
+      "mask": 197
+    },
+    "grama_calcada_199": {
+      "atlas": [
+        6,
+        4
+      ],
+      "solid": false,
+      "mask": 199
+    },
+    "grama_calcada_209": {
+      "atlas": [
+        7,
+        4
+      ],
+      "solid": false,
+      "mask": 209
+    },
+    "grama_calcada_213": {
+      "atlas": [
+        8,
+        4
+      ],
+      "solid": false,
+      "mask": 213
+    },
+    "grama_calcada_215": {
+      "atlas": [
+        9,
+        4
+      ],
+      "solid": false,
+      "mask": 215
+    },
+    "grama_calcada_221": {
+      "atlas": [
+        10,
+        4
+      ],
+      "solid": false,
+      "mask": 221
+    },
+    "grama_calcada_223": {
+      "atlas": [
+        11,
+        4
+      ],
+      "solid": false,
+      "mask": 223
+    },
+    "grama_calcada_241": {
+      "atlas": [
+        12,
+        4
+      ],
+      "solid": false,
+      "mask": 241
+    },
+    "grama_calcada_245": {
+      "atlas": [
+        13,
+        4
+      ],
+      "solid": false,
+      "mask": 245
+    },
+    "grama_calcada_247": {
+      "atlas": [
+        14,
+        4
+      ],
+      "solid": false,
+      "mask": 247
+    },
+    "grama_calcada_253": {
+      "atlas": [
+        15,
+        4
+      ],
+      "solid": false,
+      "mask": 253
+    },
+    "grama_calcada_255": {
+      "atlas": [
+        0,
+        5
+      ],
+      "solid": false,
+      "mask": 255
+    },
+    "asfalto_calcada_000": {
+      "atlas": [
+        1,
+        5
+      ],
+      "solid": false,
+      "mask": 0
+    },
+    "asfalto_calcada_001": {
+      "atlas": [
+        2,
+        5
+      ],
+      "solid": false,
+      "mask": 1
+    },
+    "asfalto_calcada_004": {
+      "atlas": [
+        3,
+        5
+      ],
+      "solid": false,
+      "mask": 4
+    },
+    "asfalto_calcada_005": {
+      "atlas": [
+        4,
+        5
+      ],
+      "solid": false,
+      "mask": 5
+    },
+    "asfalto_calcada_007": {
+      "atlas": [
+        5,
+        5
+      ],
+      "solid": false,
+      "mask": 7
+    },
+    "asfalto_calcada_016": {
+      "atlas": [
+        6,
+        5
+      ],
+      "solid": false,
+      "mask": 16
+    },
+    "asfalto_calcada_017": {
+      "atlas": [
+        7,
+        5
+      ],
+      "solid": false,
+      "mask": 17
+    },
+    "asfalto_calcada_020": {
+      "atlas": [
+        8,
+        5
+      ],
+      "solid": false,
+      "mask": 20
+    },
+    "asfalto_calcada_021": {
+      "atlas": [
+        9,
+        5
+      ],
+      "solid": false,
+      "mask": 21
+    },
+    "asfalto_calcada_023": {
+      "atlas": [
+        10,
+        5
+      ],
+      "solid": false,
+      "mask": 23
+    },
+    "asfalto_calcada_028": {
+      "atlas": [
+        11,
+        5
+      ],
+      "solid": false,
+      "mask": 28
+    },
+    "asfalto_calcada_029": {
+      "atlas": [
+        12,
+        5
+      ],
+      "solid": false,
+      "mask": 29
+    },
+    "asfalto_calcada_031": {
+      "atlas": [
+        13,
+        5
+      ],
+      "solid": false,
+      "mask": 31
+    },
+    "asfalto_calcada_064": {
+      "atlas": [
+        14,
+        5
+      ],
+      "solid": false,
+      "mask": 64
+    },
+    "asfalto_calcada_065": {
+      "atlas": [
+        15,
+        5
+      ],
+      "solid": false,
+      "mask": 65
+    },
+    "asfalto_calcada_068": {
+      "atlas": [
+        0,
+        6
+      ],
+      "solid": false,
+      "mask": 68
+    },
+    "asfalto_calcada_069": {
+      "atlas": [
+        1,
+        6
+      ],
+      "solid": false,
+      "mask": 69
+    },
+    "asfalto_calcada_071": {
+      "atlas": [
+        2,
+        6
+      ],
+      "solid": false,
+      "mask": 71
+    },
+    "asfalto_calcada_080": {
+      "atlas": [
+        3,
+        6
+      ],
+      "solid": false,
+      "mask": 80
+    },
+    "asfalto_calcada_081": {
+      "atlas": [
+        4,
+        6
+      ],
+      "solid": false,
+      "mask": 81
+    },
+    "asfalto_calcada_084": {
+      "atlas": [
+        5,
+        6
+      ],
+      "solid": false,
+      "mask": 84
+    },
+    "asfalto_calcada_085": {
+      "atlas": [
+        6,
+        6
+      ],
+      "solid": false,
+      "mask": 85
+    },
+    "asfalto_calcada_087": {
+      "atlas": [
+        7,
+        6
+      ],
+      "solid": false,
+      "mask": 87
+    },
+    "asfalto_calcada_092": {
+      "atlas": [
+        8,
+        6
+      ],
+      "solid": false,
+      "mask": 92
+    },
+    "asfalto_calcada_093": {
+      "atlas": [
+        9,
+        6
+      ],
+      "solid": false,
+      "mask": 93
+    },
+    "asfalto_calcada_095": {
+      "atlas": [
+        10,
+        6
+      ],
+      "solid": false,
+      "mask": 95
+    },
+    "asfalto_calcada_112": {
+      "atlas": [
+        11,
+        6
+      ],
+      "solid": false,
+      "mask": 112
+    },
+    "asfalto_calcada_113": {
+      "atlas": [
+        12,
+        6
+      ],
+      "solid": false,
+      "mask": 113
+    },
+    "asfalto_calcada_116": {
+      "atlas": [
+        13,
+        6
+      ],
+      "solid": false,
+      "mask": 116
+    },
+    "asfalto_calcada_117": {
+      "atlas": [
+        14,
+        6
+      ],
+      "solid": false,
+      "mask": 117
+    },
+    "asfalto_calcada_119": {
+      "atlas": [
+        15,
+        6
+      ],
+      "solid": false,
+      "mask": 119
+    },
+    "asfalto_calcada_124": {
+      "atlas": [
+        0,
+        7
+      ],
+      "solid": false,
+      "mask": 124
+    },
+    "asfalto_calcada_125": {
+      "atlas": [
+        1,
+        7
+      ],
+      "solid": false,
+      "mask": 125
+    },
+    "asfalto_calcada_127": {
+      "atlas": [
+        2,
+        7
+      ],
+      "solid": false,
+      "mask": 127
+    },
+    "asfalto_calcada_193": {
+      "atlas": [
+        3,
+        7
+      ],
+      "solid": false,
+      "mask": 193
+    },
+    "asfalto_calcada_197": {
+      "atlas": [
+        4,
+        7
+      ],
+      "solid": false,
+      "mask": 197
+    },
+    "asfalto_calcada_199": {
+      "atlas": [
+        5,
+        7
+      ],
+      "solid": false,
+      "mask": 199
+    },
+    "asfalto_calcada_209": {
+      "atlas": [
+        6,
+        7
+      ],
+      "solid": false,
+      "mask": 209
+    },
+    "asfalto_calcada_213": {
+      "atlas": [
+        7,
+        7
+      ],
+      "solid": false,
+      "mask": 213
+    },
+    "asfalto_calcada_215": {
+      "atlas": [
+        8,
+        7
+      ],
+      "solid": false,
+      "mask": 215
+    },
+    "asfalto_calcada_221": {
+      "atlas": [
+        9,
+        7
+      ],
+      "solid": false,
+      "mask": 221
+    },
+    "asfalto_calcada_223": {
+      "atlas": [
+        10,
+        7
+      ],
+      "solid": false,
+      "mask": 223
+    },
+    "asfalto_calcada_241": {
+      "atlas": [
+        11,
+        7
+      ],
+      "solid": false,
+      "mask": 241
+    },
+    "asfalto_calcada_245": {
+      "atlas": [
+        12,
+        7
+      ],
+      "solid": false,
+      "mask": 245
+    },
+    "asfalto_calcada_247": {
+      "atlas": [
+        13,
+        7
+      ],
+      "solid": false,
+      "mask": 247
+    },
+    "asfalto_calcada_253": {
+      "atlas": [
+        14,
+        7
+      ],
+      "solid": false,
+      "mask": 253
+    },
+    "asfalto_calcada_255": {
+      "atlas": [
+        15,
+        7
+      ],
+      "solid": false,
+      "mask": 255
+    }
+  }
+}
