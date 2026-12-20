@@ -9,6 +9,7 @@ Dois reais no bolso, uma tarde livre e a mãe prestes a chamar.
 - Alvo: navegador (web) e Windows
 - Planejamento: [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md)
 - Decisões técnicas: [docs/DECISOES.md](docs/DECISOES.md)
+- Elementos brasileiros (lista de acompanhamento): [docs/ELEMENTOS_BRASILEIROS.md](docs/ELEMENTOS_BRASILEIROS.md)
 
 ## Rodar os testes
 

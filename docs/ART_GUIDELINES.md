@@ -169,7 +169,7 @@ Todas as camadas do jogador usam **o mesmo frame (24×32), o mesmo layout de she
 - **Olhos:** 6 cores (castanho escuro, castanho claro, mel, verde, azul, preto).
 - **Cabelo (estilos):** 6: curto/raspado, liso médio, cacheado, black power, rabo de cavalo, maria-chiquinha.
 - **Cabelo (cores):** 5: preto, castanho escuro, castanho, loiro, ruivo.
-- **Roupas:** 3 (ex.: camisa de time genérica + bermuda; regata + bermuda jeans; camiseta + vestido/short). **Sem marcas, escudos ou camisas reais de clubes ou seleção.**
+- **Roupas:** 3 (ex.: camisa de time genérica + bermuda; regata + bermuda jeans; camiseta + vestido/short). **Camisas de clube, seleção e PROERD: só versão "inspirada" (cores e listras, sem escudo, patrocinador ou nome oficial), salvo decisão contrária. Ver [ELEMENTOS_BRASILEIROS.md](ELEMENTOS_BRASILEIROS.md).**
 - **Calçados:** chinelo (genérico, sem marca) e chinelo quebrado (usado na missão do M5).
 
 Novas opções entram só adicionando arquivos e uma linha nos dados. O contrato não muda.
