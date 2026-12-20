@@ -13,3 +13,6 @@ Tiles 16x16, viewport 320x180, movimento suave em 4 direções (sem diagonal). A
 
 ## 004 — Regras de negócio
 Valores da paciência da mãe (e demais atributos) só são definidos na implementação do M4, com aprovação da autora.
+
+## 005 — Versões
+Godot 4.8 (winget) e GUT 9.6.1 (em addons/gut). Renderer Compatibility.
