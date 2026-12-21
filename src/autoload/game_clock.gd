@@ -8,6 +8,8 @@ var day_over := false
 var paused := false
 ## Congelado durante a transição entre áreas (o tempo não passa no fade).
 var frozen := false
+## Retenções por motivo (ex.: "reward", "cutscene"): enquanto houver alguma, o tempo não passa.
+var holds: Dictionary = {}
 ## Multiplicador de velocidade (acessibilidade: <1 deixa o tempo mais lento).
 var speed_scale := 1.0
 
@@ -26,6 +28,7 @@ func start_day() -> void:
 	day_over = false
 	paused = false
 	frozen = false
+	holds.clear()
 	_last_minute = model.whole_minutes()
 	EventBus.time_changed.emit(_last_minute)
 
@@ -41,8 +44,15 @@ func tick(real_seconds: float) -> void:
 	if model.is_over():
 		end_day(&"sunset")
 
+## Segura o relógio por `reason` (a mesma razão pode ser solta depois com release_hold).
+func hold(reason: StringName) -> void:
+	holds[reason] = true
+
+func release_hold(reason: StringName) -> void:
+	holds.erase(reason)
+
 func is_stopped() -> bool:
-	return day_over or paused or frozen
+	return day_over or paused or frozen or not holds.is_empty()
 
 func end_day(reason: StringName) -> void:
 	if day_over:

@@ -26,6 +26,8 @@ var _spawn_position := Vector2.ZERO
 var interactables: Dictionary = {}
 ## Nós do cenário (decalques, aéreos e entidades) criados por StreetScenery.
 var scenery_nodes: Array[Node] = []
+## Sprite do cenário por símbolo do mapa (ex.: "e" = a cadeira). A base do objeto é a `position`.
+var scenery_by_symbol: Dictionary = {}
 ## Limites da câmera na rua (as salas usam a tela inteira).
 var camera_limits := Rect2i()
 
@@ -72,6 +74,9 @@ func _build_scenery() -> void:
 	var built := StreetScenery.populate(data, self)
 	scenery_nodes = built.nodes
 	move_child(built.decals, ground.get_index() + 1)
+	for obj in data.objects:
+		if obj.symbol != null and built.sprites.has(obj.id):
+			scenery_by_symbol[obj.symbol] = built.sprites[obj.id]
 	# o prego some do mapa junto com a coleta (e só volta com a missão)
 	for obj in data.objects:
 		if obj.hide_on_pickup and interactables.has(obj.symbol):

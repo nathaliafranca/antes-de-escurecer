@@ -25,6 +25,8 @@ jobs:
         run: python tools/build_interiors.py --check
       - name: Cenário da rua em dia com o layout
         run: python tools/build_street.py --check
+      - name: Recursos do jogador em dia com a sequência
+        run: python tools/build_player.py --check
 
   game-tests:
     name: Testes do jogo (Godot + GUT)

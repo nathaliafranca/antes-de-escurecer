@@ -9,6 +9,7 @@ func before_each():
 	street = STREET.instantiate()
 	add_child_autofree(street)
 	player = street.get_node("Player")
+	street.get_node("RewardScreen").input_delay_ms = 0
 	await wait_physics_frames(2)
 
 func after_each():
@@ -36,6 +37,12 @@ func _close_dialog() -> void:
 func _go_to(node_pos: Vector2) -> void:
 	player.position = node_pos
 	await wait_physics_frames(3)
+
+func _wait_until(cond: Callable, max_frames: int = 400) -> void:
+	var n := 0
+	while not cond.call() and n < max_frames:
+		await wait_physics_frames(1)
+		n += 1
 
 func _break_chinelo() -> void:
 	EventBus.player_walked.emit(100.0)
@@ -72,27 +79,37 @@ func test_missao_completa():
 	await _close_dialog()
 	await wait_physics_frames(2)
 	assert_false(is_instance_valid(nail), "o prego saiu do mapa")
-	# 2) consertar sentando na cadeira
-	var chair: Node2D = street.get_node("Objects/cadeira")
-	await _go_to(chair.position)
+	# 2) sentar na cadeira, consertar, comemorar e receber a recompensa
+	await _go_to(Vector2(88, 158))
 	await _press_interact()
+	var reward: RewardScreen = street.get_node("RewardScreen")
+	await _wait_until(func(): return reward.visible)
 	assert_eq(GameState.chinelo.state, ChineloQuest.FIXED)
 	assert_eq(GameState.inventory.count(&"prego"), 0)
-	await _close_dialog()
+	await _press_interact()                         # confirma a recompensa
+	await _wait_until(func(): return not street.get_node("ChairSequence").active)
+	assert_eq(_state(), &"Idle")
 	player.move(Vector2.RIGHT)
 	assert_almost_eq(player.velocity.length(), player.speed, 0.01)
 
 func test_cadeira_sem_prego_da_dica_e_nao_conserta():
 	await _break_chinelo()
 	await _close_dialog()
-	await _go_to(street.get_node("Objects/cadeira").position)
+	await _go_to(Vector2(88, 158))
 	await _press_interact()
-	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN)
 	var box: DialogBox = street.get_node("DialogBox")
+	await _wait_until(func(): return box.visible)
+	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN)
 	assert_string_contains(box.text_flat, "Falta um prego")
+	await _close_dialog()
+	await _wait_until(func(): return not street.get_node("ChairSequence").active)
 
 func test_cadeira_com_chinelo_bom_so_conta_uma_historia():
-	await _go_to(street.get_node("Objects/cadeira").position)
+	await _go_to(Vector2(88, 158))
 	await _press_interact()
+	var box: DialogBox = street.get_node("DialogBox")
+	await _wait_until(func(): return box.visible)
 	assert_eq(GameState.chinelo.state, ChineloQuest.IDLE)
-	assert_string_contains(street.get_node("DialogBox").text_flat, "cadeira")
+	assert_string_contains(box.text_flat, "cadeira")
+	await _close_dialog()
+	await _wait_until(func(): return not street.get_node("ChairSequence").active)

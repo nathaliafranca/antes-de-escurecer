@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -14,6 +14,9 @@
 
 [ext_resource type="Script" path="res://src/world/area_manager.gd" id="9"]
 [ext_resource type="Script" path="res://src/quests/interior_talk.gd" id="10"]
+
+[ext_resource type="PackedScene" path="res://src/ui/reward/reward_screen.tscn" id="11"]
+[ext_resource type="Script" path="res://src/quests/chair_sequence.gd" id="12"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -46,3 +49,8 @@ script = ExtResource("10")
 [node name="DialogBox" parent="." instance=ExtResource("5")]
 
 [node name="DayEndScreen" parent="." instance=ExtResource("7")]
+
+[node name="RewardScreen" parent="." instance=ExtResource("11")]
+
+[node name="ChairSequence" type="Node" parent="."]
+script = ExtResource("12")

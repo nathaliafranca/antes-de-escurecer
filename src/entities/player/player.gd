@@ -4,6 +4,9 @@ extends CharacterBody2D
 
 @export var speed: float = 60.0
 
+## Há uma cena em andamento (o jogador fica parado e o visual é controlado de fora).
+var in_cutscene := false
+
 ## Última direção em que o personagem andou (usada para desempate e, depois, animação).
 var facing: Vector2 = Vector2.DOWN
 
@@ -29,15 +32,19 @@ func _ready() -> void:
 	EventBus.dialog_finished.connect(_on_dialog_finished)
 	EventBus.day_ended.connect(_on_day_ended)
 	EventBus.day_started.connect(_on_day_started)
+	EventBus.reward_requested.connect(_on_reward_requested)
+	EventBus.reward_closed.connect(_on_reward_closed)
 
 func _process(delta: float) -> void:
+	if visual.clip_active:
+		return    # numa cena, quem escolhe o quadro é a cena
 	# O visual só acompanha o estado: andando = Walk; parado, falando ou fim do dia = idle.
 	visual.set_pose(_state_machine.current_state.name == &"Walk", facing)
 	# Com o chinelo arrebentado o passo também fica mais lento (mesmo multiplicador do movimento).
 	visual.tick(delta, GameState.chinelo.speed_multiplier())
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and _state_machine.current_state.name != &"Interacting":
+	if event.is_action_pressed("interact") and _state_machine.current_state.name not in [&"Interacting", &"Cutscene"]:
 		if _detector.interact():
 			get_viewport().set_input_as_handled()
 
@@ -47,15 +54,36 @@ func _on_dialog_requested(_lines) -> void:
 func _on_dialog_finished() -> void:
 	if GameClock.day_over:
 		return  # o dia acabou: continua parado (o fim de dia completo vem no M6)
-	_state_machine.transition_to(&"Idle")
+	_state_machine.transition_to(&"Cutscene" if in_cutscene else &"Idle")
+
+func _on_reward_requested(_reward) -> void:
+	if not in_cutscene:
+		_state_machine.transition_to(&"Interacting")
+
+func _on_reward_closed(_reward_id: StringName) -> void:
+	if GameClock.day_over:
+		return
+	_state_machine.transition_to(&"Cutscene" if in_cutscene else &"Idle")
 
 func _on_day_ended(_reason: StringName) -> void:
 	_state_machine.transition_to(&"Interacting")  # parado até o jogador escolher dormir
 
 func _on_day_started(_day: int) -> void:
+	in_cutscene = false
 	_state_machine.transition_to(&"Idle")
 
 ## Para o personagem e volta ao estado parado (usado nas transições entre áreas).
 func reset_to_idle() -> void:
+	stop()
+	_state_machine.transition_to(&"Idle")
+
+## Começa uma cena: o jogador para e ignora comandos até end_cutscene().
+func begin_cutscene() -> void:
+	in_cutscene = true
+	stop()
+	_state_machine.transition_to(&"Cutscene")
+
+func end_cutscene() -> void:
+	in_cutscene = false
 	stop()
 	_state_machine.transition_to(&"Idle")

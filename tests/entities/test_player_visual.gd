@@ -33,11 +33,12 @@ func _colors_of(img: Image) -> Dictionary:
 
 # --- Estrutura ---
 
-func test_cinco_camadas_na_ordem_do_contrato():
+func test_camadas_na_ordem_do_contrato_com_o_acessorio_por_ultimo_e_escondido():
 	var names: Array = []
 	for child in visual.get_children():
 		names.append(child.name)
-	assert_eq(names, LAYER_ORDER)
+	assert_eq(names, LAYER_ORDER + [&"accessory"])
+	assert_false(visual.get_layer(&"accessory").visible, "o acessório só aparece nas cenas")
 
 func test_ancora_no_centro_base_do_frame_24x32():
 	for id in LAYER_ORDER:

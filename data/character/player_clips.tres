@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ClipSet" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/entities/player/clip_set.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+frame_size = Vector2i(24, 32)
+row = 0
+offset_standing = Vector2(0, 6)
+offset_seated = Vector2(0, 3)
+clips = {
+&"sentar": {
+"order": [0, 1, 2, 3],
+"frame_ms": 180,
+"seated": [2, 3]
+},
+&"consertar": {
+"order": [0, 1, 2, 1, 2, 3],
+"frame_ms": 160,
+"seated": [0, 1, 2, 3]
+},
+&"comemorar": {
+"order": [0, 1, 2, 3],
+"frame_ms": 250,
+"seated": [0]
+}
+}

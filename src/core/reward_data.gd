@@ -1,0 +1,14 @@
+class_name RewardData
+extends Resource
+## Uma recompensa de missão, só a apresentação: ícone, título e mensagem da tela de recompensa.
+## Reutilizável: qualquer missão cria um .tres e emite EventBus.reward_requested(reward).
+## (Efeitos como itens ou paciência continuam nas regras de cada missão.)
+
+@export var id: StringName = &""
+## Linha pequena acima do título (opcional), ex.: "TEC, TEC, TEC!".
+@export var kicker: String = ""
+@export var title: String = ""
+@export var message: String = ""
+## Ilustração de 48×48.
+@export var icon: Texture2D
+@export var confirm_text: String = "[E] Continuar"

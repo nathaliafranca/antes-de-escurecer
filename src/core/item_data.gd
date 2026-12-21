@@ -5,3 +5,5 @@ extends Resource
 @export var id: StringName = &""
 @export var display_name: String = ""
 @export var color: Color = Color.WHITE
+## Ícone de 16×16 (opcional). Sem ele, o inventário mostra um quadrado colorido.
+@export var icon: Texture2D

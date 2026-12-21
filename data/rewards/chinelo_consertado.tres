@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RewardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/core/reward_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_chinelo_consertado.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"chinelo_consertado"
+kicker = "TEC, TEC, TEC!"
+title = "Chinelo consertado!"
+message = "Velocidade restaurada"
+icon = ExtResource("2")
+confirm_text = "[E] Continuar"

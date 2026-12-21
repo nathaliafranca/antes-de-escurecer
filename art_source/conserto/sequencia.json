@@ -1,0 +1,112 @@
+{
+  "frame": [
+    24,
+    32
+  ],
+  "anchor": [
+    12,
+    32
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "chair": {
+    "asset": "prop_cadeira_plastica",
+    "visual_offset_standing": [
+      0,
+      6
+    ],
+    "visual_offset_seated": [
+      0,
+      3
+    ],
+    "row": 0
+  },
+  "clips": {
+    "sentar": {
+      "sheets": {
+        "body": "assets/sprites/characters/player/body/char_player_body_base_sentar.png",
+        "footwear": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_sentar.png",
+        "outfit": "assets/sprites/characters/player/outfit/char_player_outfit_sol_sentar.png",
+        "eyes": "assets/sprites/characters/player/eyes/char_player_eyes_padrao_sentar.png",
+        "hair_front": "assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_sentar.png"
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_ms": 180
+    },
+    "consertar": {
+      "sheets": {
+        "body": "assets/sprites/characters/player/body/char_player_body_base_consertar.png",
+        "footwear": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertar.png",
+        "outfit": "assets/sprites/characters/player/outfit/char_player_outfit_sol_consertar.png",
+        "eyes": "assets/sprites/characters/player/eyes/char_player_eyes_padrao_consertar.png",
+        "hair_front": "assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_consertar.png",
+        "accessory": "assets/sprites/characters/player/accessory/char_player_accessory_reparo_consertar.png"
+      },
+      "order": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "frame_ms": 160
+    },
+    "comemorar": {
+      "sheets": {
+        "body": "assets/sprites/characters/player/body/char_player_body_base_comemorar.png",
+        "footwear": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_comemorar.png",
+        "outfit": "assets/sprites/characters/player/outfit/char_player_outfit_sol_comemorar.png",
+        "eyes": "assets/sprites/characters/player/eyes/char_player_eyes_padrao_comemorar.png",
+        "hair_front": "assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_comemorar.png",
+        "accessory": "assets/sprites/characters/player/accessory/char_player_accessory_reparo_comemorar.png"
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_ms": 250
+    }
+  },
+  "footwear": {
+    "idle": {
+      "idle": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_idle.png",
+      "walk": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_walk.png",
+      "sentar": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_inteiro_sentar.png"
+    },
+    "broken": {
+      "idle": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_quebrado_idle.png",
+      "walk": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_quebrado_walk.png",
+      "sentar": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_sentar.png"
+    },
+    "fixed": {
+      "idle": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_idle.png",
+      "walk": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_walk.png",
+      "sentar": "assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_sentar.png"
+    }
+  },
+  "reward": {
+    "panel": "assets/ui/ui_painel_recompensa.png",
+    "nine_patch_margin": 8,
+    "icon": "assets/ui/ui_chinelo_consertado.png",
+    "sparkle": "assets/fx/fx_brilho_conserto.png",
+    "sparkle_frame": [
+      16,
+      16
+    ],
+    "title": "Chinelo consertado!",
+    "message": "Velocidade restaurada",
+    "key": "interact"
+  }
+}
