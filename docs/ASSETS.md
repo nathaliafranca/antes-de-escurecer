@@ -25,6 +25,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 | Pasta | `assets/sprites/` (personagens/props), `assets/tilesets/` (terreno), `assets/audio/` |
 | Sheets | andar em 4 direções × 4 quadros: 96×128 px (criança); ver ART_GUIDELINES.md |
 
+**Registro de licenças · Café em família** — `assets/ui/cafe/`, `assets/sprites/{props,npcs}/cafe/`, `assets/items/item_cafe_*.png` e [editáveis e estudo](../art_source/cafe/). Codex (IA), pixel art por código e adaptação do acervo do projeto (interior, personagens, fonte Varanda, lixo e protótipo do primeiro dia). Licença do projeto. 2026-12-20.
+
 ## 3. Lista de assets
 
 Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.

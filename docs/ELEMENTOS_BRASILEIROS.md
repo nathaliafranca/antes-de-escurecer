@@ -8,6 +8,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Tipo:** `prop` = objeto de cenário · `item` = vai pro inventário · `roupa` = camada do personagem · `animal` · `comida` · `brinquedo`
 
+🟦 [Café em família](../art_source/cafe/cafe.html) · Quarto jogável, lavar o rosto, café de mesa com três opções e primeiro mandado. Integração no Godot pendente.
+
 **Prioridade:** P0 MVP · P1 logo depois · P2 depois · P3 futuro (ver `ASSETS.md`)
 
 > Medidas, âncoras e nomes de arquivo das artes: [ART_GUIDELINES.md](ART_GUIDELINES.md). Cada item que ganhar arte entra também no registro de licenças do [ASSETS.md](ASSETS.md).
