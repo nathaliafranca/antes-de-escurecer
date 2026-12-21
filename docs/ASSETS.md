@@ -99,6 +99,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Relógio (HUD) | P0 |
 | Barra/indicador de paciência da mãe | P0 |
 | Caixa de diálogo, prompt "E: interagir" | P0 |
+| [Álbum de férias](../art_source/album/album.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Ícones: tubaína de saquinho, figurinhas, bolinha de gude, pipa, doces | P2 |
 | Menu, inventário (grade) | P1 |
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
