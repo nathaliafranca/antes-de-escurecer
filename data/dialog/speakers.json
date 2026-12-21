@@ -22,5 +22,17 @@
   "tag": "Na rua",
   "portrait": "res://assets/ui/portraits/vizinha/portrait_vizinha.png",
   "expressions": "res://assets/ui/portraits/vizinha/portrait_vizinha_expressoes.png"
+ },
+ "bia": {
+  "name": "Bia",
+  "tag": "Na rua",
+  "portrait": "res://assets/ui/portraits/turma/portrait_bia.png",
+  "expressions": "res://assets/ui/portraits/turma/portrait_bia_expressoes.png"
+ },
+ "dudu": {
+  "name": "Dudu",
+  "tag": "Na rua",
+  "portrait": "res://assets/ui/portraits/turma/portrait_dudu.png",
+  "expressions": "res://assets/ui/portraits/turma/portrait_dudu_expressoes.png"
  }
 }

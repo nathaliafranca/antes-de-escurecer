@@ -316,7 +316,11 @@ func test_amigos_no_portao_dao_para_interagir_longe_da_porta_de_casa():
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com os amigos")
 	EventBus.interaction_performed.emit(&"amigos")
 	await _wait_until(func(): return _box().visible)
-	await _close_dialog()
-	await _wait_until(func(): return street.get_node("MinigameScreen").is_open())
+	var tries := 0
+	while not street.get_node("MinigameScreen").is_open() and tries < 40:
+		if _box().visible:
+			await _press_interact()       # Bia e Dudu falam um depois do outro
+		await wait_physics_frames(2)
+		tries += 1
 	assert_true(street.get_node("MinigameScreen").is_open(), "abre a lista de brincadeiras")
 	street.get_node("MinigameScreen").close()
