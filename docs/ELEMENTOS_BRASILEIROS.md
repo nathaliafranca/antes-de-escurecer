@@ -80,6 +80,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ---
 
+- [x] Mãe, vó e Seu Zé em duas roupas, com caminhada, repouso e retratos. [Arte e estudo interativo](../art_source/familia/familia.html) para avaliação. Integração no Godot pendente.
+
 ## 6. Ideias novas (anote aqui)
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
