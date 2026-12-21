@@ -28,3 +28,20 @@ static func sheet(appearance: PlayerAppearance, skin: PackedColorArray, hair: Pa
 			img = PaletteSwap.apply(img, CharacterPalette.keys_for(layer.ramp), targets)
 		out.blend_rect(img, Rect2i(0, 0, width, 128), Vector2i.ZERO)
 	return ImageTexture.create_from_image(out)
+
+## Folha 96×128 de um clipe (ex.: dormir) montada só com as camadas pedidas, com as cores da escolha.
+static func clip_sheet(appearance: PlayerAppearance, clip: StringName, layer_ids: Array) -> Texture2D:
+	var out := Image.create(96, 128, false, Image.FORMAT_RGBA8)
+	for layer in appearance.layers:
+		if layer.id not in layer_ids:
+			continue
+		var tex: Texture2D = layer.clips.get(clip)
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		img.convert(Image.FORMAT_RGBA8)
+		var targets := appearance.targets_for(layer.ramp)
+		if not targets.is_empty():
+			img = PaletteSwap.apply(img, CharacterPalette.keys_for(layer.ramp), targets)
+		out.blend_rect(img, Rect2i(0, 0, 96, 128), Vector2i.ZERO)
+	return ImageTexture.create_from_image(out)
