@@ -130,6 +130,14 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 
 ## 5. Estratégia de arte
 
+### Registro de licenças das compras da vó
+
+| Arquivo/pack | Autor | Licença | Fonte | Alterações | Data |
+|---|---|---|---|---|---|
+| `assets/ui/compras/`, `assets/items/item_{acucar,bala,cafe,lista_vo,margarina,moeda,pao_frances,sacola_compras,tubaina}.png` e [editáveis e protótipo](../art_source/compras/) | Codex (IA), pixel art original por código | do projeto | Acervo do jogo, paleta Entardecer, fonte Varanda, interiores e retratos | Balcão, lista, dinheiro fictício, produtos e dois finais | 2026-12-20 |
+
+### Etapas
+
 1. **Agora (placeholder):** tileset provisório do projeto.
 2. **Próximo passo:** definir o caminho (pack CC0 como base, arte própria/IA com limpeza, ou artista contratado) e começar pelo kit **P0**.
 3. **Regra:** a arte nunca bloqueia código. Props novos entram por cena (`.tscn`) reutilizável + registro aqui.

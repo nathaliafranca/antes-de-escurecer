@@ -88,6 +88,11 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | | | | |
 | ⬜ | | | | |
 
+### Compras da vó na Venda Sol
+
+- [x] Arte e [protótipo interativo](../art_source/compras/compras.html) da lista em folha de caderno, nota de cinco, sacolinha, tubaína e bala de dez centavos.
+- [ ] Integração no Godot após avaliação dos preços e dos dois finais pela autora.
+
 ## 7. Painel (conte quantos faltam)
 
 Atualize quando quiser: **total** 24 · ⬜ 24 · 🟨 0 · 🟦 0 · ✅ 0 (o orelhão existe só como retângulo provisório, então segue ⬜ até a arte final).
