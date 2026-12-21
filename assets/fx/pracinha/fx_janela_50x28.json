@@ -1,0 +1,13 @@
+{
+  "canvas": [
+    400,
+    28
+  ],
+  "frame": [
+    50,
+    28
+  ],
+  "frames": 8,
+  "fps": 8,
+  "origin": "bottom_center"
+}
