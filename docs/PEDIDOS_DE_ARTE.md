@@ -71,3 +71,7 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 2. **Criança chutando** (preparar, chutar) e **pulando de dor** segurando o pé (dedão machucado).
 3. **Frasco de mertiolate** (ícone) e **curativo** no dedão; cena curta da vó passando o remédio, se possível.
 4. **Estrelas** (cheia e vazia) e um selo de "Novo recorde!" para a tela de resultado.
+
+## Amarelinha (minigame 2)
+1. **Casas desenhadas no chão** (giz) com números 1 a 8, estado normal, feita e errada.
+2. **Criança pulando num pé só** (pulo e aterrissagem) e **pedrinha** (ícone pequeno).

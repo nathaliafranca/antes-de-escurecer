@@ -27,6 +27,9 @@ const MIN_ENERGY := 10.0
 
 var model := MinigameModel.new()
 var chinelo := ChineloGame.new()
+var hop := HopscotchGame.new()
+var _flash := 0.0     # piscada de erro/acerto da amarelinha
+var _flash_ok := true
 ## Qual brincadeira está em jogo (0 = gol de chinelo, que tem regra própria).
 var current := 0
 var new_record := false
@@ -50,6 +53,8 @@ func _ready() -> void:
 	add_child(_canvas)
 	model.finished.connect(_on_finished)
 	chinelo.finished.connect(_on_chinelo_finished)
+	hop.finished.connect(_on_hop_finished)
+	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
 func is_open() -> bool:
@@ -74,6 +79,7 @@ func close() -> void:
 	visible = false
 	model.running = false
 	chinelo.phase = &"idle"
+	hop.running = false
 	EventBus.modal_closed.emit(MODAL)
 	closed.emit()
 
@@ -88,6 +94,8 @@ func play(index: int) -> void:
 	new_record = false
 	if index == 0:
 		chinelo.start()
+	elif index == 1:
+		hop.start()
 	else:
 		model.start(index)
 	mode = &"play"
@@ -103,6 +111,16 @@ func _on_chinelo_finished(ok: bool) -> void:
 		GameState.condition.hurt_toe()
 	_finish(0, ok)
 
+func _on_hop_result(ok: bool) -> void:
+	_flash = 0.35
+	_flash_ok = ok
+
+func _on_hop_finished(ok: bool) -> void:
+	if ok:
+		new_record = GameState.records.submit(1, hop.points, hop.stars)
+		GameState.save_progress()
+	_finish(1, ok)
+
 func _finish(game: int, ok: bool) -> void:
 	last_ok = ok
 	mode = &"result"
@@ -115,8 +133,11 @@ func _finish(game: int, ok: bool) -> void:
 
 func _process(delta: float) -> void:
 	if _open and mode == &"play":
+		_flash = maxf(0.0, _flash - delta)
 		if current == 0:
 			chinelo.tick(delta)
+		elif current == 1:
+			hop.tick(delta)
 		else:
 			model.tick(delta)
 		_canvas.queue_redraw()
@@ -145,7 +166,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			if escape:
 				model.running = false
 				chinelo.phase = &"idle"
+				hop.running = false
 				mode = &"hub"
+			elif current == 1:
+				if left or right or event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
+					hop.move(-1 if left else (1 if right else (-HopscotchGame.COLUMNS if event.is_action_pressed("move_up") else HopscotchGame.COLUMNS)))
+				elif confirm:
+					hop.confirm()
 			elif current == 0:
 				if left or right or confirm:
 					chinelo.press()
@@ -199,8 +226,9 @@ func _draw_screen() -> void:
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i] + ("  ✓" if done else ""), Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
-		if GameState.records.has(0):
-			_stars(Vector2(372, 68), GameState.records.best_stars(0))
+		for gi in [0, 1]:
+			if GameState.records.has(gi):
+				_stars(Vector2(372, 68 + gi * 16), GameState.records.best_stars(gi))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	_canvas.draw_texture(_backdrop(current), Vector2.ZERO)
@@ -208,6 +236,9 @@ func _draw_screen() -> void:
 	_text(MinigameModel.NAMES[current], Vector2(0, 12), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	if current == 0:
 		_draw_chinelo()
+		return
+	if current == 1:
+		_draw_hopscotch()
 		return
 	_draw_game()
 	_text(model.message, Vector2(0, 236), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -313,6 +344,49 @@ func _draw_chinelo_result() -> void:
 	var extra := "Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(0)
 	if c.hurt:
 		extra = "Passe mertiolate com a vó!"
+	_text(extra, Vector2(0, 192), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[E] Outra vez   [Esc] Voltar", Vector2(0, 205), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _draw_hopscotch() -> void:
+	var h := hop
+	_text("Casa %d" % mini(h.next_number, HopscotchGame.CELLS), Vector2(24, 56), Color("FFDA7B"), 12)
+	_text("Recorde %d" % GameState.records.best_score(1), Vector2(0, 56), Color("97DDD1"), 12, 400.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stars(Vector2(418, 62), GameState.records.best_stars(1))
+	# tempo (barra) e tentativas (pedrinhas)
+	_canvas.draw_rect(Rect2(91, 78, 298, 10), Color("20334B"))
+	var frac := h.time_left() / HopscotchGame.TIME_LIMIT
+	_canvas.draw_rect(Rect2(92, 79, 296 * frac, 8), Color("89A34D") if frac > 0.33 else Color("C2544A"))
+	for i in HopscotchGame.LIVES:
+		var lx := 24.0 + i * 14.0
+		_canvas.draw_rect(Rect2(lx, 70, 10, 10), Color("38212B"))
+		_canvas.draw_rect(Rect2(lx + 1, 71, 8, 8), Color("FFF9EA") if i < h.lives else Color("5B6B7C"))
+	# as casas embaralhadas
+	for i in HopscotchGame.CELLS:
+		var x := 96.0 + (i % HopscotchGame.COLUMNS) * 70.0
+		var y := 112.0 + (i / HopscotchGame.COLUMNS) * 56.0
+		var done := h.is_done(i)
+		var fill := Color("236D80") if done else Color("F6B94F")
+		if i == h.cursor and _flash > 0.0:
+			fill = Color("89A34D") if _flash_ok else Color("C2544A")
+		_canvas.draw_rect(Rect2(x, y, 62, 48), fill)
+		_canvas.draw_rect(Rect2(x, y, 62, 48), Color("FFDA7B") if i == h.cursor else Color("38212B"), false, 3.0 if i == h.cursor else 1.0)
+		if not done:
+			_text(str(h.layout[i]), Vector2(x, y + 12), Color("38212B"), 24, 62.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_draw_kid(240, 247 - (_flash * 20.0 if _flash_ok else 0.0))
+	if mode == &"result":
+		var title := "Chegou no céu!" if hop.won else "Não deu dessa vez"
+		var line := "%d pontos  (%.1f s)" % [hop.points, hop.elapsed] if hop.won else "Errou %d vezes" % hop.mistakes
+		_result_panel(title, line, hop.stars, "Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(1))
+		return
+	_text(h.message, Vector2(0, 218), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[Setas] mover   [E] pular   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+## Painel de resultado comum: título, linha de pontos, estrelas e a linha de recorde.
+func _result_panel(title: String, line: String, star_count: int, extra: String) -> void:
+	_panel(Rect2(100, 134, 280, 88))
+	_text(title, Vector2(0, 138), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(line, Vector2(0, 162), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_stars(Vector2(226, 186), star_count)
 	_text(extra, Vector2(0, 192), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_text("[E] Outra vez   [Esc] Voltar", Vector2(0, 205), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
