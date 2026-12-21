@@ -66,9 +66,9 @@ func test_dialogo_avanca_e_fecha_devolvendo_o_controle():
 	await _go_to_casa()
 	await _press_interact()                       # abre (fala 1)
 	var box: DialogBox = street.get_node("DialogBox")
-	var first: String = box.label.text
+	var first: String = box.text_flat
 	await _press_interact()                       # fala 2
-	assert_ne(box.label.text, first)
+	assert_ne(box.text_flat, first)
 	assert_true(box.visible)
 	await _press_interact()                       # fecha
 	assert_false(box.visible)

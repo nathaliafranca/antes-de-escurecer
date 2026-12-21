@@ -41,7 +41,7 @@ func _go_to(obj_name: String) -> void:
 	await wait_physics_frames(3)
 
 func _dialog_text() -> String:
-	return street.get_node("DialogBox").label.text
+	return street.get_node("DialogBox").text_flat
 
 func _manager() -> AreaManager:
 	return street.get_node("AreaManager")
