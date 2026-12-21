@@ -50,5 +50,37 @@ func test_os_dois_convidam_para_brincar_e_a_lista_abre():
 	assert_eq(heard.size(), 2, "depois o Dudu")
 	EventBus.dialog_finished.emit()
 	await wait_physics_frames(3)
+	var menu := street.get_node("ChoiceMenu") as ChoiceMenu
+	assert_true(menu.is_open(), "brincar, trocar figurinhas ou agora não")
+	assert_eq(menu.options.size(), 3)
+	menu.choose(0)
+	await wait_physics_frames(3)
 	assert_true(street.get_node("MinigameScreen").is_open())
 	street.get_node("MinigameScreen").close()
+
+func test_trocar_figurinhas_com_os_amigos_abre_o_album_e_a_troca():
+	GameState.album.receive(3)
+	GameState.album.paste(3)
+	GameState.album.receive(3)            # a segunda é repetida
+	assert_eq(GameState.album.dupes, [3])
+	nb._kids_at = 15 * 60
+	GameClock.model.minutes = 15.0 * 60.0
+	for i in 60:
+		if nb.kids_present:
+			break
+		await wait_physics_frames(1)
+	assert_true(GameState.friends_nearby, "os amigos estão no portão")
+	EventBus.interaction_performed.emit(&"amigos")
+	await wait_physics_frames(3)
+	EventBus.dialog_finished.emit()
+	await wait_physics_frames(3)
+	EventBus.dialog_finished.emit()
+	await wait_physics_frames(3)
+	var menu := street.get_node("ChoiceMenu") as ChoiceMenu
+	menu.choose(1)
+	await wait_physics_frames(3)
+	var album := street.get_node("AlbumScreen") as AlbumScreen
+	assert_true(album.is_open())
+	assert_eq(album.mode, &"reveal", "a figurinha trocada aparece")
+	assert_true(GameState.album.dupes.is_empty(), "a repetida foi dada")
+	album.close()

@@ -320,6 +320,8 @@ func test_amigos_no_portao_dao_para_interagir_longe_da_porta_de_casa():
 	while not street.get_node("MinigameScreen").is_open() and tries < 40:
 		if _box().visible:
 			await _press_interact()       # Bia e Dudu falam um depois do outro
+		elif menu.is_open():
+			menu.choose(0)                # Brincar
 		await wait_physics_frames(2)
 		tries += 1
 	assert_true(street.get_node("MinigameScreen").is_open(), "abre a lista de brincadeiras")

@@ -18,6 +18,8 @@ var run_intro := true
 var title_enabled := true
 ## O Novo jogo abre a escolha de personagem antes da introdução (os testes desligam).
 var choose_character := true
+## Mastigar chiclete abre o pacote de figurinha na hora, no álbum (os testes desligam).
+var album_auto_open := true
 ## Cada novo dia começa em casa (no quarto) e a primeira conversa com a mãe e a vó é um cumprimento.
 var start_day_at_home := true
 var daily_greetings := true

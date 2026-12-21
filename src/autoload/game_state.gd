@@ -36,6 +36,10 @@ var condition: PlayerCondition
 var records := MinigameRecords.new()
 ## A escolha de personagem (menina ou menino, pele, cabelo, camiseta). Vai para o save.
 var look := PlayerLook.new()
+## O álbum de figurinhas (24 em 3 páginas), repetidas, selos. Vai para o save.
+var album := StickerAlbum.new()
+## Bia e Dudu estão no portão agora (dá para trocar figurinhas). Não vai para o save.
+var friends_nearby := false
 ## Minuto do dia em que a chuva começa (-1 = hoje não chove).
 var rain_start_minute := -1
 ## Quantas vezes a mãe chamou hoje (chamados no portão e avisos). Usado nas falas da vizinhança.
@@ -107,6 +111,8 @@ func start_new_game() -> void:
 	notebook_events.clear()
 	records.reset()
 	look = PlayerLook.legacy()
+	album.reset()
+	friends_nearby = false
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false
@@ -230,7 +236,7 @@ func export_progress() -> Dictionary:
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
-			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict()}
+			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict(), "album": album.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -257,6 +263,7 @@ func import_progress(data: Dictionary) -> void:
 	garden.from_dict(data.get("garden", {}))
 	mango.from_dict(data.get("mango", {}))
 	records.from_dict(data.get("records", {}))
+	album.from_dict(data.get("album", {}))      # save antigo: álbum vazio; as figurinhas viram pacotes na mochila
 	look = PlayerLook.legacy()
 	if data.has("look"):
 		look.from_dict(data["look"])        # save antigo: sem "look", fica a aparência do jogo original
@@ -314,6 +321,27 @@ func _import_day(d: Dictionary) -> void:
 	_last_minute = int(float(d.get("minutes", GameClock.model.start_minute)))   # sem "recuperar" o tempo perdido
 	GameClock.restore(float(d.get("minutes", GameClock.model.start_minute)))
 	EventBus.day_loaded.emit(day)
+
+## Abre um pacote de figurinha (1 unidade do item `figurinha` da mochila, do chiclete ou de saves
+## antigos): sorteia UMA figurinha e a entrega ao álbum. Devolve {"ok", "id", "is_new"}.
+func open_sticker_pack() -> Dictionary:
+	if not inventory.has(&"figurinha"):
+		return {"ok": false, "id": -1, "is_new": false}
+	inventory.remove(&"figurinha")
+	var id := StickerAlbum.pick(rng)
+	var is_new := album.receive(id)
+	save_progress()
+	return {"ok": true, "id": id, "is_new": is_new}
+
+## Cola uma figurinha e registra o que o álbum ganhou (selo da página, álbum completo), uma vez só.
+func paste_sticker(id: int) -> Dictionary:
+	var res := album.paste(id)
+	if res["page_done"] >= 0:
+		note_event(StringName("album_pagina_%d" % (int(res["page_done"]) + 1)))
+	if res["album_done"]:
+		note_event(&"album_completo")
+	save_progress()
+	return res
 
 ## A aparência (camadas e cores) do jogador agora.
 func appearance() -> PlayerAppearance:
