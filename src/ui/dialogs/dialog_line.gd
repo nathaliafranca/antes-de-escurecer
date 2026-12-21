@@ -5,6 +5,8 @@ extends RefCounted
 
 var speaker: StringName = &""
 var text: String = ""
+## Expressão do retrato: normal, serio ou alegre (ver DialogSpeakers.MOODS).
+var mood: StringName = &"normal"
 
 func _init(who: StringName = &"", line: String = "") -> void:
 	speaker = who
@@ -17,16 +19,18 @@ static func say(who: StringName, line: String) -> DialogLine:
 	return DialogLine.new(who, line)
 
 ## Texto entre aspas duplas = fala de `who` (as aspas saem); o resto é narração.
-static func from_raw(raw: String, who: StringName) -> DialogLine:
+static func from_raw(raw: String, who: StringName, mood: StringName = &"normal") -> DialogLine:
 	if raw.length() >= 2 and raw.begins_with("\"") and raw.ends_with("\""):
-		return DialogLine.new(who, raw.substr(1, raw.length() - 2))
+		var line := DialogLine.new(who, raw.substr(1, raw.length() - 2))
+		line.mood = mood
+		return line
 	return DialogLine.narration(raw)
 
 ## Aplica `from_raw` a várias linhas.
-static func speech_lines(raws: Array, who: StringName) -> Array[DialogLine]:
+static func speech_lines(raws: Array, who: StringName, mood: StringName = &"normal") -> Array[DialogLine]:
 	var out: Array[DialogLine] = []
 	for raw in raws:
-		out.append(from_raw(str(raw), who))
+		out.append(from_raw(str(raw), who, mood))
 	return out
 
 ## Aceita PackedStringArray/Array de String (narração) e/ou DialogLine. Ignora linhas vazias.

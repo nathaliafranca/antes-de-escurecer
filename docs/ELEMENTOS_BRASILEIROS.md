@@ -92,6 +92,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ---
 
+- [x] Mãe, vó e Seu Zé em duas roupas, com caminhada, repouso e retratos. [Arte e estudo interativo](../art_source/familia/familia.html) para avaliação. Integração no Godot pendente.
+
 ## 6. Ideias novas (anote aqui)
 
 🟦 [Interior da Venda Sol](../art_source/interior_mercearia/previa.png) · Balcão, vendeiro, caderno de fiado, balança, doces e engradado. Conjunto fora do painel individual.

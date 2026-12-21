@@ -1,0 +1,17 @@
+{
+  "canvas": [
+    144,
+    48
+  ],
+  "origin": "bottom_center",
+  "frame": [
+    48,
+    48
+  ],
+  "frames": 3,
+  "order": [
+    "normal",
+    "serio",
+    "alegre"
+  ]
+}

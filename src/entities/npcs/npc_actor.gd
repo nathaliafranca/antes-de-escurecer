@@ -1,15 +1,25 @@
 class_name NpcActor
 extends Node2D
-## Personagem parado (mãe, avó, vendedor): sprite de 4 direções e colisão dos pés.
+## Personagem da cena (mãe, avó, Seu Zé): sprite de 4 direções e colisão dos pés.
 ## Âncora no centro-base do frame, como o jogador. Vira para quem fala com ele.
+## Com arte animada (NpcCatalog), respira parado (3 quadros/s) e pode andar (8 quadros/s).
 
 const FEET_SIZE := Vector2(12, 6)
 
 var default_row := SpriteDirection.DOWN
 var _sprite: Sprite2D
+var _row := SpriteDirection.DOWN
+var _frame_size := Vector2i(24, 40)
+var _animated := false
+var _walking := false
+var _clock := 0.0
+var _breathe: Texture2D
+var _walk: Texture2D
 
 func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN) -> void:
 	default_row = row
+	_row = row
+	_frame_size = frame
 	_sprite = Sprite2D.new()
 	_sprite.texture = texture
 	_sprite.centered = false
@@ -28,11 +38,54 @@ func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN)
 	body.add_child(shape)
 	add_child(body)
 
+## Liga a arte animada: `breathe` (parado) e `walk` (andando), folhas de 4 quadros × 4 direções.
+func set_animation(breathe: Texture2D, walk: Texture2D = null) -> void:
+	_breathe = breathe
+	_walk = walk
+	_animated = breathe != null
+	_clock = 0.0
+	_show()
+
+func _process(delta: float) -> void:
+	if not _animated:
+		return
+	var before := int(_clock * _fps())
+	_clock += delta
+	if int(_clock * _fps()) != before:
+		_show()
+
+## Anda (ou volta a respirar). Só vale se houver a folha de caminhada.
+func set_walking(on: bool) -> void:
+	_walking = on and _walk != null
+	_clock = 0.0
+	_show()
+
+func is_walking() -> bool:
+	return _walking
+
+func _fps() -> float:
+	return NpcCatalog.WALK_FPS if _walking else NpcCatalog.BREATH_FPS
+
+func _show() -> void:
+	if not _animated:
+		_sprite.frame = _row
+		return
+	_sprite.texture = _walk if _walking else _breathe
+	_sprite.hframes = NpcCatalog.COLUMNS
+	_sprite.vframes = 4
+	_sprite.frame = _row * NpcCatalog.COLUMNS + int(_clock * _fps()) % NpcCatalog.COLUMNS
+
 func face_toward(point: Vector2) -> void:
-	_sprite.frame = SpriteDirection.row_for(point - global_position)
+	_row = SpriteDirection.row_for(point - global_position)
+	_show()
 
 func reset_facing() -> void:
-	_sprite.frame = default_row
+	_row = default_row
+	_show()
 
 func current_row() -> int:
-	return _sprite.frame
+	return _row
+
+## Quadro da animação (0 a 3), para os testes.
+func current_column() -> int:
+	return int(_clock * _fps()) % NpcCatalog.COLUMNS
