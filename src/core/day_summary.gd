@@ -8,6 +8,8 @@ static func build(reason: StringName, day: int, patience_ratio: float,
 	var lines := PackedStringArray()
 	if reason == &"patience":
 		lines.append("A mãe perdeu a paciência: \"Entra agora!\"")
+	elif reason == &"sleep":
+		lines.append("Você deitou na cama e só abriu o olho de manhã.")
 	elif reason == &"home":
 		lines.append("Você voltou quando a mãe chamou: \"Hora do jantar, meu bem!\"")
 	else:
