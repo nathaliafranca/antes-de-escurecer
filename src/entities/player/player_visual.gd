@@ -10,6 +10,8 @@ extends Node2D
 
 ## Um quadro de um clipe de cena entrou na tela (clipe, coluna do sheet).
 signal clip_frame_shown(clip: StringName, column: int)
+## A pose, a direção ou o quadro mudou (o item carregado na mão acompanha).
+signal pose_changed
 
 const FRAME_SIZE := Vector2i(24, 32)
 const DIRECTIONS := 4
@@ -85,6 +87,9 @@ func get_layer(layer_id: StringName) -> Sprite2D:
 func is_walking() -> bool:
 	return _walking
 
+func facing() -> Vector2:
+	return _facing
+
 ## Desloca o visual (e a sombra) em relação ao corpo, sem mexer na colisão do jogador.
 func move_to(offset: Vector2) -> void:
 	position = offset
@@ -106,6 +111,7 @@ func play_clip_frame(clip: StringName, column: int, row: int = 0) -> void:
 			sprite.vframes = DIRECTIONS
 			sprite.frame = row * CLIP_COLUMNS + column
 	clip_frame_shown.emit(clip, column)
+	pose_changed.emit()
 
 ## Volta para a pose normal (parado ou andando).
 func end_clip() -> void:
@@ -158,3 +164,4 @@ func _refresh() -> void:
 			sprite.hframes = 1
 			sprite.vframes = DIRECTIONS
 			sprite.frame = row
+	pose_changed.emit()

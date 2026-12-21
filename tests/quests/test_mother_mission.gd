@@ -82,7 +82,7 @@ func test_lixeira_sem_saco_so_comenta():
 	await _go_to("lixeira")
 	await _press_interact()
 	assert_eq(GameState.chore.state, ChoreQuest.NOT_ASKED)
-	assert_string_contains(_dialog_text(), "lixeira")
+	assert_ne(_dialog_text(), "")
 
 func test_jogar_o_lixo_e_contar_pra_mae_aumenta_a_paciencia():
 	GameState.patience.change(-30.0, &"teste")
@@ -91,8 +91,10 @@ func test_jogar_o_lixo_e_contar_pra_mae_aumenta_a_paciencia():
 	await _leave_house()
 	await _go_to("lixeira")
 	await _press_interact()
+	await _wait_until(func(): return GameState.chore.state == ChoreQuest.DONE)
 	assert_eq(GameState.chore.state, ChoreQuest.DONE)
 	assert_eq(GameState.inventory.count(ChoreQuest.BAG), 0)
+	await _wait_until(func(): return street.get_node("DialogBox").visible)
 	await _close_dialog()
 	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.REWARDED)

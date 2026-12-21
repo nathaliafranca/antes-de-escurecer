@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CarryItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/core/carry_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/carry_saco_lixo.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_id = &"saco_lixo"
+texture = ExtResource("2")

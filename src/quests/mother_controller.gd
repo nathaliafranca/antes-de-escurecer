@@ -1,6 +1,6 @@
 class_name MotherController
 extends Node
-## A mãe no jogo: entrar em casa (chamado, água no fim da tarde, tarefa do lixo) e a lixeira.
+## A mãe no jogo: entrar em casa (chamado, água no fim da tarde, tarefa do lixo). A lixeira é do TrashSequence.
 ## As regras estão em ChoreQuest, MotherSummons e HomeEntry; aqui só há narração. Textos provisórios.
 
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
@@ -21,8 +21,6 @@ func _on_interaction(id: StringName) -> void:
 	match id:
 		&"casa:mae":
 			_talk_to_mother()
-		&"lixeira":
-			_trash_can()
 
 ## A lógica da mãe roda UMA vez por entrada em casa (a porta da rua leva para dentro).
 func _on_area_entered(area_id: StringName) -> void:
@@ -82,14 +80,9 @@ func _chore_lines() -> Array[String]:
 		ChoreQuest.DONE:
 			chore.report()
 			GameState.patience.change(BALANCE.chore_patience_reward, &"ajudou")
-			return ["\"Você levou o lixo! Que orgulho de você.\"", "A mãe sorriu. (a paciência dela subiu)"]
+			return ["\"Já jogou? Obrigada, meu bem.\"", "A mãe sorriu. (a paciência dela subiu)",
+				"\"Agora vai brincar. Mas volta antes de escurecer, hein!\""]
 	return ["\"Vai brincar, mas não demora.\""]
-
-func _trash_can() -> void:
-	if GameState.chore.throw_bag(GameState.inventory):
-		_narrate(["Pof! O saco de lixo foi pro lugar certo.", "Agora é só contar pra mãe."])
-	else:
-		_narrate(["A lixeira da rua. Cheiro de lixo de domingo."])
 
 ## O dia só acaba (por "mãe segurou em casa") depois que o jogador lê a fala.
 func _on_dialog_finished() -> void:
