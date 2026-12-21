@@ -128,6 +128,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 - Vendeiro `56ef9390-6d0d-5682-9e37-166c29d5cf7f`
 
 ### 3.7 Efeitos
+
+**Registro de licenças · garoa** — Barquinhos de papel, goteira, reflexos e roupa molhada. `art_source/garoa`, `assets/fx/garoa`, `assets/sprites/characters/player/outfit/garoa`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 | Asset | Prio |
 |---|---|
 | Sombras (círculo suave sob personagens e objetos) | P0 |
@@ -145,6 +147,10 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Ambiente: cigarras, rua, rádio distante | P1 |
 | SFX: passos, interação, moeda, orelhão, chamado da mãe | P1 |
 | Trilhas de minigames, chuva | P2 |
+
+### 3.9 Registro de licenças dos efeitos
+
+**Chuva de verão e enxurrada** · 2026-12-20 · `assets/fx/chuva/` e `art_source/chuva/` · Efeitos originais por Codex (IA), licença do projeto. Prévia com o estudo de rua do #3 e jogador do #2.
 
 ## 4. Registro de licenças (obrigatório)
 

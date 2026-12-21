@@ -10,6 +10,11 @@ var chinelo: ChineloQuest
 ## Dia atual (começa em 1).
 var day := 1
 var chore: ChoreQuest
+## A chuva (WeatherModel) e como a criança está (molhada).
+var weather: WeatherModel
+var condition: PlayerCondition
+## Minuto do dia em que a chuva começa (-1 = hoje não chove).
+var rain_start_minute := -1
 ## O que a criança já mexeu na casa (TV, rádio, ventilador, pote de feijão...).
 var house: HouseState
 ## Compras da Vó (dura o jogo todo; só reinicia num jogo novo).
@@ -29,6 +34,10 @@ func _ready() -> void:
 	chinelo = ChineloQuest.new(BALANCE.chinelo_break_after_walk_seconds, BALANCE.chinelo_broken_speed_multiplier)
 	EventBus.player_walked.connect(chinelo.on_walked)
 	chore = ChoreQuest.new()
+	weather = WeatherModel.new()
+	weather.ramp_seconds = BALANCE.rain_ramp_seconds
+	weather.dry_seconds = BALANCE.puddle_dry_seconds
+	condition = PlayerCondition.new()
 	house = HouseState.new()
 	shopping = ShoppingMission.new()
 	summons = MotherSummons.new()
@@ -57,6 +66,10 @@ func _begin_day() -> void:
 	_called_for_patience = false
 	patience.reset(BALANCE.patience_start)
 	chore.reset()
+	weather.reset()
+	condition.reset()
+	rain_start_minute = WeatherModel.plan_day(rng.randf(), rng.randf(), BALANCE.rain_chance_per_day,
+			BALANCE.rain_from_hour * 60, BALANCE.rain_until_hour * 60)
 	if inventory.count(ChoreQuest.BAG) > 0:
 		inventory.remove(ChoreQuest.BAG, inventory.count(ChoreQuest.BAG))
 	summons.reset()
@@ -67,6 +80,13 @@ func _begin_day() -> void:
 
 func _process(delta: float) -> void:
 	tick_summons(delta)
+	tick_weather(delta)
+
+## Avança a chuva (para junto com o relógio: diálogos, telas e transições).
+func tick_weather(real_seconds: float) -> void:
+	if GameClock.is_stopped():
+		return
+	weather.tick(real_seconds)
 
 ## Avança o tempo do chamado da mãe (pausa em diálogos e depois do fim do dia).
 func tick_summons(real_seconds: float) -> void:
@@ -86,6 +106,9 @@ func _on_time_changed(minutes: int) -> void:
 	if _last_minute >= 0 and minutes > _last_minute:
 		patience.decay(minutes - _last_minute, BALANCE.patience_decay_per_game_hour)
 	_last_minute = minutes
+	if rain_start_minute >= 0 and minutes >= rain_start_minute:
+		rain_start_minute = -1
+		weather.start(BALANCE.rain_duration_seconds)
 	while not summons_schedule.is_empty() and minutes >= summons_schedule[0]:
 		summons_schedule.pop_front()
 		if not summons.active:

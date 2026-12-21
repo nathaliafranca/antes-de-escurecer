@@ -53,3 +53,18 @@ extends Resource
 @export var chinelo_break_after_walk_seconds: float = 20.0
 ## Multiplicador da velocidade com o chinelo arrebentado (0.6 = 40% mais lento).
 @export var chinelo_broken_speed_multiplier: float = 0.6
+
+@export_group("Chuva de verão (PROVISÓRIO: a autora decide)")
+## Chance de chover em um dia, e a janela de horas em que ela começa.
+@export var rain_chance_per_day: float = 0.3
+@export var rain_from_hour: int = 13
+@export var rain_until_hour: int = 17
+## Duração da chuva e rampas, em segundos reais.
+@export var rain_duration_seconds: float = 100.0
+@export var rain_ramp_seconds: float = 5.0
+@export var puddle_dry_seconds: float = 40.0
+## Segundos na chuva, na rua, até a roupa ficar molhada.
+@export var wet_after_rain_seconds: float = 6.0
+## Barquinhos de papel na enxurrada ao mesmo tempo.
+@export var boats_max: int = 3
+@export var boat_speed: float = 22.0

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlayerAppearance" load_steps=42 format=3]
+[gd_resource type="Resource" script_class="PlayerAppearance" load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://src/entities/player/player_appearance.gd" id="a"]
 [ext_resource type="Script" path="res://src/entities/player/character_layer.gd" id="l"]
@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_comemorar.png" id="char_player_outfit_sol_comemorar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_consertar.png" id="char_player_outfit_sol_consertar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_idle.png" id="char_player_outfit_sol_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/garoa/char_player_outfit_sol_molhada_walk.png" id="char_player_outfit_sol_molhada_walk"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_sentar.png" id="char_player_outfit_sol_sentar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_walk.png" id="char_player_outfit_sol_walk"]
 
@@ -82,6 +83,7 @@ script = ExtResource("l")
 id = &"outfit"
 idle = ExtResource("char_player_outfit_sol_idle")
 walk = ExtResource("char_player_outfit_sol_walk")
+wet_walk = ExtResource("char_player_outfit_sol_molhada_walk")
 ramp = &""
 clips = {
 &"sentar": ExtResource("char_player_outfit_sol_sentar"),

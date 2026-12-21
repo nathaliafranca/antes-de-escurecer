@@ -75,6 +75,9 @@ def appearance(seq: dict) -> str:
                     lines.append(f"{pose} = {tex(seq['footwear']['idle'][pose])}")
                 else:
                     lines.append(f"{pose} = {tex(f'{BASE}/{folder}/{prefix}_{pose}.png')}")
+        if lid == "outfit":
+            # roupa molhada de chuva (PR #28): só existe andando; parada usa o quadro 0
+            lines.append(f"wet_walk = {tex(f'{BASE}/outfit/garoa/char_player_outfit_sol_molhada_walk.png')}")
         lines.append(f'ramp = &"{ramp}"')
         clips = [(c, v["sheets"][lid]) for c, v in seq["clips"].items() if lid in v["sheets"]]
         if clips:

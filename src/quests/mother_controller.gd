@@ -12,12 +12,15 @@ var _pending_end: StringName = &""
 ## Expressão do retrato da próxima fala da mãe (volta a normal depois de usada).
 var _mood: StringName = &"normal"
 var _talks := 0
+## A mãe já comentou a roupa molhada (só uma vez por vez que a criança se molha).
+var _noticed_wet := false
 
 func _ready() -> void:
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.dialog_finished.connect(_on_dialog_finished)
 	EventBus.area_entered.connect(_on_area_entered)
-	EventBus.day_started.connect(func(_d): _pending_end = &"")
+	EventBus.day_started.connect(func(_d): _pending_end = &""; _noticed_wet = false)
+	GameState.condition.changed.connect(func(): if not GameState.condition.wet: _noticed_wet = false)
 
 func _on_interaction(id: StringName) -> void:
 	match id:
@@ -65,7 +68,12 @@ func _enter_house() -> void:
 			_say(lines)
 			return
 		lines.append("Você bebeu água e a mãe deixou sair: \"Vai, mas volta antes de escurecer!\"")
-	# 3) A tarefa do lixo.
+	# 3) A roupa molhada de chuva.
+	if GameState.condition.wet and not _noticed_wet:
+		_noticed_wet = true
+		_mood = &"serio"
+		lines.append("\"Olha essa roupa molhada, meu bem! Vai pegar um resfriado.\"")
+	# 4) A tarefa do lixo.
 	lines.append_array(_chore_lines())
 	_say(lines)
 

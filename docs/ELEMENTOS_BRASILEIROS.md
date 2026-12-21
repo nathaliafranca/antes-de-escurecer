@@ -87,10 +87,14 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 5. Brincadeiras
 
+🟦 [Enxurrada de verão](../art_source/chuva/temporal.gif) · Estudo animado de chuva, poças e correnteza junto ao meio-fio. Evento ainda sem regras implementadas. Fora da contagem de itens.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | 🟦 | Pipa | brinquedo | P3 | Minigame de soltar pipa no campinho |
 | ⬜ | Bolinha de gude | brinquedo/item | P3 | Minigame de gude; coleção de bolinhas |
+
+- [x] Barquinhos de papel, goteira, reflexos e roupa molhada. [Arte e estudo interativo](../art_source/garoa/garoa.html) para avaliação. Integração no Godot pendente.
 
 ---
 
