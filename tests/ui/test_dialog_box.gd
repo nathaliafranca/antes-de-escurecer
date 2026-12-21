@@ -71,7 +71,7 @@ func test_avo_e_vendedor_tem_nome_tag_e_retrato_proprios():
 	assert_eq([box.name_label.text, box.tag_label.text], ["Vó", "Em casa"])
 	assert_eq(box.portrait.texture, DialogSpeakers.portrait(&"avo"))
 	_say([DialogLine.say(&"vendeiro", "Bom dia")])
-	assert_eq([box.name_label.text, box.tag_label.text], ["Vendedor", "Venda Sol"])
+	assert_eq([box.name_label.text, box.tag_label.text], ["Seu Zé", "Venda Sol"])
 	assert_eq(box.portrait.texture, DialogSpeakers.portrait(&"vendeiro"))
 
 # --- painel simples (mensagens do sistema) ---

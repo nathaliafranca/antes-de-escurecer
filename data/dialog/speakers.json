@@ -1,5 +1,5 @@
 {
  "mae": {"name": "Mãe", "tag": "Em casa", "portrait": "res://assets/ui/portraits/portrait_mae.png"},
  "avo": {"name": "Vó", "tag": "Em casa", "portrait": "res://assets/ui/portraits/portrait_avo.png"},
- "vendeiro": {"name": "Vendedor", "tag": "Venda Sol", "portrait": "res://assets/ui/portraits/portrait_vendeiro.png"}
+ "vendeiro": {"name": "Seu Zé", "tag": "Venda Sol", "portrait": "res://assets/ui/portraits/portrait_vendeiro.png"}
 }
