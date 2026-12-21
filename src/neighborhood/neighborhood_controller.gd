@@ -26,6 +26,11 @@ const CHICKEN_X := [245.0, 262.0, 279.0]
 const CHICKEN_TOP := 150.0
 const CHICKEN_BOTTOM := 238.0
 const CHICKEN_SPEED := 18.0
+## Onde as galinhas se abrigam na chuva (pés): sob o toldo da Venda Sol.
+const SHELTER: Array[Vector2] = [Vector2(352, 152), Vector2(382, 154), Vector2(414, 152)]
+const SHELTER_SPEED := 34.0
+const CHICKEN_LINES: Array[String] = ["Có, có, có! A galinha deu um pulo e saiu ciscando.", "Cocoricóóó! Ela não gostou do susto.",
+		"A galinha te olhou de lado e continuou o passeio.", "Có-có! Quase que ela te bica!"]
 const CART_Y := 205.0                             # pés do carrinho (a pista)
 const CART_SPEED := 31.0
 const CART_FRAME_W := 68.0                        # largura de um quadro da folha do sorveteiro
@@ -54,7 +59,14 @@ var _dog_calm_at := 0.0
 var _sweeper: Sprite2D
 ## A vizinha parou de varrer para conversar (pose de conversa com a vassoura).
 var neighbor_talking := false
+## Rotina da vizinha com a chuva: "varrendo" → "recolhendo" (a roupa do varal) → "dentro" → volta a varrer.
+var neighbor_state: StringName = &"varrendo"
+var _neighbor_timer := 0.0
+var _sweeper_talk: Interactable
+var _sweeper_body: StaticBody2D
 var _chickens: Array[Dictionary] = []
+var chickens_sheltering := false
+var _chicken_lines: LinePool
 var _cart: Sprite2D
 var _cart_talk: Interactable
 var _vendor: VendorScreen
@@ -134,13 +146,23 @@ func _populate() -> void:
 	shape.position = Vector2(12, -NpcActor.FEET_SIZE.y / 2.0)
 	body.add_child(shape)
 	_sweeper.add_child(body)
-	_add_talk(&"vizinha", SWEEPER_FEET + Vector2(0, -14), Vector2(36, 40), "Falar com a vizinha", PackedStringArray())
+	_sweeper_body = body
+	_sweeper_talk = _add_talk(&"vizinha", SWEEPER_FEET + Vector2(0, -14), Vector2(36, 40), "Falar com a vizinha", PackedStringArray())
 	# galinhas
 	for i in CHICKEN_X.size():
 		var c := _sprite(TEX_CHICKEN, 4, Vector2.ZERO, 0.0)
 		_add(c)
+		var talk: Interactable = Street.INTERACTABLE_SCENE.instantiate()
+		var chicken_data := InteractableData.new()
+		chicken_data.id = StringName("galinha_%d" % i)
+		chicken_data.prompt = "Chamar a galinha"
+		chicken_data.visual_rect = Rect2()
+		chicken_data.area_size = Vector2(20, 18)
+		talk.position = Vector2(0, -8)
+		c.add_child(talk)
+		talk.setup(chicken_data)
 		_chickens.append({"node": c, "y": lerpf(CHICKEN_TOP, CHICKEN_BOTTOM, float(i) / 3.0), "dir": 1.0,
-				"peck_until": _rng.randf_range(1.0, 4.0), "x": CHICKEN_X[i]})
+				"peck_until": _rng.randf_range(1.0, 4.0), "x": CHICKEN_X[i], "scare_until": 0.0})
 	# carrinho de picolé (começa fora da tela)
 	_cart = _sprite(TEX_CART, 4, Vector2.ZERO, CART_Y)
 	_cart.visible = false
@@ -210,7 +232,8 @@ func _process(delta: float) -> void:
 		_t += delta
 	var frame := int(_t * FPS)
 	_varal.frame = frame % 4
-	if not neighbor_talking:
+	_update_neighbor(delta)
+	if not neighbor_talking and neighbor_state == &"varrendo":
 		_sweeper.frame = frame % 4
 	_update_dog(frame)
 	_update_chickens(delta, frame)
@@ -237,10 +260,18 @@ func bark() -> void:
 func _update_chickens(delta: float, frame: int) -> void:
 	if GameClock.is_stopped():
 		return
+	chickens_sheltering = GameState.weather.is_active()       # com chuva, as galinhas procuram abrigo
 	for i in _chickens.size():
 		var c: Dictionary = _chickens[i]
 		var node: Sprite2D = c["node"]
-		if _t >= float(c["peck_until"]):
+		if chickens_sheltering:
+			var target := SHELTER[i] - Vector2(0, 16)          # c["y"] é o topo; os pés ficam 16 abaixo
+			var here := Vector2(c["x"], c["y"])
+			var step := SHELTER_SPEED * delta
+			var next := here.move_toward(target, step)
+			c["x"] = next.x
+			c["y"] = next.y
+		elif _t >= float(c["peck_until"]):
 			c["y"] += float(c["dir"]) * CHICKEN_SPEED * delta
 			if c["y"] >= CHICKEN_BOTTOM or c["y"] <= CHICKEN_TOP:
 				c["y"] = clampf(c["y"], CHICKEN_TOP, CHICKEN_BOTTOM)
@@ -250,7 +281,16 @@ func _update_chickens(delta: float, frame: int) -> void:
 				c["peck_until"] = _t + _rng.randf_range(1.5, 3.0)     # pára para ciscar no meio do caminho
 		node.frame = (frame + i) % 4
 		node.position = Vector2(c["x"], c["y"] + 16.0)
-		node.offset = Vector2(0, -16)
+		var hop := absf(sin(_t * 14.0)) * 4.0 if _t < float(c["scare_until"]) else 0.0
+		node.offset = Vector2(0, -16 - hop)
+
+## Mexeu com uma galinha: ela pula, cacareja e segue a vida (falas que não repetem em seguida).
+func _chicken_react(index: int) -> void:
+	_chickens[index]["scare_until"] = _t + 1.2
+	EventBus.sfx_requested.emit(&"sfx_galinha")
+	if _chicken_lines == null:
+		_chicken_lines = LinePool.new(CHICKEN_LINES, _rng)
+	EventBus.dialog_requested.emit(PackedStringArray([_chicken_lines.next()]))
 
 func _update_cart(delta: float, frame: int) -> void:
 	if GameClock.is_stopped():
@@ -319,6 +359,9 @@ func _on_interaction(id: StringName) -> void:
 			_neighbor_talk()
 		&"sorveteiro":
 			_vendor.open()
+		_:
+			if String(id).begins_with("galinha_"):
+				_chicken_react(int(String(id).substr(8)))
 		&"amigos":
 			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\"", "(Brincar com os amigos: em breve.)"]))
 
@@ -327,7 +370,10 @@ var _neighbor_turn := 0
 func _neighbor_talk() -> void:
 	var lines: Array[String] = []
 	var mood: StringName = &"normal"
-	if GameState.condition.wet and GameState.weather.ground_wet():
+	if neighbor_state == &"recolhendo":
+		lines = ["\"Chuva! Vou recolher a roupa do varal!\""]
+		mood = &"serio"
+	elif GameState.condition.wet and GameState.weather.ground_wet():
 		lines = ["\"Tá encharcado, hein! Vai se secar antes que a sua mãe veja.\""]
 		mood = &"serio"
 	elif GameState.mother_calls_today >= 3:
@@ -343,6 +389,48 @@ func _neighbor_talk() -> void:
 		_neighbor_turn += 1
 	_set_talking(true)
 	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"vizinha", mood))
+
+## A vizinha e a chuva: ao começar a chover ela para de varrer, recolhe a roupa do varal e entra em
+## casa; quando a chuva passa e o chão seca um pouco, volta a varrer (e as roupas voltam ao varal).
+func _update_neighbor(delta: float) -> void:
+	if GameClock.is_stopped() or _sweeper == null:
+		return
+	var rain := GameState.weather.is_active()
+	match neighbor_state:
+		&"varrendo":
+			if rain:
+				neighbor_state = &"recolhendo"
+				_neighbor_timer = 3.0
+				_sweeper.texture = TEX_TALKING        # parada, com a vassoura, a caminho do varal
+				_sweeper.hframes = 1
+				_sweeper.frame = 0
+		&"recolhendo":
+			_neighbor_timer -= delta
+			if _neighbor_timer <= 1.5:
+				_varal.visible = false                # recolheu as roupas
+			if _neighbor_timer <= 0.0:
+				neighbor_state = &"dentro"
+				_set_neighbor_inside(true)
+		&"dentro":
+			if not rain and GameState.weather.wetness < 0.15:
+				_neighbor_timer += delta
+				if _neighbor_timer >= 6.0 + 3.0:
+					neighbor_state = &"varrendo"
+					_neighbor_timer = 0.0
+					_set_neighbor_inside(false)
+			else:
+				_neighbor_timer = 3.0
+
+func _set_neighbor_inside(inside: bool) -> void:
+	_sweeper.visible = not inside
+	_varal.visible = not inside
+	if _sweeper_talk != null:
+		_sweeper_talk.set_deferred("monitorable", not inside)
+	if _sweeper_body != null:
+		(_sweeper_body.get_child(0) as CollisionShape2D).set_deferred("disabled", inside)
+	if not inside:
+		_sweeper.texture = TEX_SWEEPER
+		_sweeper.hframes = 4
 
 ## Para de varrer e usa a pose de conversa (vassoura na mão); ao fechar o diálogo volta a varrer.
 func _set_talking(on: bool) -> void:

@@ -35,6 +35,7 @@ const SPLASH_POOL := 24
 const SPLASH_AREA := Rect2(16, 150, 736, 90)
 const BOAT_LANE_Y := [170.0, 218.0]
 const SARJETA_IDS := [&"sarjeta_cima", &"sarjeta_baixo"]
+const PUDDLE_LINES: Array[String] = ["Splash! A água respingou pra todo lado.", "Plof! Os pés ficaram encharcados.", "Pulou na poça de novo. Que delícia!"]
 const SARJETA_Y := [153.0, 227.0]
 
 var model: WeatherModel
@@ -56,6 +57,9 @@ var _drips: Array[Sprite2D] = []
 var _splashes: Array[Sprite2D] = []
 var _boat_nodes: Array[Sprite2D] = []
 var _spots: Array[Interactable] = []
+var _puddle_spots: Array[Interactable] = []
+var _puddle_lines: LinePool
+var _splash_until := 0.0
 var _clock := 0.0
 var _outdoors := true
 var _last_runoff := true     # força a primeira aplicação (começa seca)
@@ -159,6 +163,19 @@ func _build_spots() -> void:
 		node.setup(data)
 		node.monitorable = false           # começa seca; _apply liga com a enxurrada
 		_spots.append(node)
+	# as poças: dá pra pular nelas quando o chão está molhado
+	for i in PUDDLES.size():
+		var pdata := InteractableData.new()
+		pdata.id = StringName("poca_%d" % i)
+		pdata.prompt = "Pular na poça"
+		pdata.visual_rect = Rect2()
+		pdata.area_size = Vector2(40, 14)
+		var pnode: Interactable = Street.INTERACTABLE_SCENE.instantiate()
+		pnode.position = PUDDLES[i] + Vector2(24, 8)
+		_ground.add_child(pnode)
+		pnode.setup(pdata)
+		pnode.monitorable = false
+		_puddle_spots.append(pnode)
 	_last_runoff = false
 	_apply()
 
@@ -188,6 +205,10 @@ func _apply() -> void:
 		d.visible = model.is_active()
 	for s in _splashes:
 		s.visible = model.is_active()
+	var puddles_on := model.wetness >= 0.4 and _outdoors
+	for pspot in _puddle_spots:
+		if is_instance_valid(pspot) and pspot.monitorable != puddles_on:
+			pspot.set_deferred("monitorable", puddles_on)
 	var available := model.runoff_active() and _outdoors
 	if available != _last_runoff:
 		_last_runoff = available
@@ -236,6 +257,9 @@ func _expose(delta: float) -> void:
 # --- barquinhos ---
 
 func _on_interaction(id: StringName) -> void:
+	if String(id).begins_with("poca_"):
+		_jump_in_puddle()
+		return
 	var lane := SARJETA_IDS.find(id)
 	if lane < 0:
 		return
@@ -268,3 +292,14 @@ func _sync_boats() -> void:
 
 func boat_count() -> int:
 	return boats.count()
+
+## Pular na poça: respinga, molha a criança (a mãe vai notar) e diverte sem repetir a fala.
+func _jump_in_puddle() -> void:
+	if not model.ground_wet():
+		return
+	GameState.condition.rain_exposure(1000.0, BALANCE.wet_after_rain_seconds)
+	EventBus.sfx_requested.emit(&"sfx_poca")
+	_splash_until = _clock + 0.8
+	if _puddle_lines == null:
+		_puddle_lines = LinePool.new(PUDDLE_LINES, _rng)
+	EventBus.dialog_requested.emit(PackedStringArray([_puddle_lines.next()]))
