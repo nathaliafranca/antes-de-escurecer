@@ -12,6 +12,8 @@ var day := 1
 var chore: ChoreQuest
 ## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
 var phone: PhoneCards
+## Uma manga por árvore por dia.
+var mango: MangoHarvest
 ## A plantinha da vó.
 var garden: GardenMission
 ## O primeiro chamado das 18h já aconteceu: voltar para casa agora encerra o dia.
@@ -63,6 +65,7 @@ func _ready() -> void:
 	collectibles.changed.connect(save_progress)
 	garden = GardenMission.new()
 	garden.changed.connect(save_progress)
+	mango = MangoHarvest.new()
 	phone = PhoneCards.new()
 	phone.changed.connect(save_progress)
 	morning = MorningState.new()
@@ -93,6 +96,7 @@ func start_new_game() -> void:
 	shopping.reset()
 	house.reset()
 	phone.reset()
+	mango.reset()
 	garden.reset()
 	collectibles.reset()
 	notebook_events.clear()
@@ -214,7 +218,7 @@ func export_progress() -> Dictionary:
 			"chore": String(chore.state), "inventory": items,
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
-			"collected": collectibles.to_array(), "garden": garden.to_dict()}
+			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -239,6 +243,7 @@ func import_progress(data: Dictionary) -> void:
 	energy.changed.emit()
 	collectibles.from_array(data.get("collected", []))
 	garden.from_dict(data.get("garden", {}))
+	mango.from_dict(data.get("mango", {}))
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):
