@@ -44,6 +44,8 @@ func _ready() -> void:
 	_spawn_position = layout.spawn_position()
 	EventBus.day_started.connect(_on_day_started)
 	GameState.start_new_game()
+	if GameSettings.persist_progress:
+		GameState.load_progress()
 
 ## Cada dia começa na posição inicial (a calçada em frente à casa).
 func _on_day_started(_day: int) -> void:

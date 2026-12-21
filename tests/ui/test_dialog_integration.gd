@@ -100,18 +100,18 @@ func test_vendedor_fala_com_retrato_e_a_narracao_da_venda_fica_sem():
 	assert_string_contains(box.text_flat, "Compras: em breve")
 
 func test_objetos_e_a_rua_continuam_narracao_sem_retrato():
-	var orelhao: Node2D = street.get_node("Objects/orelhao")
-	player.position = orelhao.position
+	var vizinho: Node2D = street.get_node("Objects/vizinho")
+	player.position = vizinho.position
 	await wait_physics_frames(3)
 	await _press_interact()
 	assert_true(box.visible)
 	assert_eq(box.current_speaker, &"")
 	assert_eq(box.panel.size, Vector2(456, 64))
-	assert_string_contains(box.text_flat, "orelhão")
+	assert_string_contains(box.text_flat, "vizinho")
 
 func test_prompt_de_interacao_some_sob_a_caixa_e_volta_ao_fechar():
-	var orelhao: Node2D = street.get_node("Objects/orelhao")
-	player.position = orelhao.position
+	var vizinho: Node2D = street.get_node("Objects/vizinho")
+	player.position = vizinho.position
 	await wait_physics_frames(3)
 	var prompt: Label = street.get_node("HUD/Prompt")
 	assert_true(prompt.visible)
@@ -121,8 +121,8 @@ func test_prompt_de_interacao_some_sob_a_caixa_e_volta_ao_fechar():
 	assert_true(prompt.visible)
 
 func test_dialogo_prende_o_jogador_e_pausa_o_relogio_com_a_caixa_nova():
-	var orelhao: Node2D = street.get_node("Objects/orelhao")
-	player.position = orelhao.position
+	var vizinho: Node2D = street.get_node("Objects/vizinho")
+	player.position = vizinho.position
 	await wait_physics_frames(3)
 	await _press_interact()
 	assert_eq(player.get_node("StateMachine").current_state.name, &"Interacting")

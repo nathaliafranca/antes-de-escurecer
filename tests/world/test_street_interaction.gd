@@ -29,6 +29,10 @@ func _go_to_casa() -> void:
 	player.position = MapLayout.cell_center(Vector2i(16, 9))
 	await wait_physics_frames(3)
 
+func _go_to_vizinho() -> void:
+	player.position = street.get_node("Objects/vizinho").position
+	await wait_physics_frames(3)
+
 func test_objetos_foram_criados_no_mapa():
 	assert_eq(street.get_node("Objects").get_child_count(), 7)
 
@@ -50,7 +54,7 @@ func test_longe_de_tudo_nao_ha_alvo_e_interagir_nao_faz_nada():
 	assert_false(street.get_node("DialogBox").visible)
 
 func test_interagir_abre_dialogo_e_prende_o_jogador():
-	await _go_to_casa()
+	await _go_to_vizinho()
 	await _press_interact()
 	assert_eq(_state(), &"Interacting")
 	var box: DialogBox = street.get_node("DialogBox")
@@ -63,7 +67,7 @@ func test_interagir_abre_dialogo_e_prende_o_jogador():
 	assert_eq(player.position, pos, "não anda durante o diálogo")
 
 func test_dialogo_avanca_e_fecha_devolvendo_o_controle():
-	await _go_to_casa()
+	await _go_to_vizinho()
 	await _press_interact()                       # abre (fala 1)
 	var box: DialogBox = street.get_node("DialogBox")
 	var first: String = box.text_flat
@@ -75,7 +79,7 @@ func test_dialogo_avanca_e_fecha_devolvendo_o_controle():
 	assert_eq(_state(), &"Idle")
 	Input.action_press("move_right")
 	await wait_physics_frames(5)
-	assert_gt(player.position.x, MapLayout.cell_center(Vector2i(16, 9)).x)
+	assert_gt(player.position.x, street.get_node("Objects/vizinho").position.x)
 
 func test_afastar_limpa_o_alvo():
 	await _go_to_casa()

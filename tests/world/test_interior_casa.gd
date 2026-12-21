@@ -157,13 +157,16 @@ func test_estado_da_rua_continua_como_estava_ao_voltar():
 	assert_null(street.get_node_or_null("Objects/prego_chao"), "o prego pego não volta")
 	assert_eq(GameState.inventory.count(&"prego"), 1)
 
-func test_o_orelhao_continua_so_com_conversa_e_nao_leva_para_dentro():
+func test_o_orelhao_abre_o_telefone_e_nao_leva_para_dentro():
 	var orelhao: Node2D = street.get_node("Objects/orelhao")
 	player.position = orelhao.position
 	await wait_physics_frames(3)
 	await _press_interact()
 	await wait_physics_frames(4)
 	assert_eq(manager.current, &"rua")
+	var screen: PhoneScreen = street.get_node("PhoneScreen")
+	assert_true(screen.is_open())
+	screen.booth.exit_now()
 
 func test_nao_entra_duas_vezes_nem_sai_estando_na_rua():
 	manager.return_to_street()
