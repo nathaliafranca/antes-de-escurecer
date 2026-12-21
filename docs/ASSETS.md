@@ -104,6 +104,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
 
 ### 3.7 Efeitos
+
+**Registro de licenças · garoa** — Barquinhos de papel, goteira, reflexos e roupa molhada. `art_source/garoa`, `assets/fx/garoa`, `assets/sprites/characters/player/outfit/garoa`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 | Asset | Prio |
 |---|---|
 | Sombras (círculo suave sob personagens e objetos) | P0 |

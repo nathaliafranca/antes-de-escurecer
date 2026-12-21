@@ -78,6 +78,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Pipa | brinquedo | P3 | Minigame de soltar pipa no campinho |
 | ⬜ | Bolinha de gude | brinquedo/item | P3 | Minigame de gude; coleção de bolinhas |
 
+- [x] Barquinhos de papel, goteira, reflexos e roupa molhada. [Arte e estudo interativo](../art_source/garoa/garoa.html) para avaliação. Integração no Godot pendente.
+
 ---
 
 ## 6. Ideias novas (anote aqui)
