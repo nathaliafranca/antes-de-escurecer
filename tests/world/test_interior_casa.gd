@@ -188,14 +188,14 @@ func test_sala_montada_chao_objetos_personagens_e_paredes():
 	assert_eq(inter.npcs.size(), 2)
 	assert_eq(inter.exit_area.get_child_count(), 1)
 
-func test_so_os_sete_objetos_com_texto_e_os_dois_personagens_tem_interacao():
+func test_os_objetos_com_texto_os_dois_personagens_e_os_dois_novos_tem_interacao():
 	await _enter_house()
 	var ids: Array = []
 	for c in manager.interior.objects.get_children():
 		ids.append(String(c.data.id))
 	ids.sort()
 	assert_eq(ids, ["casa:avo", "casa:filtro_barro", "casa:fogao", "casa:geladeira", "casa:mae",
-			"casa:mesa_cafe", "casa:radio_relogio", "casa:telefone", "casa:tv"])
+			"casa:mesa_cafe", "casa:radio_relogio", "casa:sofa", "casa:telefone", "casa:tv", "casa:ventilador"])
 	for c in manager.interior.objects.get_children():
 		assert_eq(c.data.visual_rect.size, Vector2.ZERO, "sem retângulo provisório")
 
@@ -253,10 +253,10 @@ func test_objeto_mostra_o_prompt_e_conta_a_fala_provisoria():
 	var tv := _object("tv")
 	await _stand_at(tv.global_position - manager.interior.global_position + Vector2(0, 0))
 	assert_eq(_target(), tv)
-	assert_eq(street.get_node("HUD/Prompt").text, "E: Ver a TV")
+	assert_eq(street.get_node("HUD/Prompt").text, "E: Ligar a TV")
 	await _press_interact()
-	assert_true(_box().visible)
-	assert_string_contains(_box().text_flat, "chuvisco")
+	assert_true(street.get_node("ChoiceMenu").is_open(), "a TV oferece ligar ou olhar a estante")
+	street.get_node("ChoiceMenu").cancel()
 
 func test_radio_relogio_diz_a_hora_do_jogo():
 	await _enter_house()

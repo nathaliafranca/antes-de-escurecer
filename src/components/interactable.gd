@@ -27,7 +27,7 @@ func setup(new_data: InteractableData) -> void:
 func get_prompt() -> String:
 	if data == null:
 		return "Interagir"
-	return InteractionRules.prompt_for(data.id, data.prompt, GameState.chore, GameState.inventory, GameState.chinelo)
+	return InteractionRules.prompt_for(data.id, data.prompt, GameState.chore, GameState.inventory, GameState.chinelo, GameState.house)
 
 func interact(by: Node) -> void:
 	interacted.emit(by)

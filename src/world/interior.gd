@@ -142,6 +142,10 @@ func _make_interactable(key: StringName, center: Vector2, size: Vector2, prompt:
 	node.setup(idata)
 	return node
 
+## Cria uma interação extra (usada pelos objetos novos da casa). Devolve o nó.
+func add_interaction(key: StringName, rect: Rect2, prompt: String) -> Interactable:
+	return _make_interactable(key, rect.get_center(), rect.size, prompt, PackedStringArray())
+
 func _on_dialog_finished() -> void:
 	for actor in npcs.values():
 		actor.reset_facing()

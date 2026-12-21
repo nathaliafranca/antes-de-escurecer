@@ -18,3 +18,8 @@ Ao refazer a arte, manter nomes e medidas, para entrar sem mudança de código:
 | Moedas no inventário | as duas usam `item_moeda.png` | 16×16 separados: moeda de 50 e de 10 centavos (derivar de `ui_moeda_50/10`) |
 | Sacola de compras na mão | não aparece na mão (só ícone) | camada de sobreposição 96×128 como `char_player_saco_walk`; engenharia cria o `CarryItem` |
 | Seu Zé, vó e mãe | arte atual | ver seção NPCs: nenhuma mudança de código ao trocar |
+
+## Casa interativa
+- **Foto da estante** (inspeção ampliada): hoje `assets/placeholder/ui_foto_estante.png` (recorte de 18×16 da prévia). Pedido: foto de aniversário (a criança dormindo antes do parabéns), ~48×40.
+- **Canal "chiado" da TV** (imagem com interferência): um quadro extra em `fx_tv_casa` (22×12).
+- **Sofá com a criança sentada**: hoje usa o clipe `sentar` da cadeira; se quiser pose própria de sofá, 4 quadros 24×32.

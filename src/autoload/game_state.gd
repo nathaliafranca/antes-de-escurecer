@@ -10,6 +10,8 @@ var chinelo: ChineloQuest
 ## Dia atual (começa em 1).
 var day := 1
 var chore: ChoreQuest
+## O que a criança já mexeu na casa (TV, rádio, ventilador, pote de feijão...).
+var house: HouseState
 ## Compras da Vó (dura o jogo todo; só reinicia num jogo novo).
 var shopping: ShoppingMission
 var summons: MotherSummons
@@ -27,6 +29,7 @@ func _ready() -> void:
 	chinelo = ChineloQuest.new(BALANCE.chinelo_break_after_walk_seconds, BALANCE.chinelo_broken_speed_multiplier)
 	EventBus.player_walked.connect(chinelo.on_walked)
 	chore = ChoreQuest.new()
+	house = HouseState.new()
 	shopping = ShoppingMission.new()
 	summons = MotherSummons.new()
 	rng.randomize()
@@ -40,6 +43,7 @@ func start_new_game() -> void:
 	inventory.clear()
 	chinelo.reset()
 	shopping.reset()
+	house.reset()
 	_begin_day()
 
 ## Passa para o dia seguinte. Mantém inventário e missões; reinicia relógio e paciência.

@@ -17,7 +17,7 @@ func _on_interaction(id: StringName) -> void:
 	var key := StringName(parts[1])
 	if area == &"casa" and key == &"mae":
 		return   # MotherController
-	if ShoppingController.takes_over(id):
+	if HouseController.takes_over(id) or ShoppingController.takes_over(id):
 		return   # ShoppingController (compras da vó)
 	if InteriorTexts.is_dynamic(area, key):
 		var hora := ClockModel.format_minutes(GameClock.model.whole_minutes())
