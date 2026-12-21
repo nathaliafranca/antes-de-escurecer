@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y0v57ho0mfeq"
-path="res://.godot/imported/integra-rua-casa.png-a22fb91d6e22e12b8ebaa51020172d4a.ctex"
+uid="uid://dpn2ckln7tqpb"
+path="res://.godot/imported/portrait_avo.png-462bdb2bb5d243ef931a1a0dbc843d57.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/integra-rua-casa.png"
-dest_files=["res://.godot/imported/integra-rua-casa.png-a22fb91d6e22e12b8ebaa51020172d4a.ctex"]
+source_file="res://assets/ui/portraits/portrait_avo.png"
+dest_files=["res://.godot/imported/portrait_avo.png-462bdb2bb5d243ef931a1a0dbc843d57.ctex"]
 
 [params]
 

@@ -50,6 +50,11 @@ static func pools(area_id: StringName, key: StringName) -> Array:
 		entry = talk.get(entry["alias"], {})
 	return entry.get("pools", [])
 
+## Quem fala em `key` (segue o "alias"): o id do personagem, para o retrato.
+static func speaker(area_id: StringName, key: StringName) -> StringName:
+	var entry: Dictionary = for_area(area_id).get("talk", {}).get(String(key), {})
+	return StringName(entry["alias"]) if entry.has("alias") else key
+
 static func _to_lines(raw: Array) -> PackedStringArray:
 	var out := PackedStringArray()
 	for line in raw:

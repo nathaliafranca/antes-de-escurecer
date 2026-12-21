@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2icibcgr5cdd"
-path="res://.godot/imported/interior-casa-mae.png-61a0cd62781bc7efe57c04a84d3bebaf.ctex"
+uid="uid://ctrp70jfyyg2a"
+path="res://.godot/imported/ui_portrait_frame.png-d3083d3e96a2d122c48dc34aa2009cf2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/interior-casa-mae.png"
-dest_files=["res://.godot/imported/interior-casa-mae.png-61a0cd62781bc7efe57c04a84d3bebaf.ctex"]
+source_file="res://assets/ui/ui_portrait_frame.png"
+dest_files=["res://.godot/imported/ui_portrait_frame.png-d3083d3e96a2d122c48dc34aa2009cf2.ctex"]
 
 [params]
 

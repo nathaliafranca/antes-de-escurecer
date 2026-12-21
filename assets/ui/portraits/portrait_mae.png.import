@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmd2dcjhywct"
-path="res://.godot/imported/integra-rua-sul.png-65f8d6b46ab1ec1e0ec792c15667b9ba.ctex"
+uid="uid://deyl2hanayhsv"
+path="res://.godot/imported/portrait_mae.png-f6287c26827551579afc3a8b6011602a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/integra-rua-sul.png"
-dest_files=["res://.godot/imported/integra-rua-sul.png-65f8d6b46ab1ec1e0ec792c15667b9ba.ctex"]
+source_file="res://assets/ui/portraits/portrait_mae.png"
+dest_files=["res://.godot/imported/portrait_mae.png-f6287c26827551579afc3a8b6011602a.ctex"]
 
 [params]
 

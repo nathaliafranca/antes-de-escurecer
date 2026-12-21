@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bscuayhtvp501"
-path="res://.godot/imported/integra-rua-venda.png-532189b6d8db421a36061c02719966e2.ctex"
+uid="uid://blccrb7qbbrmm"
+path="res://.godot/imported/ui_pipa.png-27e0e403f9ce4ab87bb583bebd0f95e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/integra-rua-venda.png"
-dest_files=["res://.godot/imported/integra-rua-venda.png-532189b6d8db421a36061c02719966e2.ctex"]
+source_file="res://assets/ui/ui_pipa.png"
+dest_files=["res://.godot/imported/ui_pipa.png-27e0e403f9ce4ab87bb583bebd0f95e7.ctex"]
 
 [params]
 

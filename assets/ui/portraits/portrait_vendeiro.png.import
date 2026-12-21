@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgtsm8k718cuy"
-path="res://.godot/imported/interior-casa-fluxo.png-88dfd6558ffbb3dc18669437fbc20aa6.ctex"
+uid="uid://c4wsom04ttc31"
+path="res://.godot/imported/portrait_vendeiro.png-3b31cb776edb9c5a5d75e46cf50c54b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/interior-casa-fluxo.png"
-dest_files=["res://.godot/imported/interior-casa-fluxo.png-88dfd6558ffbb3dc18669437fbc20aa6.ctex"]
+source_file="res://assets/ui/portraits/portrait_vendeiro.png"
+dest_files=["res://.godot/imported/portrait_vendeiro.png-3b31cb776edb9c5a5d75e46cf50c54b9.ctex"]
 
 [params]
 

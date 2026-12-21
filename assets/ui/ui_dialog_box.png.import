@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dimc0ecicys1e"
-path="res://.godot/imported/interior-mercearia-balcao.png-4f2d7f98a6edee00b8ca59d985ada018.ctex"
+uid="uid://drh20q0ycw42f"
+path="res://.godot/imported/ui_dialog_box.png-d8133f726253c3472bc44557c1ee6085.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/interior-mercearia-balcao.png"
-dest_files=["res://.godot/imported/interior-mercearia-balcao.png-4f2d7f98a6edee00b8ca59d985ada018.ctex"]
+source_file="res://assets/ui/ui_dialog_box.png"
+dest_files=["res://.godot/imported/ui_dialog_box.png-d8133f726253c3472bc44557c1ee6085.ctex"]
 
 [params]
 

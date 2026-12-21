@@ -2,8 +2,9 @@ extends Node
 ## Barramento de eventos globais. Quem causa um fato emite; quem se importa escuta.
 ## Mantenha aqui só o que realmente cruza sistemas (UI, jogador, mundo).
 
-## Uma conversa/fala começou. `lines` são as falas, em ordem.
-signal dialog_requested(lines: PackedStringArray)
+## Uma conversa começou. `lines` são as falas, em ordem: PackedStringArray / Array de String
+## (narração, sem retrato) e/ou de DialogLine (fala de um personagem, com retrato).
+signal dialog_requested(lines: Variant)
 ## A conversa terminou (jogador passou da última fala).
 signal dialog_finished
 ## O objeto interagível mais próximo do jogador mudou (null = nenhum).

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp7k0fqr87aas"
-path="res://.godot/imported/integra-rua-casa_dialogo.png-aff3726d06961fef84331aaa8c303632.ctex"
+uid="uid://dfoekpcp7qq2d"
+path="res://.godot/imported/ui_keycap.png-b81285cc67d3c23507190188d8264331.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/integra-rua-casa_dialogo.png"
-dest_files=["res://.godot/imported/integra-rua-casa_dialogo.png-aff3726d06961fef84331aaa8c303632.ctex"]
+source_file="res://assets/ui/ui_keycap.png"
+dest_files=["res://.godot/imported/ui_keycap.png-b81285cc67d3c23507190188d8264331.ctex"]
 
 [params]
 

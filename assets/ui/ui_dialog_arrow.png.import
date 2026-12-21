@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5dkun6155s84"
-path="res://.godot/imported/interior-mercearia-fluxo.png-ae57c4f5a563c8ba5f694ab8be92fc3f.ctex"
+uid="uid://dl6688hnaduha"
+path="res://.godot/imported/ui_dialog_arrow.png-c48b657684ecf40dc4ff1a73d55c7d87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/previews/interior-mercearia-fluxo.png"
-dest_files=["res://.godot/imported/interior-mercearia-fluxo.png-ae57c4f5a563c8ba5f694ab8be92fc3f.ctex"]
+source_file="res://assets/ui/ui_dialog_arrow.png"
+dest_files=["res://.godot/imported/ui_dialog_arrow.png-c48b657684ecf40dc4ff1a73d55c7d87.ctex"]
 
 [params]
 
