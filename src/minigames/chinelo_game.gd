@@ -6,6 +6,8 @@ extends RefCounted
 
 signal finished(ok: bool)
 signal shot_resolved(outcome: StringName)
+## O pé encostou na bola (a força foi travada): hora do som do chute.
+signal kicked
 
 const SHOTS := 5
 const AIM_RANGE := 130.0
@@ -135,6 +137,7 @@ func _resolve() -> void:
 	_timer = 0.0
 	flight_t = 0.0
 	message = ""
+	kicked.emit()
 
 func _land() -> void:
 	points += _gain
