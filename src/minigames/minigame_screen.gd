@@ -30,6 +30,8 @@ var chinelo := ChineloGame.new()
 var hop := HopscotchGame.new()
 var race := RaceGame.new()
 var balance := BalanceGame.new()
+var bubbles := BubbleGame.new()
+var _pops: Array[Dictionary] = []     # estouros na tela: {pos, t, golden}
 var _flash := 0.0     # piscada de erro/acerto da amarelinha
 var _flash_ok := true
 ## Qual brincadeira está em jogo (0 = gol de chinelo, que tem regra própria).
@@ -58,6 +60,8 @@ func _ready() -> void:
 	hop.finished.connect(_on_hop_finished)
 	race.finished.connect(_on_race_finished)
 	balance.finished.connect(_on_balance_finished)
+	bubbles.finished.connect(_on_bubbles_finished)
+	bubbles.popped.connect(func(at: Vector2, golden: bool): _pops.append({"pos": at, "t": 0.0, "golden": golden}))
 	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
@@ -86,6 +90,7 @@ func close() -> void:
 	hop.running = false
 	race.phase = &"idle"
 	balance.phase = &"idle"
+	bubbles.running = false
 	EventBus.modal_closed.emit(MODAL)
 	closed.emit()
 
@@ -106,6 +111,9 @@ func play(index: int) -> void:
 		race.start()
 	elif index == 3:
 		balance.start()
+	elif index == 9:
+		bubbles.start()
+		_pops.clear()
 	else:
 		model.start(index)
 	mode = &"play"
@@ -130,6 +138,11 @@ func _on_balance_finished(ok: bool) -> void:
 	new_record = GameState.records.submit(3, balance.points, balance.stars)
 	GameState.save_progress()
 	_finish(3, ok)
+
+func _on_bubbles_finished(ok: bool) -> void:
+	new_record = GameState.records.submit(9, bubbles.points, bubbles.stars)
+	GameState.save_progress()
+	_finish(9, ok)
 
 func _on_hop_result(ok: bool) -> void:
 	_flash = 0.35
@@ -162,6 +175,12 @@ func _process(delta: float) -> void:
 			race.tick(delta)
 		elif current == 3:
 			balance.tick(delta)
+		elif current == 9:
+			bubbles.move(Input.get_vector("move_left", "move_right", "move_up", "move_down"), delta)
+			bubbles.tick(delta)
+			for p in _pops:
+				p["t"] = float(p["t"]) + delta
+			_pops = _pops.filter(func(p): return float(p["t"]) < 0.3)
 		else:
 			model.tick(delta)
 		_canvas.queue_redraw()
@@ -193,7 +212,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				hop.running = false
 				race.phase = &"idle"
 				balance.phase = &"idle"
+				bubbles.running = false
 				mode = &"hub"
+			elif current == 9:
+				if confirm:
+					bubbles.pop()
 			elif current == 3:
 				if left or right:
 					balance.push(0 if left else 1)
@@ -263,9 +286,9 @@ func _draw_screen() -> void:
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i] + ("  ✓" if done else ""), Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
-		for gi in [0, 1, 2, 3]:
+		for gi in [0, 1, 2, 3, 9]:
 			if GameState.records.has(gi):
-				_stars(Vector2(372, 68 + gi * 16), GameState.records.best_stars(gi))
+				_stars(Vector2(372, 68 + (gi if gi < 9 else 9) * 16), GameState.records.best_stars(gi))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	_canvas.draw_texture(_backdrop(current), Vector2.ZERO)
@@ -282,6 +305,9 @@ func _draw_screen() -> void:
 		return
 	if current == 3:
 		_draw_balance()
+		return
+	if current == 9:
+		_draw_bubbles()
 		return
 	_draw_game()
 	_text(model.message, Vector2(0, 236), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -500,6 +526,37 @@ func _draw_balance() -> void:
 		return
 	_text(b.message, Vector2(0, 232), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_text("[← →] empurrar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _draw_bubbles() -> void:
+	var g := bubbles
+	_text("Pontos %d" % g.points, Vector2(24, 56), Color("FFDA7B"), 12)
+	_text("Recorde %d" % GameState.records.best_score(9), Vector2(0, 56), Color("97DDD1"), 12, 400.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stars(Vector2(418, 62), GameState.records.best_stars(9))
+	# tempo
+	_canvas.draw_rect(Rect2(91, 78, 298, 8), Color("20334B"))
+	var frac := g.time_left() / BubbleGame.SECONDS
+	_canvas.draw_rect(Rect2(92, 79, 296 * frac, 6), Color("89A34D") if frac > 0.25 else Color("C2544A"))
+	if g.combo >= 2:
+		_text("Combo %d  (x%d)" % [g.combo, g.multiplier()], Vector2(0, 92), Color("FFDA7B"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	for b in g.bubbles:
+		var pos: Vector2 = b["pos"]
+		var tint := Color(1.0, 0.85, 0.35) if b["golden"] else Color.WHITE
+		_canvas.draw_texture_rect_region(TEX_BUBBLE, Rect2(pos.x - 15, pos.y - 15, 30, 30), Rect2(0, 0, 18, 18), tint)
+	for p in _pops:
+		var t: float = float(p["t"]) / 0.3
+		_canvas.draw_arc(p["pos"], 8.0 + 14.0 * t, 0.0, TAU, 16, Color("FFDA7B") if p["golden"] else Color("FFF9EA"), 2.0)
+	# a mira
+	_canvas.draw_arc(g.cursor, BubbleGame.HIT_RADIUS, 0.0, TAU, 20, Color("38212B"), 3.0)
+	_canvas.draw_arc(g.cursor, BubbleGame.HIT_RADIUS, 0.0, TAU, 20, Color("FFDA7B"), 1.0)
+	_canvas.draw_rect(Rect2(g.cursor.x - 1, g.cursor.y - 1, 3, 3), Color("FFDA7B"))
+	_draw_kid(240, 262, 3, 1)
+	if mode == &"result":
+		var line := "%d pontos  (%d estouradas, combo máx. %d)" % [g.points, g.pops, g.best_combo]
+		_result_panel("Fim das bolhas!" if g.stars >= 1 else "Poucas bolhas", line, g.stars,
+				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(9))
+		return
+	_text(g.message, Vector2(0, 232), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[Setas] mover a mira   [E] estourar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_game() -> void:
 	var g := model.game
