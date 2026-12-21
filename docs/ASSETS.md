@@ -89,6 +89,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Mãe | sprite + animação "chamando no portão" | P1 |
 | Avó, vizinho, amigos (3) | sprite + andar | P1 |
 | Cachorro do vizinho | andar + latir | P2 |
+| [Turma de férias](../art_source/turma/turma.ora) | Arte original com o acervo do projeto · Codex (IA por código), licença do projeto, 21/12/2026 | P1 |
 | Customização: olhos, cabelos (estilos × cores), roupas (3), tons de pele | camadas separadas | P3 |
 | Retratos para diálogo | rosto 48×48 por personagem | P2 |
 
