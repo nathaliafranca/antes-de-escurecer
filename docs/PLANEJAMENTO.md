@@ -248,3 +248,14 @@ Efeitos nas decisões:
 
 ## 9. Próximo passo
 Aprovação deste plano + respostas às decisões D1–D11 (ou "use suas recomendações").
+
+## Diretrizes aprovadas para funcionalidades futuras (registro, sem implementação)
+Decididas pela autora; nenhum sistema novo de grande porte foi criado por elas.
+- **Mochila = o próprio inventário** (hoje 8 espaços, provisório).
+- **Moedas acumulativas** e **dinheiro sempre em centavos** (já é assim em `Money` e nas compras).
+- **Objetos colecionáveis** virão depois.
+- **Minigames têm cenários próprios** (a chuva e o portão já deixam ganchos: "brincar com os amigos: em breve").
+- A **mercearia venderá guloseimas** (a bala escondida do caixa é o primeiro passo).
+- **Caderno de férias** com memórias desbloqueáveis (a descoberta do feijão, o barquinho e as compras são candidatas).
+- **Tela inicial interativa** e **introdução narrativa**, no **primeiro dia de férias** da criança.
+O Codex produz as propostas visuais correspondentes.

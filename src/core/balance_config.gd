@@ -68,3 +68,11 @@ extends Resource
 ## Barquinhos de papel na enxurrada ao mesmo tempo.
 @export var boats_max: int = 3
 @export var boat_speed: float = 22.0
+
+@export_group("Chamado da mãe no fim da tarde (PROVISÓRIO)")
+## Minutos desde 00:00: primeiro chamado (18h) e portão (18h30); intervalo entre chamados.
+@export var evening_first_call_minute: int = 1080
+@export var evening_gate_minute: int = 1110
+@export var evening_call_interval_minutes: int = 10
+## Segundos que a criança precisa andar na rua para ficar com o pé sujo.
+@export var dirty_feet_after_seconds: float = 15.0

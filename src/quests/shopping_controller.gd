@@ -41,6 +41,10 @@ func _on_interaction(id: StringName) -> void:
 
 func _talk_to_avo() -> void:
 	var m := GameState.shopping
+	var shoe := ContextLines.take_avo_shoe(GameState.chinelo)
+	if shoe != "" and m.state != ShoppingMission.PURCHASED:
+		_say([AVO, ["\"%s\"" % shoe], &"serio"])
+		return
 	match m.state:
 		ShoppingMission.NOT_STARTED:
 			if m.ask(GameState.inventory):
