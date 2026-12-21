@@ -26,8 +26,14 @@ func stop() -> void:
 @onready var _detector: InteractionDetector = $InteractionDetector
 @onready var _state_machine: StateMachine = $StateMachine
 @onready var visual: PlayerVisual = $Visual
+## O item na mão (saco de lixo, sacola...). Criado aqui para valer em qualquer cena com jogador.
+var carry: CarryView
 
 func _ready() -> void:
+	carry = CarryView.new()
+	carry.name = "Carry"
+	add_child(carry)
+	move_child(carry, visual.get_index() + 1)
 	EventBus.dialog_requested.connect(_on_dialog_requested)
 	EventBus.dialog_finished.connect(_on_dialog_finished)
 	EventBus.day_ended.connect(_on_day_ended)

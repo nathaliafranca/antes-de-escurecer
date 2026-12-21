@@ -34,6 +34,8 @@ func _ready() -> void:
 	GameState.inventory.changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
 	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
+	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
+	GameState.inventory.changed.connect(_update_prompt)
 	patience_bar.max_value = GameState.patience.max_value
 	_on_time_changed(GameClock.model.whole_minutes())
 	_on_patience_changed(GameState.patience.value, 0.0, &"")
@@ -56,12 +58,9 @@ func _update_prompt() -> void:
 		prompt.text = "E: %s" % _target.get_prompt()
 
 func _update_quest() -> void:
-	var quest := GameState.chinelo
-	quest_label.visible = quest.state == ChineloQuest.BROKEN
-	if quest_label.visible:
-		quest_label.text = "Chinelo arrebentado!\n" + (
-			"Consertar na cadeira" if GameState.inventory.has(ChineloQuest.NAIL)
-			else "Achar um prego")
+	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory)
+	quest_label.visible = not objectives.is_empty()
+	quest_label.text = ObjectiveList.as_text(objectives)
 
 func _on_time_changed(minutes: int) -> void:
 	clock_label.text = "Dia %d  %s" % [GameState.day, ClockModel.format_minutes(minutes)]

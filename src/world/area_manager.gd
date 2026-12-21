@@ -45,8 +45,8 @@ func _on_interaction(id: StringName) -> void:
 
 ## Entra numa sala. Só funciona a partir da rua.
 func go_to(area_id: StringName) -> void:
-	if busy or current != STREET:
-		return
+	if busy or current != STREET or _street.player.in_cutscene:
+		return   # sem trocar de área no meio de uma cena (ex.: jogando o lixo)
 	busy = true
 	_freeze(true)
 	await _fade(1.0)

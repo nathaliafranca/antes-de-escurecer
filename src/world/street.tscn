@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -17,6 +17,7 @@
 
 [ext_resource type="PackedScene" path="res://src/ui/reward/reward_screen.tscn" id="11"]
 [ext_resource type="Script" path="res://src/quests/chair_sequence.gd" id="12"]
+[ext_resource type="Script" path="res://src/quests/trash_sequence.gd" id="13"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -54,3 +55,6 @@ script = ExtResource("10")
 
 [node name="ChairSequence" type="Node" parent="."]
 script = ExtResource("12")
+
+[node name="TrashSequence" type="Node" parent="."]
+script = ExtResource("13")

@@ -38,5 +38,9 @@ signal area_entered(area_id: StringName)
 ## Uma missão pede a tela de recompensa. `reward` é um RewardData. Se houver diálogo aberto,
 ## a tela espera ele fechar; várias recompensas entram numa fila.
 signal reward_requested(reward: RewardData)
+## Pedido de efeito sonoro (ainda sem áudio: quem implementar o som escuta este sinal).
+## Ids usados: &"sfx_saco_plastico" (saco farfalhando), &"sfx_lixeira_impacto" (saco batendo na lixeira).
+signal sfx_requested(sfx_id: StringName)
+
 ## O jogador confirmou e a tela de recompensa fechou. `reward_id` é o id do RewardData.
 signal reward_closed(reward_id: StringName)
