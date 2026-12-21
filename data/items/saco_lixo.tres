@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/core/item_data.gd" id="1"]
 
-[ext_resource type="Texture2D" path="res://assets/placeholder/item_saco_lixo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/items/item_saco_lixo.png" id="2"]
 
 [resource]
 script = ExtResource("1")

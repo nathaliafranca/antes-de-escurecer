@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbjdnys61iexo"
-path="res://.godot/imported/item_saco_lixo.png-569290397fed2123fc46f2105a7a83c1.ctex"
+uid="uid://d1507vd4pcexh"
+path="res://.godot/imported/item_saco_lixo.png-6b84caa8693131597e5db7e7958c0be6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/item_saco_lixo.png"
-dest_files=["res://.godot/imported/item_saco_lixo.png-569290397fed2123fc46f2105a7a83c1.ctex"]
+source_file="res://assets/items/item_saco_lixo.png"
+dest_files=["res://.godot/imported/item_saco_lixo.png-6b84caa8693131597e5db7e7958c0be6.ctex"]
 
 [params]
 
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

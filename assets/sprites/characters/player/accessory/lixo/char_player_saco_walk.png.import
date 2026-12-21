@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bro07vqeigf2v"
-path="res://.godot/imported/carry_saco_lixo.png-39f6423801f1351ab13196e2ed78e0c5.ctex"
+uid="uid://ckwh7aryg0ta4"
+path="res://.godot/imported/char_player_saco_walk.png-77c4bd491a66b1365685ccd2c42df4de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/carry_saco_lixo.png"
-dest_files=["res://.godot/imported/carry_saco_lixo.png-39f6423801f1351ab13196e2ed78e0c5.ctex"]
+source_file="res://assets/sprites/characters/player/accessory/lixo/char_player_saco_walk.png"
+dest_files=["res://.godot/imported/char_player_saco_walk.png-77c4bd491a66b1365685ccd2c42df4de.ctex"]
 
 [params]
 
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

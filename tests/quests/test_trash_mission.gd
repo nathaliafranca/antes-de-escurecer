@@ -223,3 +223,57 @@ func test_ja_joguei_so_depois_de_jogar():
 	assert_false("Já joguei o lixo." in InteractionRules.trash_look_pool(chore))
 	chore.state = ChoreQuest.DONE
 	assert_true("Já joguei o lixo." in InteractionRules.trash_look_pool(chore))
+
+# --- arte definitiva ---
+
+func _can_texture() -> Texture2D:
+	return (street.scenery_by_symbol["l"] as Sprite2D).texture
+
+func test_lixeira_vazia_vira_cheia_depois_de_jogar_e_esvazia_no_dia_seguinte():
+	await wait_physics_frames(2)
+	assert_eq(_can_texture(), TrashSequence.CAN_EMPTY)
+	_give_bag()
+	await _at_trash()
+	await _press_interact()
+	await _wait_until(func(): return not seq.active)
+	assert_eq(_can_texture(), TrashSequence.CAN_FULL)
+	GameState.start_new_day()
+	await wait_physics_frames(2)
+	assert_eq(_can_texture(), TrashSequence.CAN_EMPTY)
+
+func test_so_uma_representacao_do_saco_por_vez():
+	_slow()
+	_give_bag()
+	await _at_trash()
+	assert_true(player.carry.is_shown())
+	await _press_interact()
+	assert_false(player.carry.is_shown(), "o saco da mão sai; só o saco em voo fica")
+	assert_true(player.carry.arm_visible())
+	await _wait_until(func(): return not seq.active)
+	assert_false(player.carry.arm_visible())
+	assert_false(player.carry.is_shown())
+
+func test_de_costas_o_braco_do_descarte_fica_na_frente_do_corpo():
+	_slow()
+	_give_bag()
+	await _at_trash()
+	await _press_interact()      # a lixeira está acima do jogador: ele vira para cima
+	assert_eq(player.facing, Vector2.UP)
+	assert_gt(player.carry.get_index(), player.visual.get_index())
+
+func test_braco_segue_a_pele_do_jogador():
+	_give_bag()
+	var item := CarryRegistry.find(ChoreQuest.BAG)
+	var baked: Texture2D = player.carry._skin_baked(item.arm_sheet)
+	var seen := {}
+	var img := baked.get_image()
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a > 0.0:
+				seen[c.to_html(false).to_upper()] = true
+	assert_false(seen.has("D98C61") and player.visual.appearance.skin_ramp[1] != Color("D98C61"))
+	assert_true(seen.has(player.visual.appearance.skin_ramp[1].to_html(false).to_upper()))
+
+func test_icone_definitivo_do_saco_no_inventario():
+	assert_eq(ItemDB.find(ChoreQuest.BAG).icon.resource_path, "res://assets/items/item_saco_lixo.png")

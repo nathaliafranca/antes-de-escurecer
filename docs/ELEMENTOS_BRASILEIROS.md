@@ -69,6 +69,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
+- [x] Saco de lixo, inventário, arremesso e lixeira vazia ou cheia. [Arte e estudo interativo](../art_source/lixo/lixo.html) para avaliação. Integração no Godot pendente.
+
 ## 4. Quintal e rua
 
 [Rua do nível 1](../art_source/rua_nivel_1/panorama.png) · Casas, venda, plantas, postes com fios e pipas presas. A pipa é decorativa. O cachorro na fachada ainda não é um NPC.
