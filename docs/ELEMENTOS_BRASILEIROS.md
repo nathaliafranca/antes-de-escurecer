@@ -1,4 +1,5 @@
 # Elementos brasileiros — lista de acompanhamento
+> 🟦 [A plantinha da vó](../art_source/rega/rega.html) · Chamado do lanche, regador emprestado, água da pia, vaso da sala e flor seca no caderno. Integração no Godot pendente.
 
 🟦 [Expressões em diálogo](../art_source/expressoes/expressoes.html) · Mãe, vó, Seu Zé e vizinha com expressões normal, séria e alegre revisadas. Integração pendente.
 
