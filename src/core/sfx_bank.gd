@@ -1,0 +1,53 @@
+class_name SfxBank
+extends RefCounted
+## Efeitos sonoros PROVISÓRIOS gerados por código, como no protótipo do Codex (art_source/bairro):
+## latido, sininho do picolé, poste acendendo. Os sons definitivos entram depois, pelo mesmo id
+## (EventBus.sfx_requested). Cada efeito é uma lista de notas [hz, duração, atraso, volume, onda].
+
+const MIX_RATE := 22050
+const EFFECTS := {
+	&"sfx_latido": [[122, 0.15, 0.0, 0.5, &"tri"], [122, 0.15, 0.19, 0.5, &"tri"]],
+	&"sfx_sininho_picole": [[830, 0.4, 0.0, 0.4, &"sin"], [660, 0.4, 0.2, 0.4, &"sin"], [830, 0.4, 0.4, 0.4, &"sin"]],
+	&"sfx_poste_acende": [[3670, 0.07, 0.0, 0.12, &"sin"], [3670, 0.07, 0.09, 0.12, &"sin"], [3670, 0.07, 0.18, 0.12, &"sin"], [3670, 0.07, 0.27, 0.12, &"sin"]],
+	&"sfx_vem_pra_casa": [[440, 0.12, 0.0, 0.4, &"sin"], [550, 0.16, 0.14, 0.4, &"sin"]],
+}
+static var _cache: Dictionary = {}
+
+static func has(sfx_id: StringName) -> bool:
+	return EFFECTS.has(sfx_id)
+
+static func stream(sfx_id: StringName) -> AudioStreamWAV:
+	if not EFFECTS.has(sfx_id):
+		return null
+	if not _cache.has(sfx_id):
+		_cache[sfx_id] = _build(EFFECTS[sfx_id])
+	return _cache[sfx_id]
+
+static func _build(notes: Array) -> AudioStreamWAV:
+	var total := 0.0
+	for n in notes:
+		total = maxf(total, float(n[2]) + float(n[1]))
+	var count := int(MIX_RATE * total)
+	var mix := PackedFloat32Array()
+	mix.resize(count)
+	for n in notes:
+		var start := int(MIX_RATE * float(n[2]))
+		var length := int(MIX_RATE * float(n[1]))
+		for i in length:
+			if start + i >= count:
+				break
+			var t := float(i) / MIX_RATE
+			var phase := fmod(t * float(n[0]), 1.0)
+			var wave := sin(TAU * phase) if n[4] == &"sin" else 4.0 * absf(phase - 0.5) - 1.0
+			mix[start + i] += wave * exp(-4.0 * float(i) / length) * float(n[3])
+	var data := PackedByteArray()
+	for s in mix:
+		var v := clampi(int(clampf(s, -1.0, 1.0) * 32767.0), -32768, 32767)
+		data.append(v & 255)
+		data.append((v >> 8) & 255)
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = MIX_RATE
+	wav.stereo = false
+	wav.data = data
+	return wav

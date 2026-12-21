@@ -39,6 +39,8 @@ const SARJETA_Y := [153.0, 227.0]
 
 var model: WeatherModel
 var boats := PaperBoats.new()
+## Cor do entardecer (NeighborhoodController): se combina com o céu frio da chuva.
+var extra_tint := Color.WHITE
 
 var _street: Street
 var _rain_layer: CanvasLayer
@@ -170,7 +172,7 @@ func _apply() -> void:
 	if _tint == null:
 		return
 	var k := model.intensity if _outdoors else 0.0
-	_tint.color = Color.WHITE.lerp(COOL_TINT, k)
+	_tint.color = Color.WHITE.lerp(COOL_TINT, k) * (extra_tint if _outdoors else Color.WHITE)
 	_rain_rect.modulate.a = k * RAIN_MAX_ALPHA
 	_rain_layer.visible = _outdoors and model.is_active()
 	_ground.visible = _outdoors
