@@ -14,6 +14,7 @@ var _animated := false
 var _walking := false
 var _clock := 0.0
 var _breathe: Texture2D
+var _one_row: Texture2D       # animação de uma linha só (ex.: a mãe chamando no portão)
 var _walk: Texture2D
 
 func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN) -> void:
@@ -42,10 +43,18 @@ func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN)
 func set_static_pose(texture: Texture2D) -> void:
 	_animated = false
 	_walking = false
+	_one_row = null
 	_sprite.texture = texture
 	_sprite.hframes = 1
 	_sprite.vframes = 1
 	_sprite.frame = 0
+
+## Animação de uma linha só (4 quadros a 5/s), sem direções: a mãe chamando no portão.
+## `null` volta a respirar/andar.
+func set_one_row(texture: Texture2D) -> void:
+	_one_row = texture
+	_clock = 0.0
+	_show()
 
 ## Liga a arte animada: `breathe` (parado) e `walk` (andando), folhas de 4 quadros × 4 direções.
 func set_animation(breathe: Texture2D, walk: Texture2D = null) -> void:
@@ -73,9 +82,17 @@ func is_walking() -> bool:
 	return _walking
 
 func _fps() -> float:
+	if _one_row != null:
+		return 5.0
 	return NpcCatalog.WALK_FPS if _walking else NpcCatalog.BREATH_FPS
 
 func _show() -> void:
+	if _one_row != null:
+		_sprite.texture = _one_row
+		_sprite.hframes = NpcCatalog.COLUMNS
+		_sprite.vframes = 1
+		_sprite.frame = int(_clock * 5.0) % NpcCatalog.COLUMNS
+		return
 	if not _animated:
 		_sprite.frame = _row
 		return

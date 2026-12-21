@@ -4,6 +4,8 @@
 
 Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Referência de vibe: cozy RPG (cenário denso, cores quentes) com **identidade brasileira de 2005**. As referências são só inspiração: **não usar nem copiar assets de outros jogos**.
 
+**Registro de licenças · Expressões** — `assets/ui/portraits/expressoes/` e [estudo](../art_source/expressoes/). Codex (IA), retrabalho pixel a pixel dos retratos originais do projeto (#26 e #44). Licença do projeto. 2026-12-21.
+
 ## 1. Direção de arte
 
 - **Hora do dia:** luz de fim de tarde (laranja, rosa, sombras longas e azuladas). O jogo é "antes de escurecer".
@@ -12,6 +14,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 - **Detalhe:** pequenos objetos contam a história (cadeira de plástico, varal, antena, mancha de umidade).
 - **Camadas de render:** chão → sombras → objetos sólidos → personagens → copas/telhados que passam por cima do jogador → HUD.
 - **Animação:** poucos quadros (andar: 4 por direção). Vegetação com leve balanço (2 quadros).
+
+**Registro de licenças · Vizinhança** — `assets/sprites/npcs/vizinhanca/`, `assets/ui/{portraits/vizinhanca,vizinhanca}/` e [estudo e editável](../art_source/vizinhanca/). Codex (IA), pixel art original por código, retratos da família e protótipo do acervo do jogo. Licença do projeto. 2026-12-21.
 
 ## 2. Especificações técnicas
 
@@ -30,6 +34,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 ## 3. Lista de assets
 
 Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
+
+**Registro de licenças · manha** — Abertura, primeiro café das férias e descobertas em casa. `art_source/manha`, `assets/ui/manha`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 
 ### 3.1 Terreno (tilesets)
 | Asset | Detalhe | Prio |
@@ -87,6 +93,12 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Vaso de planta (samambaia, espada-de-são-jorge) | P1 |
 | Mato alto | P1 |
 
+### Mobiliário da cozinha · registro de licenças
+
+| Arquivo | Autor | Licença | Fonte | Desenho | Data |
+|---|---|---|---|---|---|
+| `assets/sprites/props/cadeiras/prop_cadeira_cafe_{esquerda,direita}.png` | Codex (IA por código) | do projeto | [Original editável](../art_source/cadeiras/cadeiras.ora) | Perfis em 18×27 para a mesa de café | 2026-12-21 |
+
 ### 3.5 Personagens
 
 **Registro de licenças · familia** — Mãe, vó e Seu Zé em duas roupas, com caminhada, repouso e retratos. `art_source/familia`, `assets/sprites/npcs/familia`, `assets/ui/portraits/familia`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
@@ -96,6 +108,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Chinelo quebrado (estado do jogador) | variação | P0 |
 | Mãe | sprite + animação "chamando no portão" | P1 |
 | Avó, vizinho, amigos (3) | sprite + andar | P1 |
+| [Vizinha](../art_source/vizinha/previa.png) | [Prévia](../art_source/vizinha/vizinha.html) · [Camadas](../art_source/vizinha/vizinha.ora) · 24×40 em quatro direções, varrida, conversa e três expressões de 48×48. Arte original por código com IA (Codex), acervo e licença do projeto, 21/12/2026. | P1 |
 | Cachorro do vizinho | andar + latir | P2 |
 | Customização: olhos, cabelos (estilos × cores), roupas (3), tons de pele | camadas separadas | P3 |
 | Retratos para diálogo | rosto 48×48 por personagem | P2 |

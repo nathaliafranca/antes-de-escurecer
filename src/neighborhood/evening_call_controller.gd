@@ -8,6 +8,7 @@ extends Node
 ## Sem efeito de regra (paciência, fim do dia): isso depende da autora.
 
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
+const TEX_CALLING: Texture2D = preload("res://assets/sprites/npcs/vizinhanca/npc_mae_chamando.png")
 const DOOR_FEET := Vector2(136, 150)
 const GATE_FEET := Vector2(180, 151)
 const WALK_SPEED := 40.0
@@ -126,6 +127,7 @@ func _arrived() -> void:
 		return
 	mother.set_walking(false)
 	mother.face_toward(mother.global_position + Vector2(0, 40))      # olha para a rua
+	mother.set_one_row(TEX_CALLING)                                  # e chama (arte do PR #44)
 	bubble.position = GATE_FEET + Vector2(0, -42)
 	bubble.say("Vem pra casa agora!", 6.0)
 	EventBus.sfx_requested.emit(&"sfx_vem_pra_casa")

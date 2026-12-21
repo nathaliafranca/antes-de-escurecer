@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ksao4vm8ndt2"
-path="res://.godot/imported/ui_foto_estante.png-7fc153429ef5250848a9c7077a0c6041.ctex"
+uid="uid://qulv0dq3il64"
+path="res://.godot/imported/agradecimento.png-f31da65adb8c348c164c78acc4fa3f2f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/ui_foto_estante.png"
-dest_files=["res://.godot/imported/ui_foto_estante.png-7fc153429ef5250848a9c7077a0c6041.ctex"]
+source_file="res://art_source/expressoes/agradecimento.png"
+dest_files=["res://.godot/imported/agradecimento.png-f31da65adb8c348c164c78acc4fa3f2f.ctex"]
 
 [params]
 
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

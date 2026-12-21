@@ -9,6 +9,8 @@ extends Node
 
 const TEX_TABLE: Texture2D = preload("res://assets/sprites/props/cafe/prop_mesa_xadrez.png")
 const TEX_CHAIR: Texture2D = preload("res://assets/sprites/props/cafe/prop_cadeira_cafe.png")
+const TEX_CHAIR_LEFT: Texture2D = preload("res://assets/sprites/props/cadeiras/prop_cadeira_cafe_esquerda.png")
+const TEX_CHAIR_RIGHT: Texture2D = preload("res://assets/sprites/props/cadeiras/prop_cadeira_cafe_direita.png")
 const TEX_SPREAD: Texture2D = preload("res://assets/sprites/props/cafe/prop_cafe_da_mesa.png")
 const TEX_WINDOW_OPEN: Texture2D = preload("res://assets/sprites/props/cafe/prop_janela_aberta.png")
 const TEX_WINDOW_SHUT: Texture2D = preload("res://assets/sprites/props/cafe/prop_janela_fechada.png")
@@ -35,6 +37,7 @@ var _spread: Sprite2D
 var _token := 0
 var _busy := false
 var _sitting := false
+var _wake_scene := false
 
 func _ready() -> void:
 	_street = get_parent() as Street
@@ -44,11 +47,18 @@ func _ready() -> void:
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.exit_blocked.connect(_on_exit_blocked)
 	EventBus.day_started.connect(func(_d): _cancel())
-	_start_intro.call_deferred()
+	if not GameSettings.title_enabled:
+		_start_intro.call_deferred()      # sem menu (testes): começa direto no quarto
 
 ## O jogo começa no quarto, a não ser que a manhã já tenha passado (save) ou os testes a desliguem.
 func _start_intro() -> void:
+	begin(false)
+
+## Começa (ou retoma) a manhã: vai para o quarto se ela ainda não terminou. `wake_scene` = a cena de
+## acordar (a mãe chama para o café), que a introdução pulada ou o "Continuar" não repetem.
+func begin(wake_scene: bool) -> void:
 	if GameSettings.run_intro and GameState.morning.is_active() and _manager.current == AreaManager.STREET:
+		_wake_scene = wake_scene
 		_manager.go_to(&"quarto")
 
 func _on_area_entered(area_id: StringName) -> void:
@@ -56,6 +66,9 @@ func _on_area_entered(area_id: StringName) -> void:
 	_interior = _manager.interior if area_id in [&"quarto", &"casa"] else null
 	if area_id == &"quarto":
 		_build_bedroom()
+		if _wake_scene:
+			_wake_scene = false
+			_wake_up()
 	elif area_id == &"casa":
 		_build_kitchen()
 
@@ -73,6 +86,13 @@ func _build_bedroom() -> void:
 	_interior.add_interaction(&"janela", Rect2(108, 48, 44, 12), "Abrir a janela")
 	_interior.add_interaction(&"brinquedos", Rect2(186, 172, 56, 12), "Olhar os brinquedos")
 	_interior.add_interaction(&"estante", Rect2(14, 178, 60, 10), "Olhar a estante")
+
+## Cena de acordar: o pensamento do protagonista e a mãe chamando para o café. Depois, controle livre.
+func _wake_up() -> void:
+	EventBus.dialog_requested.emit(PackedStringArray(["Ainda bem que eu não fiquei de recuperação..."]))
+	await EventBus.dialog_finished
+	var lines: Array[String] = ["\"O CAFÉ TÁ NA MESA!\""]
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"mae", &"alegre"))
 
 func _set_window(open: bool) -> void:
 	_window_open = open
@@ -92,7 +112,8 @@ func _build_kitchen() -> void:
 	var table := _prop(e, TEX_TABLE, TABLE_BASE, Vector2(56, 36), Rect2(2, 22, 52, 14))
 	table.name = "mesa_xadrez"
 	for i in CHAIRS.size():
-		var chair := _prop(e, TEX_CHAIR, CHAIRS[i], Vector2(18, 27), Rect2(4, 21, 10, 6) if i != 3 else Rect2())
+		# cadeiras laterais viradas para a mesa (PR #49): esquerda e direita; em cima e embaixo, a de frente
+		var chair := _prop(e, [TEX_CHAIR, TEX_CHAIR_LEFT, TEX_CHAIR_RIGHT, TEX_CHAIR][i], CHAIRS[i], Vector2(18, 27), Rect2(4, 21, 10, 6) if i != 3 else Rect2())
 		chair.name = "cadeira_cafe_%d" % i
 	var table_talk := _interior.objects.get_node_or_null("casa_mesa_cafe") as Node2D
 	if table_talk != null:

@@ -13,3 +13,9 @@ var persist_progress := true
 
 ## O jogo começa pela primeira manhã (quarto e café). Os testes desligam, a não ser nos da manhã.
 var run_intro := true
+
+## Abre o jogo pela tela de título (menu e introdução). Os testes desligam.
+var title_enabled := true
+## Som ligado e velocidade do texto (índice em SettingsStore.TEXT_SPEEDS). Vêm das Configurações.
+var sound_enabled := true
+var text_speed_index := 0

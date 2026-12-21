@@ -11,7 +11,8 @@ const TEX_DOG: Texture2D = preload("res://assets/fx/bairro/fx_bairro_cao.png")
 const TEX_CHICKEN: Texture2D = preload("res://assets/fx/bairro/fx_bairro_galinha.png")
 const TEX_CART: Texture2D = preload("res://assets/fx/bairro/fx_bairro_picole.png")
 const TEX_LIGHTS: Texture2D = preload("res://assets/fx/bairro/fx_bairro_luzes.png")
-const TEX_SWEEPER: Texture2D = preload("res://assets/sprites/npcs/bairro/npc_vizinha_varrer.png")
+const TEX_SWEEPER: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_varrer.png")
+const TEX_TALKING: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_conversa.png")
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 
 const FPS := 5.0
@@ -50,6 +51,8 @@ var _dog_sprite: Sprite2D
 var _dog_bark_until := 0.0
 var _dog_calm_at := 0.0
 var _sweeper: Sprite2D
+## A vizinha parou de varrer para conversar (pose de conversa com a vassoura).
+var neighbor_talking := false
 var _chickens: Array[Dictionary] = []
 var _cart: Sprite2D
 var _next_cart := 40.0
@@ -192,7 +195,8 @@ func _process(delta: float) -> void:
 		_t += delta
 	var frame := int(_t * FPS)
 	_varal.frame = frame % 4
-	_sweeper.frame = frame % 4
+	if not neighbor_talking:
+		_sweeper.frame = frame % 4
 	_update_dog(frame)
 	_update_chickens(delta, frame)
 	_update_cart(delta, frame)
@@ -303,13 +307,38 @@ var _neighbor_turn := 0
 
 func _neighbor_talk() -> void:
 	var lines: Array[String] = []
+	var mood: StringName = &"normal"
 	if GameState.condition.wet and GameState.weather.ground_wet():
 		lines = ["\"Tá encharcado, hein! Vai se secar antes que a sua mãe veja.\""]
+		mood = &"serio"
 	elif GameState.mother_calls_today >= 3:
 		lines = ["\"Sua mãe já chamou umas três vezes!\""]
+		mood = &"serio"
 	else:
-		var pool := [["\"Pisa aqui não, que eu acabei de varrer!\""], ["\"Esse calor, hein? Daqui a pouco vem chuva.\""],
-				["\"Manda lembrança pra sua mãe!\""]]
-		lines.assign(pool[_neighbor_turn % pool.size()])
+		var pool := [[["\"Pisa aqui não, que eu acabei de varrer!\""], &"serio"],
+				[["\"Esse calor, hein? Daqui a pouco vem chuva.\""], &"normal"],
+				[["\"Manda lembrança pra sua mãe!\""], &"alegre"]]
+		var turn: Array = pool[_neighbor_turn % pool.size()]
+		lines.assign(turn[0])
+		mood = turn[1]
 		_neighbor_turn += 1
-	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"vizinha"))
+	_set_talking(true)
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"vizinha", mood))
+
+## Para de varrer e usa a pose de conversa (vassoura na mão); ao fechar o diálogo volta a varrer.
+func _set_talking(on: bool) -> void:
+	neighbor_talking = on
+	if _sweeper == null:
+		return
+	if on:
+		_sweeper.texture = TEX_TALKING
+		_sweeper.hframes = 1
+		_sweeper.frame = 0
+		if not EventBus.dialog_finished.is_connected(_on_neighbor_done):
+			EventBus.dialog_finished.connect(_on_neighbor_done, CONNECT_ONE_SHOT)
+	else:
+		_sweeper.texture = TEX_SWEEPER
+		_sweeper.hframes = 4
+
+func _on_neighbor_done() -> void:
+	_set_talking(false)

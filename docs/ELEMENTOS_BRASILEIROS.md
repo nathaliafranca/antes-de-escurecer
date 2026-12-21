@@ -1,8 +1,14 @@
 # Elementos brasileiros — lista de acompanhamento
 
+🟦 [Expressões em diálogo](../art_source/expressoes/expressoes.html) · Mãe, vó, Seu Zé e vizinha com expressões normal, séria e alegre revisadas. Integração pendente.
+
 Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **pedir arte** e **marcar o que já entrou**.
 
+🟦 Abertura, primeiro café das férias e descobertas em casa. [Prévia](../art_source/manha/previa.png) para avaliação. Integração no Godot pendente.
+
 **Como usar:** troque o ícone da coluna *Status* conforme avança. Para adicionar um item, copie uma linha. A coluna *Ideia no jogo* é sugestão minha (marcada com `?` quando é só palpite): pode apagar, mudar ou completar.
+
+🟦 [Aniversário e vizinhança](../art_source/vizinhanca/previa.png) · Retrato de família na estante, vizinha de lenço varrendo a calçada e mãe chamando para lanchar ou pôr a mesa. Integração no Godot pendente.
 
 **Legenda de status:** ⬜ só ideia · 🟨 arte pedida/em produção · 🟦 arte pronta · ✅ no jogo
 
@@ -13,6 +19,12 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 **Prioridade:** P0 MVP · P1 logo depois · P2 depois · P3 futuro (ver `ASSETS.md`)
 
 > Medidas, âncoras e nomes de arquivo das artes: [ART_GUIDELINES.md](ART_GUIDELINES.md). Cada item que ganhar arte entra também no registro de licenças do [ASSETS.md](ASSETS.md).
+
+## Quem mora na rua
+
+| Status | Item | Tipo | Prio | Ideia no jogo |
+|---|---|---|---|---|
+| 🟦 | Vizinha de lenço amarelo | NPC | P1 | Varre a calçada e para para conversar. [Arte e retratos](../art_source/vizinha/previa.png) |
 
 ---
 
@@ -47,6 +59,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
+| 🟦 | Cadeiras de madeira da cozinha | prop | P1 | [Cadeiras laterais](../art_source/cadeiras/previa.png) viradas para a mesa, com o encosto atrás da vó. |
 | ⬜ | Margarina Qualy (pote reaproveitado) | prop | P1 | A pegadinha clássica: abrir achando que é margarina e ter outra coisa dentro (feijão, linha, parafusos) ? |
 | 🟦 | Filtro de barro | prop | P0 | Beber água (sede); mãe aumenta a paciência se não deixar a água acabar? |
 | 🟦 | Jarra de abacaxi | prop | P2 | Suco na mesa; "o jarro bom" que não pode quebrar ? |
