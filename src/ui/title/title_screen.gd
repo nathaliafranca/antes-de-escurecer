@@ -66,7 +66,8 @@ func open() -> void:
 	if _open:
 		return
 	has_save = GameSettings.persist_progress and not SaveStore.read().is_empty()
-	_kid_sheet = KidSprites.sheet(APPEARANCE, APPEARANCE.skin_ramp, APPEARANCE.hair_ramp, &"walk")
+	var look_appearance := GameState.appearance()
+	_kid_sheet = KidSprites.sheet(look_appearance, look_appearance.skin_ramp, look_appearance.hair_ramp, &"walk")
 	screen = &"menu"
 	cursor = 1 if has_save else 0
 	_open = true

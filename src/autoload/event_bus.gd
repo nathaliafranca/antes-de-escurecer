@@ -24,6 +24,8 @@ signal interaction_performed(id: StringName)
 signal day_started(day: int)
 ## O dia salvo foi carregado (continuar o jogo): hora, chuva e chamados já estão restaurados.
 signal day_loaded(day: int)
+## A escolha de personagem mudou (menu, guarda-roupa, carregar o save): quem desenha o jogador atualiza.
+signal look_changed
 ## A mãe chamou (aviso, sem pausar). `reason`: &"time" (está escurecendo) ou &"patience".
 signal mother_called(reason: StringName)
 

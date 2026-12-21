@@ -71,7 +71,8 @@ func is_open() -> bool:
 func open() -> void:
 	if _open:
 		return
-	_kid = KidSprites.sheet(APPEARANCE, APPEARANCE.skin_ramp, APPEARANCE.hair_ramp, &"walk")
+	var look_appearance := GameState.appearance()
+	_kid = KidSprites.sheet(look_appearance, look_appearance.skin_ramp, look_appearance.hair_ramp, &"walk")
 	mode = &"hub"
 	hub_cursor = 0
 	_open = true

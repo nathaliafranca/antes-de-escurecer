@@ -34,6 +34,8 @@ var notebook_events: Array[StringName] = []
 var weather: WeatherModel
 var condition: PlayerCondition
 var records := MinigameRecords.new()
+## A escolha de personagem (menina ou menino, pele, cabelo, camiseta). Vai para o save.
+var look := PlayerLook.new()
 ## Minuto do dia em que a chuva começa (-1 = hoje não chove).
 var rain_start_minute := -1
 ## Quantas vezes a mãe chamou hoje (chamados no portão e avisos). Usado nas falas da vizinhança.
@@ -104,6 +106,7 @@ func start_new_game() -> void:
 	collectibles.reset()
 	notebook_events.clear()
 	records.reset()
+	look = PlayerLook.legacy()
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false
@@ -227,7 +230,7 @@ func export_progress() -> Dictionary:
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
-			"records": records.to_dict(), "day_state": _export_day()}
+			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -254,6 +257,10 @@ func import_progress(data: Dictionary) -> void:
 	garden.from_dict(data.get("garden", {}))
 	mango.from_dict(data.get("mango", {}))
 	records.from_dict(data.get("records", {}))
+	look = PlayerLook.legacy()
+	if data.has("look"):
+		look.from_dict(data["look"])        # save antigo: sem "look", fica a aparência do jogo original
+	EventBus.look_changed.emit()
 	if data.has("day_state"):
 		_import_day(data["day_state"])
 	_suspend_save = false
@@ -307,6 +314,16 @@ func _import_day(d: Dictionary) -> void:
 	_last_minute = int(float(d.get("minutes", GameClock.model.start_minute)))   # sem "recuperar" o tempo perdido
 	GameClock.restore(float(d.get("minutes", GameClock.model.start_minute)))
 	EventBus.day_loaded.emit(day)
+
+## A aparência (camadas e cores) do jogador agora.
+func appearance() -> PlayerAppearance:
+	return PlayerLooks.appearance_for(look)
+
+## Troca a escolha de personagem (menu, guarda-roupa) e avisa quem desenha.
+func set_look(new_look: PlayerLook) -> void:
+	look = new_look
+	EventBus.look_changed.emit()
+	save_progress()
 
 func save_progress() -> void:
 	if GameSettings.persist_progress and not _suspend_save:

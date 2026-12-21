@@ -32,7 +32,10 @@ var _wet := false
 var _baked: Dictionary = {}     # instance_id da textura original → textura com as cores trocadas
 
 func _ready() -> void:
+	if GameState.look != null and not GameState.look.is_legacy():
+		appearance = GameState.appearance()
 	_build()
+	EventBus.look_changed.connect(_on_look_changed)
 	if GameState.chinelo != null:
 		_variant = GameState.chinelo.state
 		GameState.chinelo.state_changed.connect(set_variant)
@@ -53,6 +56,18 @@ func _build() -> void:
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(sprite)
 		_sprites.append(sprite)
+
+## A escolha de personagem mudou: troca a aparência (camadas e cores) sem refazer os sprites.
+func _on_look_changed() -> void:
+	apply_appearance(GameState.appearance())
+
+func apply_appearance(new_appearance: PlayerAppearance) -> void:
+	if new_appearance == null or new_appearance.layers.size() != _sprites.size():
+		return
+	appearance = new_appearance
+	_baked.clear()
+	if not clip_active:
+		_refresh()
 
 ## Define a pose: andando ou parado, e para onde está virado.
 func set_pose(walking: bool, facing: Vector2) -> void:
