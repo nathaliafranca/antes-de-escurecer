@@ -1,5 +1,7 @@
 # Elementos brasileiros — lista de acompanhamento
 
+🟦 [Expressões em diálogo](../art_source/expressoes/expressoes.html) · Mãe, vó, Seu Zé e vizinha com expressões normal, séria e alegre revisadas. Integração pendente.
+
 Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **pedir arte** e **marcar o que já entrou**.
 
 **Como usar:** troque o ícone da coluna *Status* conforme avança. Para adicionar um item, copie uma linha. A coluna *Ideia no jogo* é sugestão minha (marcada com `?` quando é só palpite): pode apagar, mudar ou completar.

@@ -4,6 +4,8 @@
 
 Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Referência de vibe: cozy RPG (cenário denso, cores quentes) com **identidade brasileira de 2005**. As referências são só inspiração: **não usar nem copiar assets de outros jogos**.
 
+**Registro de licenças · Expressões** — `assets/ui/portraits/expressoes/` e [estudo](../art_source/expressoes/). Codex (IA), retrabalho pixel a pixel dos retratos originais do projeto (#26 e #44). Licença do projeto. 2026-12-21.
+
 ## 1. Direção de arte
 
 - **Hora do dia:** luz de fim de tarde (laranja, rosa, sombras longas e azuladas). O jogo é "antes de escurecer".
