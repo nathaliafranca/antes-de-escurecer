@@ -112,6 +112,7 @@ func start_new_game() -> void:
 func start_new_day() -> void:
 	day += 1
 	_begin_day()
+	save_progress()
 
 func _begin_day() -> void:
 	_last_minute = -1
@@ -178,6 +179,8 @@ func _on_time_changed(minutes: int) -> void:
 	if _last_minute >= 0 and minutes > _last_minute:
 		patience.decay(minutes - _last_minute, BALANCE.patience_decay_per_game_hour)
 	_last_minute = minutes
+	if minutes % 30 == 0 and minutes > int(GameClock.model.start_minute):
+		save_progress()      # a cada meia hora de jogo, para o save guardar o relógio
 	# o chamado da tarde (15h): a vó pediu ajuda com a plantinha (usa o mesmo contador de chamados)
 	if minutes >= GardenMission.CALL_FROM_MINUTES and garden.can_offer() and not summons.active \
 			and not morning.is_active() and &"vo_plantas" not in used_call_reasons:
@@ -224,7 +227,7 @@ func export_progress() -> Dictionary:
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
-			"records": records.to_dict()}
+			"records": records.to_dict(), "day_state": _export_day()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -251,10 +254,59 @@ func import_progress(data: Dictionary) -> void:
 	garden.from_dict(data.get("garden", {}))
 	mango.from_dict(data.get("mango", {}))
 	records.from_dict(data.get("records", {}))
+	if data.has("day_state"):
+		_import_day(data["day_state"])
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):
 		notebook_events.append(StringName(str(e)))
+
+## O dia em andamento: número do dia, hora, chuva, chamados e paciência (para continuar de onde parou).
+func _export_day() -> Dictionary:
+	var greeted: Array = []
+	for g in greeted_today:
+		greeted.append(String(g))
+	var reasons: Array = []
+	for r in used_call_reasons:
+		reasons.append(String(r))
+	return {"day": day, "minutes": GameClock.model.minutes, "rain_start": rain_start_minute,
+			"raining": weather.raining, "rain_left": weather.remaining, "wetness": weather.wetness,
+			"summons": summons_schedule.duplicate(), "calls": mother_calls_today, "evening": evening_called,
+			"greeted": greeted, "reasons": reasons, "called_time": _called_for_time,
+			"called_patience": _called_for_patience, "patience": patience.value,
+			"wet": condition.wet, "toe": condition.toe_hurt}
+
+func _import_day(d: Dictionary) -> void:
+	day = maxi(1, int(d.get("day", 1)))
+	rain_start_minute = int(d.get("rain_start", -1))
+	weather.reset()
+	if bool(d.get("raining", false)):
+		weather.start(float(d.get("rain_left", BALANCE.rain_duration_seconds)))
+		weather.intensity = 1.0
+		weather.wetness = float(d.get("wetness", 1.0))
+		weather.changed.emit(weather.raining, weather.intensity)
+	summons_schedule.clear()
+	for m in d.get("summons", []):
+		summons_schedule.append(int(m))
+	mother_calls_today = int(d.get("calls", 0))
+	evening_called = bool(d.get("evening", false))
+	greeted_today.clear()
+	for g in d.get("greeted", []):
+		greeted_today.append(StringName(str(g)))
+	used_call_reasons.clear()
+	for r in d.get("reasons", []):
+		used_call_reasons.append(StringName(str(r)))
+	_called_for_time = bool(d.get("called_time", false))
+	_called_for_patience = bool(d.get("called_patience", false))
+	patience.reset(float(d.get("patience", BALANCE.patience_start)))
+	if bool(d.get("wet", false)):
+		condition.wet = true
+	if bool(d.get("toe", false)):
+		condition.toe_hurt = true
+	# por último: o relógio emite a hora e todo o resto já está no estado salvo
+	_last_minute = int(float(d.get("minutes", GameClock.model.start_minute)))   # sem "recuperar" o tempo perdido
+	GameClock.restore(float(d.get("minutes", GameClock.model.start_minute)))
+	EventBus.day_loaded.emit(day)
 
 func save_progress() -> void:
 	if GameSettings.persist_progress and not _suspend_save:
