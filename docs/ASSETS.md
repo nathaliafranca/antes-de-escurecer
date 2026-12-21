@@ -93,6 +93,15 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Retratos para diálogo | rosto 48×48 por personagem | P2 |
 
 ### 3.6 Itens e UI
+
+#### Registro de licenças do orelhão
+
+| Pacote | Autor | Licença | Fonte | Conteúdo | Data |
+|---|---|---|---|---|---|
+| `assets/ui/orelhao/`, `assets/items/item_cartao_telefonico.png` e [editáveis e prévia](../art_source/orelhao/) | Codex (IA), pixel art original por código | do projeto | Acervo do jogo, paleta Entardecer, fonte Varanda e rua do nível 1 | Teclado, concha, adesivos, seis cartões e estudo interativo offline | 2026-12-20 |
+
+#### Lista de itens e interface
+
 | Asset | Prio |
 |---|---|
 | Ícones: prego, cartão telefônico, moeda, chinelo | P0 |
@@ -123,10 +132,6 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 ## 4. Registro de licenças (obrigatório)
 
 Todo asset de terceiros entra aqui **antes** de ser usado.
-
-| Pacote | Autor | Licença | Fonte | Conteúdo | Data |
-|---|---|---|---|---|---|
-| `assets/ui/orelhao/`, `assets/items/item_cartao_telefonico.png` e [editáveis e prévia](../art_source/orelhao/) | Codex (IA), pixel art original por código | do projeto | Acervo do jogo, paleta Entardecer, fonte Varanda e rua do nível 1 | Teclado, concha, adesivos, seis cartões e estudo interativo offline | 2026-12-20 |
 
 | Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
 |---|---|---|---|---|---|
