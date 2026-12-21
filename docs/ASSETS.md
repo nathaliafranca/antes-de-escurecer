@@ -138,6 +138,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Barra/indicador de paciência da mãe | P0 |
 | Caixa de diálogo, prompt "E: interagir" | P0 |
 | Ícones: tubaína de saquinho, figurinhas, bolinha de gude, pipa, doces | P2 |
+| [Confirmação de novo jogo](../art_source/confirmacao/confirmacao.ora) · `assets/ui/confirmacao/` · Codex (IA por código), arte original, licença do projeto, 21/12/2026 | P1 |
 | Menu, inventário (grade) | P1 |
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
 

@@ -18,6 +18,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Prioridade:** P0 MVP · P1 logo depois · P2 depois · P3 futuro (ver `ASSETS.md`)
 
+🟦 [Confirmação de novo jogo na rua](../art_source/confirmacao/previa.png) · Aviso sobre faixa escura, letras com contorno e seta separada do texto do botão.
+
 > Medidas, âncoras e nomes de arquivo das artes: [ART_GUIDELINES.md](ART_GUIDELINES.md). Cada item que ganhar arte entra também no registro de licenças do [ASSETS.md](ASSETS.md).
 
 ## Quem mora na rua
