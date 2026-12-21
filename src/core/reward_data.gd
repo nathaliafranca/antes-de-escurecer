@@ -11,4 +11,6 @@ extends Resource
 @export var message: String = ""
 ## Ilustração de 48×48.
 @export var icon: Texture2D
+## Várias ilustrações em fila (cada uma 16×16 ampliada 3×). Se houver, substitui `icon`.
+@export var icons: Array[Texture2D] = []
 @export var confirm_text: String = "[E] Continuar"

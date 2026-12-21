@@ -130,3 +130,7 @@ func _arc(from: Vector2, to: Vector2, token: int) -> void:
 
 func _speed() -> float:
 	return maxf(GameSettings.cutscene_time_scale, 0.001)
+
+## Saiu da árvore no meio de uma cena: não deixa o relógio retido para sempre.
+func _exit_tree() -> void:
+	GameClock.release_hold(HOLD)

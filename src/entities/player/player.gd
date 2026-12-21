@@ -40,6 +40,8 @@ func _ready() -> void:
 	EventBus.day_started.connect(_on_day_started)
 	EventBus.reward_requested.connect(_on_reward_requested)
 	EventBus.reward_closed.connect(_on_reward_closed)
+	EventBus.modal_opened.connect(func(_id): if not in_cutscene: _state_machine.transition_to(&"Interacting"))
+	EventBus.modal_closed.connect(func(_id): if not GameClock.day_over: _state_machine.transition_to(&"Cutscene" if in_cutscene else &"Idle"))
 
 func _process(delta: float) -> void:
 	if visual.clip_active:

@@ -40,6 +40,7 @@ const HOLD := &"reward"
 
 var panel: NinePatchRect
 var icon: TextureRect
+var icon_strip: HBoxContainer
 var kicker_label: Label
 var title_label: Label
 var message_label: Label
@@ -92,6 +93,19 @@ func _try_show() -> void:
 func _show(reward: RewardData) -> void:
 	current = reward
 	icon.texture = reward.icon
+	icon.visible = reward.icons.is_empty()
+	for child in icon_strip.get_children():
+		icon_strip.remove_child(child)
+		child.queue_free()
+	for tex in reward.icons:
+		var art := TextureRect.new()
+		art.texture = tex
+		art.custom_minimum_size = ICON_SIZE
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_SCALE
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon_strip.add_child(art)
 	kicker_label.text = reward.kicker
 	kicker_label.visible = reward.kicker != ""
 	title_label.text = reward.title
@@ -153,6 +167,14 @@ func _build() -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	panel.add_child(icon)
+	icon_strip = HBoxContainer.new()
+	icon_strip.name = "IconStrip"
+	icon_strip.add_theme_constant_override("separation", 8)
+	icon_strip.alignment = BoxContainer.ALIGNMENT_CENTER
+	icon_strip.position = Vector2(0, 5)
+	icon_strip.size = Vector2(PANEL_SIZE.x, ICON_SIZE.y)
+	icon_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(icon_strip)
 	for i in SPARKLES.size():
 		var atlas := AtlasTexture.new()
 		atlas.atlas = TEX_SPARKLE

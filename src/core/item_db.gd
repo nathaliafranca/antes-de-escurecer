@@ -6,6 +6,12 @@ const ALL: Array[ItemData] = [
 	preload("res://data/items/prego.tres"),
 	preload("res://data/items/cartao_telefonico.tres"),
 	preload("res://data/items/saco_lixo.tres"),
+	preload("res://data/items/lista_vo.tres"),
+	preload("res://data/items/nota_cinco.tres"),
+	preload("res://data/items/moeda_50.tres"),
+	preload("res://data/items/moeda_10.tres"),
+	preload("res://data/items/sacola_compras.tres"),
+	preload("res://data/items/bala.tres"),
 ]
 
 static func find(item_id: StringName) -> ItemData:

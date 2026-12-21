@@ -100,6 +100,11 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | | | | |
 | ⬜ | | | | |
 
+### Compras da vó na Venda Sol
+
+- [x] Arte e [protótipo interativo](../art_source/compras/compras.html) da lista em folha de caderno, nota de cinco, sacolinha, tubaína e bala de dez centavos.
+- [ ] Integração no Godot após avaliação dos preços e dos dois finais pela autora.
+
 ## 7. Painel (conte quantos faltam)
 
 **Referência de arte** · 🟦 [Paleta Entardecer](../art_source/palette/entardecer.png) · 48 cores, aguardando aprovação. Fora da contagem de elementos do cenário.

@@ -45,7 +45,8 @@ extends Resource
 @export var lockout_patience_factor: float = 0.5
 
 @export_group("Inventário")
-@export var inventory_capacity: int = 6
+## 8 espaços (era 6): a missão das compras carrega lista, sacola, troco e bala junto com o resto. PROVISÓRIO.
+@export var inventory_capacity: int = 8
 
 @export_group("Missão do chinelo")
 ## Segundos andando até o chinelo arrebentar (provisório: não há atividades ainda).
