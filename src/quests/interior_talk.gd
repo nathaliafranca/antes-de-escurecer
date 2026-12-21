@@ -26,11 +26,8 @@ func talk(id: StringName, force: bool = false) -> void:
 	if id == &"casa:avo" and DailyGreetings.pending(DailyGreetings.GRANDMA):
 		return        # o cumprimento do dia é do GreetingController
 	if id == &"casa:avo" and GameState.condition.toe_hurt:
-		GameState.condition.treat_toe()      # mertiolate: o dedão sara
-		EventBus.dialog_requested.emit(DialogLine.speech_lines([
-				"\"Ai, meu Deus, o dedão! Vem cá que a vó passa mertiolate.\"",
-				"Arde, arde, arde!",
-				"\"Pronto. Da próxima vez chuta com mais jeito, tá?\""], &"avo", &"serio"))
+		GameState.condition.treat_toe()      # mertiolate e curativo: o dedão sara
+		_treat_toe()
 		return
 	if id == &"casa:avo" and not ShoppingController.takes_over(id):
 		var shoe := ContextLines.take_avo_shoe(GameState.chinelo)
@@ -54,3 +51,26 @@ func talk(id: StringName, force: bool = false) -> void:
 		# entre aspas = fala do personagem (com retrato); o resto é narração
 		EventBus.dialog_requested.emit(DialogLine.speech_lines(pools[n % pools.size()],
 				InteriorTexts.speaker(area, key)))
+
+## A vó trata o dedão: dor, antisséptico (mertiolate), curativo e dedão novo, uma fala por quadro.
+func _treat_toe() -> void:
+	var view := ToeTreatmentView.new()
+	add_child(view)
+	var scenes := [
+		[0, ["\"Ai, meu Deus, o dedão! Vem cá que a vó passa mertiolate.\""], &"serio"],
+		[1, ["Arde, arde, arde!"], &"normal"],
+		[2, ["\"Pronto, até curativo! Da próxima vez chuta com mais jeito, tá?\""], &"alegre"],
+		[3, ["Dedão novinho em folha."], &"normal"],
+	]
+	for s in scenes:
+		view.show_frame(s[0])
+		var lines: Array[String] = []
+		lines.assign(s[1])
+		if lines[0].begins_with("\""):
+			EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"avo", s[2]))
+		else:
+			EventBus.dialog_requested.emit(PackedStringArray(lines))
+		await EventBus.dialog_finished
+		if not is_instance_valid(view):
+			return
+	view.queue_free()
