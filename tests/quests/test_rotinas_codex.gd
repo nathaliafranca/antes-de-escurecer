@@ -96,10 +96,16 @@ func test_novela_liga_a_tv_e_soneca_desliga():
 	assert_false(GameState.house.tv_is_on())
 
 func test_reacoes_acompanham_a_situacao_e_o_cumprimento():
-	assert_eq(RoutineController.reaction_for(&"avo", 14 * 60 + 30), &"sono")
-	assert_eq(RoutineController.reaction_for(&"avo", 13 * 60), &"musica")
-	assert_eq(RoutineController.reaction_for(&"mae", 11 * 60), &"alegria")
-	assert_eq(RoutineController.reaction_for(&"avo", 9 * 60), &"")
+	assert_eq(RoutineController.reaction_for(&"avo", 14 * 60 + 30), &"sono", "sono só no cochilo")
+	assert_eq(RoutineController.reaction_for(&"mae", 14 * 60 + 30), &"", "a mãe não dorme")
+	assert_eq(RoutineController.reaction_for(&"avo", 13 * 60), &"", "novela sem rádio: nada")
+	GameState.house.radio_on = true
+	assert_eq(RoutineController.reaction_for(&"mae", 11 * 60), &"musica", "música com o rádio ligado")
+	GameState.house.radio_on = false
+	var thanks := DialogLine.speech_lines(["\"Muito obrigada, meu bem!\""], &"mae")
+	assert_eq(thanks[0].reaction, &"carinho", "agradecimento")
+	var plain := DialogLine.speech_lines(["\"Bom dia\""], &"mae")
+	assert_eq(plain[0].reaction, &"")
 	GameSettings.daily_greetings = true
 	var lines := DailyGreetings.take(DailyGreetings.GRANDMA)
 	assert_eq(lines[1].reaction, &"carinho")

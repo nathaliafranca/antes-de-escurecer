@@ -34,8 +34,8 @@ const POSE_FRAME := Vector2i(24, 40)
 const NAP_FRAME := Vector2i(40, 24)
 const SOFA_LYING := Vector2(86, 62)
 const TV_SIDE := Vector2(64, 84)      # de pé ao lado do sofá, virada para a TV de tubo (à esquerda)
-## Reação mostrada junto ao retrato em cada situação (fx_reacoes).
-const REACTIONS := {COOKING: &"alegria", SOAP: &"musica", NAP: &"sono", TEA: &"alegria"}
+## Reação junto ao retrato (fx_reacoes), pela revisão do Codex: sono só no cochilo, música com o
+## rádio ligado, carinho nos agradecimentos e nos cumprimentos (DialogLine/DailyGreetings).
 const LINES := {
 	COOKING: ["\"Tô no meio do almoço, meu bem. Daqui a pouco chamo!\"", "\"Cuidado, que a panela tá quente!\""],
 	SOAP: ["\"Shhh, é a hora da novela!\"", "\"Ai, esse vilão... nem pra falar agora.\""],
@@ -45,7 +45,11 @@ const LINES := {
 
 ## A reação do retrato de `who` agora (vazia fora de uma rotina).
 static func reaction_for(who: StringName, minutes: int) -> StringName:
-	return REACTIONS.get(slot_for(who, minutes), &"")
+	if slot_for(who, minutes) == NAP:
+		return &"sono"
+	if GameState.house != null and GameState.house.radio_on:
+		return &"musica"
+	return &""
 
 ## Em que situação `who` está neste horário (&"" = no lugar de sempre).
 static func slot_for(who: StringName, minutes: int) -> StringName:

@@ -3,7 +3,7 @@ extends CanvasLayer
 ## O álbum de férias dentro do caderno (arte do PR #68): capa, três páginas de 8 figurinhas, abrir
 ## pacote (animação do chiclete e revelação), colar no lugar, guardar repetidas, trocar com Bia e
 ## Dudu quando estão no portão, selos por página. Lógica em `StickerAlbum` (GameState.album).
-## Teclado: ←→ páginas, E abre/cola/guarda, T troca, Esc fecha. O pacote vem do item `figurinha`.
+## Teclado: setas trocam de página, E abre/cola/guarda, T troca, Esc fecha. O pacote vem do item `figurinha`.
 
 signal closed
 

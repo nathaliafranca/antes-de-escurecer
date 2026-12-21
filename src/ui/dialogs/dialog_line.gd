@@ -26,6 +26,8 @@ static func from_raw(raw: String, who: StringName, mood: StringName = &"normal",
 		var line := DialogLine.new(who, raw.substr(1, raw.length() - 2))
 		line.mood = mood
 		line.reaction = reaction
+		if line.reaction == &"" and line.text.to_lower().contains("brigad"):
+			line.reaction = &"carinho"       # "obrigada", "obrigado": agradecimento
 		return line
 	return DialogLine.narration(raw)
 
