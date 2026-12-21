@@ -2,6 +2,8 @@
 
 Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **pedir arte** e **marcar o que já entrou**.
 
+🟦 Abertura, primeiro café das férias e descobertas em casa. [Prévia](../art_source/manha/previa.png) para avaliação. Integração no Godot pendente.
+
 **Como usar:** troque o ícone da coluna *Status* conforme avança. Para adicionar um item, copie uma linha. A coluna *Ideia no jogo* é sugestão minha (marcada com `?` quando é só palpite): pode apagar, mudar ou completar.
 
 **Legenda de status:** ⬜ só ideia · 🟨 arte pedida/em produção · 🟦 arte pronta · ✅ no jogo
