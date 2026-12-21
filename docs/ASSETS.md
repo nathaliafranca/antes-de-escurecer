@@ -107,6 +107,15 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | [Editáveis e sequência](../art_source/conserto/) | Codex (IA), composição com a rua do PR #10 e a fonte do PR #12 | mesmas condições dos componentes | 2026-12-20 |
 
 ### 3.6 Itens e UI
+
+#### Registro de licenças do orelhão
+
+| Pacote | Autor | Licença | Fonte | Conteúdo | Data |
+|---|---|---|---|---|---|
+| `assets/ui/orelhao/`, `assets/items/item_cartao_telefonico.png` e [editáveis e prévia](../art_source/orelhao/) | Codex (IA), pixel art original por código | do projeto | Acervo do jogo, paleta Entardecer, fonte Varanda e rua do nível 1 | Teclado, concha, adesivos, seis cartões e estudo interativo offline | 2026-12-20 |
+
+#### Lista de itens e interface
+
 | Asset | Prio |
 |---|---|
 | Ícones: prego, cartão telefônico, moeda, chinelo | P0 |

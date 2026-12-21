@@ -10,6 +10,9 @@ var chinelo: ChineloQuest
 ## Dia atual (começa em 1).
 var day := 1
 var chore: ChoreQuest
+## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
+var phone: PhoneCards
+var notebook_events: Array[StringName] = []
 ## A chuva (WeatherModel) e como a criança está (molhada).
 var weather: WeatherModel
 var condition: PlayerCondition
@@ -27,6 +30,7 @@ var summons_schedule: Array[int] = []
 var rng := RandomNumberGenerator.new()
 
 var _last_minute := -1
+var _suspend_save := false
 var _called_for_time := false
 var _called_for_patience := false
 
@@ -36,6 +40,8 @@ func _ready() -> void:
 	chinelo = ChineloQuest.new(BALANCE.chinelo_break_after_walk_seconds, BALANCE.chinelo_broken_speed_multiplier)
 	EventBus.player_walked.connect(chinelo.on_walked)
 	chore = ChoreQuest.new()
+	phone = PhoneCards.new()
+	phone.changed.connect(save_progress)
 	weather = WeatherModel.new()
 	weather.ramp_seconds = BALANCE.rain_ramp_seconds
 	weather.dry_seconds = BALANCE.puddle_dry_seconds
@@ -57,6 +63,10 @@ func start_new_game() -> void:
 	chinelo.reset()
 	shopping.reset()
 	house.reset()
+	_suspend_save = true       # começar do zero não pode apagar o save antes de ele ser recarregado
+	phone.reset()
+	notebook_events.clear()
+	_suspend_save = false
 	_begin_day()
 
 ## Passa para o dia seguinte. Mantém inventário e missões; reinicia relógio e paciência.
@@ -132,3 +142,36 @@ func _on_patience_changed(value: float, delta: float, reason: StringName) -> voi
 	elif delta < 0.0 and not _called_for_patience and value <= BALANCE.patience_low_threshold:
 		_called_for_patience = true
 		EventBus.mother_called.emit(&"patience")
+
+## Registra um acontecimento para o caderno de férias (uma vez só; sem texto, para não dar spoiler).
+## O caderno ainda não foi integrado: os eventos ficam guardados (e salvos) para a ligação posterior.
+func note_event(event_id: StringName) -> bool:
+	if event_id in notebook_events:
+		return false
+	notebook_events.append(event_id)
+	save_progress()
+	return true
+
+func export_progress() -> Dictionary:
+	var events: Array = []
+	for e in notebook_events:
+		events.append(String(e))
+	return {"phone": phone.to_dict(), "notebook": events}
+
+func import_progress(data: Dictionary) -> void:
+	phone.from_dict(data.get("phone", {}))
+	notebook_events.clear()
+	for e in data.get("notebook", []):
+		notebook_events.append(StringName(str(e)))
+
+func save_progress() -> void:
+	if GameSettings.persist_progress and not _suspend_save:
+		SaveStore.write(export_progress())
+
+## Recarrega o progresso salvo (se houver). Chamado ao começar o jogo.
+func load_progress() -> bool:
+	var data := SaveStore.read()
+	if data.is_empty():
+		return false
+	import_progress(data)
+	return true

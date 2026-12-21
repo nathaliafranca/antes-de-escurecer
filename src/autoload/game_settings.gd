@@ -6,3 +6,7 @@ var dialog_chars_per_second := 40.0
 
 ## Velocidade das cenas (sentar, consertar, comemorar). 1 = tempos do Codex; os testes aceleram.
 var cutscene_time_scale := 1.0
+
+## Grava e recarrega o progresso (cartões do orelhão e eventos do caderno) em user://save.json.
+## Os testes desligam, para não misturar progresso entre eles.
+var persist_progress := true
