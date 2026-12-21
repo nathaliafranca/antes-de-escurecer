@@ -55,6 +55,9 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Clubes (escolher quais entram):** ⬜ Flamengo · ⬜ Corinthians · ⬜ Palmeiras · ⬜ São Paulo · ⬜ Santos · ⬜ Vasco · ⬜ Grêmio · ⬜ Internacional · ⬜ Cruzeiro · ⬜ Atlético-MG · ⬜ Fluminense · ⬜ Botafogo · ⬜ (outros: ______)
 
+
+🟦 **[Álbum de férias](../art_source/album/previa.png)** · Três páginas com 24 figurinhas de chiclete e selos de conclusão.
+
 ---
 
 ### Calçados de férias
@@ -90,9 +93,11 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | 🟦 | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
 | 🟦 | Telefone com fio | prop | P1 | Recado pra mãe, ligação pra amigo, trote? |
 | ⬜ | Lista telefônica | prop/item | P2 | Achar o número de alguém fictício para o trote no orelhão |
+| 🟦 | [Turma de férias](../art_source/turma/previa.png) | arte | P1 | Escolha de personagem, quarto, foto, soneca, Bia e Dudu. |
 | ⬜ | Espelho laranja | prop | P2 | Detalhe de decoração (espelho com moldura laranja/âmbar) ? Confirmar o que você imaginou |
 | 🟦 | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |
+| 🟦 | [Sons e rotinas](../art_source/rotinas/rotinas.html) | áudio e cena | P1 | Almoço, novela, soneca, café da tarde e chuva nas janelas. |
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
@@ -117,6 +122,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 🟦 [Cartão telefônico usado](../art_source/orelhao/colecao.png) · Seis estampas e um ícone de inventário. A descoberta na rua, o saldo e as conversas ainda precisam entrar no jogo.
 
 ## 5. Brincadeiras
+🟦 **[Cinco brincadeiras](../art_source/brincar/previa.png)** · Cenários, gestos e resultados. Inclui a bola e o curativo do dedão.
+
 
 🟦 [Enxurrada de verão](../art_source/chuva/temporal.gif) · Estudo animado de chuva, poças e correnteza junto ao meio-fio. Evento ainda sem regras implementadas. Fora da contagem de itens.
 

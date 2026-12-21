@@ -118,6 +118,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Avó, vizinho, amigos (3) | sprite + andar | P1 |
 | [Vizinha](../art_source/vizinha/previa.png) | [Prévia](../art_source/vizinha/vizinha.html) · [Camadas](../art_source/vizinha/vizinha.ora) · 24×40 em quatro direções, varrida, conversa e três expressões de 48×48. Arte original por código com IA (Codex), acervo e licença do projeto, 21/12/2026. | P1 |
 | Cachorro do vizinho | andar + latir | P2 |
+| [Turma de férias](../art_source/turma/turma.ora) | Arte original com o acervo do projeto · Codex (IA por código), licença do projeto, 21/12/2026 | P1 |
 | Customização: olhos, cabelos (estilos × cores), roupas (3), tons de pele | camadas separadas | P3 |
 | Retratos para diálogo | rosto 48×48 por personagem | P2 |
 
@@ -146,6 +147,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Relógio (HUD) | P0 |
 | Barra/indicador de paciência da mãe | P0 |
 | Caixa de diálogo, prompt "E: interagir" | P0 |
+| [Álbum de férias](../art_source/album/album.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Ícones: tubaína de saquinho, figurinhas, bolinha de gude, pipa, doces | P2 |
 | [Confirmação de novo jogo](../art_source/confirmacao/confirmacao.ora) · `assets/ui/confirmacao/` · Codex (IA por código), arte original, licença do projeto, 21/12/2026 | P1 |
 | Menu, inventário (grade) | P1 |
@@ -169,6 +171,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Asset | Prio |
 |---|---|
 | Sombras (círculo suave sob personagens e objetos) | P0 |
+| [Cinco brincadeiras](../art_source/brincar/brincar.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Poeira ao andar | P2 |
 | Chuva, respingos | P2 |
 | Filtro de luz do entardecer (shader/overlay) | P1 |
@@ -179,6 +182,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 ### 3.8 Áudio
 | Asset | Prio |
 |---|---|
+| [Sons e rotinas da casa](../art_source/rotinas/rotinas.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Trilha: tarde calma (violão, melancólica) | P1 |
 | Ambiente: cigarras, rua, rádio distante | P1 |
 | SFX: passos, interação, moeda, orelhão, chamado da mãe | P1 |
