@@ -17,7 +17,7 @@ func read_direction() -> Vector2:
 
 func move(direction: Vector2) -> void:
 	facing = direction
-	velocity = direction * speed * GameState.chinelo.speed_multiplier() * GameState.energy.speed_multiplier()
+	velocity = direction * speed * GameState.chinelo.speed_multiplier() * GameState.energy.speed_multiplier() * GameState.condition.speed_multiplier()
 	move_and_slide()
 
 func stop() -> void:
@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 	# O visual só acompanha o estado: andando = Walk; parado, falando ou fim do dia = idle.
 	visual.set_pose(_state_machine.current_state.name == &"Walk", facing)
 	# Com o chinelo arrebentado o passo também fica mais lento (mesmo multiplicador do movimento).
-	visual.tick(delta, GameState.chinelo.speed_multiplier() * GameState.energy.speed_multiplier())
+	visual.tick(delta, GameState.chinelo.speed_multiplier() * GameState.energy.speed_multiplier() * GameState.condition.speed_multiplier())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _state_machine.current_state.name not in [&"Interacting", &"Cutscene"]:

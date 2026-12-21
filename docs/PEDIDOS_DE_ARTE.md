@@ -65,3 +65,9 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 6. **Soneca da vó deitada/dormindo no sofá**, mãe mexendo a panela e vó vendo novela (hoje usam a pose sentada e a de costas).
 7. **Roupas no varal sendo recolhidas** (animação da criança tirando as roupas) e **vizinha entrando em casa** (andando).
 8. **Cenários novos:** campinho de terra com terreno baldio, locadora de DVD (interior), ponto de ônibus e praça com banco e orelhão.
+
+## Gol de chinelo (minigame 1)
+1. **Bola de futebol de rua** (8 a 10 px, com giro em 4 quadros) no lugar do quadradinho provisório.
+2. **Criança chutando** (preparar, chutar) e **pulando de dor** segurando o pé (dedão machucado).
+3. **Frasco de mertiolate** (ícone) e **curativo** no dedão; cena curta da vó passando o remédio, se possível.
+4. **Estrelas** (cheia e vazia) e um selo de "Novo recorde!" para a tela de resultado.

@@ -184,6 +184,17 @@ func test_hub_tem_dez_brincadeiras_com_cenario_e_nomes():
 	for path in MinigameScreen.BACKDROPS:
 		assert_true(ResourceLoader.exists(path), path)
 
+## Joga os 5 chutes do gol de chinelo no meio, com força boa.
+func _play_perfect(screen: MinigameScreen) -> void:
+	var c := screen.chinelo
+	for i in ChineloGame.SHOTS:
+		c.marker = 0.0
+		c.press()
+		c.power = 0.7
+		c.press()
+		c.tick(ChineloGame.FLIGHT_SECONDS + 0.1)
+	c.tick(0.1)
+
 func test_tela_gasta_energia_passa_o_tempo_suja_o_pe_e_registra_a_lembranca_uma_vez():
 	await _make()
 	var screen: MinigameScreen = street.get_node("MinigameScreen")
@@ -193,16 +204,14 @@ func test_tela_gasta_energia_passa_o_tempo_suja_o_pe_e_registra_a_lembranca_uma_
 	assert_true(screen.is_open())
 	screen.play(0)
 	assert_eq(GameState.energy.value, 60.0 - MinigameScreen.ENERGY_COST)
-	screen.model.marker = 0.0
-	screen.model.act(0)
+	_play_perfect(screen)
 	assert_eq(screen.mode, &"result")
 	assert_true(screen.last_ok)
 	assert_gt(GameClock.model.minutes, minutes_before, "o relógio do jogo andou")
 	assert_true(GameState.condition.feet_dirty, "gol de chinelo suja o pé")
 	assert_true(&"brincadeira_gol" in GameState.notebook_events)
 	screen.play(0)
-	screen.model.marker = 0.0
-	screen.model.act(0)
+	_play_perfect(screen)
 	assert_eq(GameState.notebook_events.count(&"brincadeira_gol"), 1, "uma vez só")
 	screen.close()
 	assert_false(screen.is_open())
