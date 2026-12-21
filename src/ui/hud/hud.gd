@@ -14,11 +14,15 @@ const COLOR_LOW := Color(0.9, 0.3, 0.3)
 @onready var quest_label: Label = $QuestLabel
 const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
 const TEX_MISSION: Texture2D = preload("res://assets/ui/missoes/ui_missao.png")
-const MISSION_AT := Vector2(7, 46)
+const MISSION_AT := Vector2(7, 66)
 ## O cartão mostra a missão mais importante; M passa para as outras.
 var mission_index := 0
 var mission_card: TextureRect
 var more_label: Label
+var step_label: Label
+## Títulos das outras missões (o cartão mostra só "M +N").
+var other_titles: Array[String] = []
+var patience_view: PatienceBar
 var energy_bar: EnergyBar
 @onready var call_banner: Label = $CallBanner
 @onready var summons_label: Label = $SummonsLabel
@@ -78,6 +82,12 @@ func _build_extras() -> void:
 	energy_bar.name = "EnergyBar"
 	energy_bar.position = Vector2(7, 24)
 	add_child(energy_bar)
+	# a paciência da mãe fica logo abaixo, no mesmo padrão (a caixa antiga da direita sai de cena)
+	$PatienceBox.visible = false
+	patience_view = PatienceBar.new()
+	patience_view.name = "PatienceView"
+	patience_view.position = Vector2(7, 44)
+	add_child(patience_view)
 	mission_card = TextureRect.new()
 	mission_card.name = "MissionCard"
 	mission_card.texture = TEX_MISSION
@@ -86,26 +96,33 @@ func _build_extras() -> void:
 	mission_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(mission_card)
 	move_child(mission_card, quest_label.get_index())
-	quest_label.position = MISSION_AT + Vector2(9, 3)
-	quest_label.size = Vector2(138, 36)
-	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	quest_label.max_lines_visible = 3
-	quest_label.clip_text = true
-	quest_label.add_theme_font_override("font", FONT)
-	quest_label.add_theme_font_size_override("font_size", 12)
-	quest_label.add_theme_color_override("font_color", Color("38212B"))
-	quest_label.add_theme_constant_override("outline_size", 0)
-	quest_label.add_theme_constant_override("line_spacing", -2)
+	# o cartão tem uma linha no meio: o título fica em cima dela e o próximo passo embaixo
+	_style_card_label(quest_label, MISSION_AT + Vector2(9, 1), Vector2(104, 13), 1)
+	quest_label.max_lines_visible = 1
+	step_label = Label.new()
+	step_label.name = "StepLabel"
+	add_child(step_label)
+	_style_card_label(step_label, MISSION_AT + Vector2(9, 15), Vector2(138, 26), 2)
+	step_label.lines_skipped = 1
 	more_label = Label.new()
 	more_label.name = "MoreLabel"
-	more_label.position = MISSION_AT + Vector2(2, 44)
-	more_label.add_theme_font_override("font", FONT)
-	more_label.add_theme_font_size_override("font_size", 12)
-	more_label.add_theme_color_override("font_color", Color("FFDA7B"))
-	more_label.add_theme_color_override("font_outline_color", Color("38212B"))
-	more_label.add_theme_constant_override("outline_size", 4)
-	more_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(more_label)
+	_style_card_label(more_label, MISSION_AT + Vector2(112, 1), Vector2(36, 13), 1)
+	more_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	more_label.add_theme_color_override("font_color", Color("236D80"))
+
+func _style_card_label(label: Label, pos: Vector2, size: Vector2, lines: int) -> void:
+	label.position = pos
+	label.size = size
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.max_lines_visible = lines
+	label.clip_text = true
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", FONT)
+	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_color_override("font_color", Color("38212B"))
+	label.add_theme_constant_override("outline_size", 0)
+	label.add_theme_constant_override("line_spacing", -2)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ver_missoes") and not _dialog_open:
@@ -119,21 +136,25 @@ func _update_quest() -> void:
 	quest_label.visible = not objectives.is_empty()
 	if mission_card != null:
 		mission_card.visible = quest_label.visible
+		step_label.visible = quest_label.visible
+		more_label.visible = quest_label.visible
+	other_titles.clear()
 	if objectives.is_empty():
 		quest_label.text = ""
-		if more_label != null:
+		if mission_card != null:
+			step_label.text = ""
 			more_label.text = ""
 		mission_index = 0
 		return
 	mission_index = mission_index % objectives.size()
 	var current: Dictionary = objectives[mission_index]
-	quest_label.text = "%s\n%s" % [current["title"], current["step"]]
-	if more_label != null:
-		var others: Array[String] = []
-		for i in objectives.size():
-			if i != mission_index:
-				others.append(objectives[i]["title"])
-		more_label.text = "" if others.is_empty() else "M: %s" % ", ".join(others)
+	quest_label.text = "%s\n%s" % [current["title"], current["step"]]      # título (1ª linha) e passo
+	for i in objectives.size():
+		if i != mission_index:
+			other_titles.append(objectives[i]["title"])
+	if mission_card != null:
+		step_label.text = quest_label.text
+		more_label.text = "" if other_titles.is_empty() else "M +%d" % other_titles.size()
 
 func _on_time_changed(minutes: int) -> void:
 	clock_label.text = "Dia %d  %s" % [GameState.day, ClockModel.format_minutes(minutes)]
@@ -160,7 +181,7 @@ func _rebuild_inventory() -> void:
 
 func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 	var slot := Panel.new()
-	slot.custom_minimum_size = Vector2(22, 22)
+	slot.custom_minimum_size = Vector2(18, 18)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.13, 0.09, 0.18, 0.85)
 	style.set_border_width_all(1)
@@ -172,14 +193,14 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 		if data != null and data.icon != null:
 			var art := TextureRect.new()
 			art.texture = data.icon
-			art.position = Vector2(3, 3)
+			art.position = Vector2(1, 1)
 			art.size = Vector2(16, 16)
 			art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			icon = art
 		else:
 			var square := ColorRect.new()
 			square.color = data.color if data else Color.MAGENTA
-			square.position = Vector2(5, 5)
+			square.position = Vector2(3, 3)
 			square.size = Vector2(12, 12)
 			icon = square
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -188,8 +209,8 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 		if qty > 1:
 			var label := Label.new()
 			label.text = str(qty)
-			label.position = Vector2(12, 8)
-			label.add_theme_font_size_override("font_size", 10)
+			label.position = Vector2(8, 5)
+			label.add_theme_font_size_override("font_size", 9)
 			label.add_theme_constant_override("outline_size", 3)
 			label.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.15))
 			slot.add_child(label)

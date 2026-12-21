@@ -147,6 +147,6 @@ func _trash_reward() -> RewardData:
 	reward.id = &"lixo_levado"
 	reward.card = true
 	reward.title = "Missão concluída!"
-	reward.message = "Lixo levado.\nA mãe ficou orgulhosa (+%d de paciência)." % int(BALANCE.chore_patience_reward)
+	reward.message = "Lixo levado.\n+%d de paciência da mãe." % int(BALANCE.chore_patience_reward)
 	reward.icons.append(ItemDB.find(ChoreQuest.BAG).icon)
 	return reward

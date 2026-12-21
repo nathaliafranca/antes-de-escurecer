@@ -20,7 +20,7 @@ func _quest_text() -> String:
 	var label: Label = street.get_node("HUD/QuestLabel")
 	if not label.visible:
 		return ""
-	return label.text + " " + street.get_node("HUD/MoreLabel").text      # a missão em foco e as outras
+	return label.text + " " + " ".join(street.get_node("HUD").other_titles)      # a missão em foco e as outras
 
 func _prompt_at(pos: Vector2) -> String:
 	player.position = pos
