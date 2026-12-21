@@ -110,6 +110,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Poeira ao andar | P2 |
 | Chuva, respingos | P2 |
 | Filtro de luz do entardecer (shader/overlay) | P1 |
+| [Lanche, moeda e bichinhos](../art_source/lanche/lanche.ora) | Codex (IA por código), arte e paleta do projeto, licença do projeto, 21/12/2026 · P1 |
 | Balão de fala, exclamação, emoji (!) | P1 |
 
 ### 3.8 Áudio
