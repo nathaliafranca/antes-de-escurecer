@@ -77,33 +77,6 @@ func test_nenhuma_moeda_na_cara_do_jogador_no_inicio():
 	for s in CoinsController.SPOTS:
 		assert_gt(s["at"].distance_to(start), CoinsController.GLINT_RANGE * 2.0, "longe de onde a criança começa")
 
-# --- mangas maduras ---
-
-func test_manga_verde_nao_colhe_so_madura_e_cada_arvore_tem_seu_horario():
-	var m := MangoHarvest.new()
-	assert_false(m.is_ripe(&"mangueira_0", 10 * 60), "10h: verde")
-	assert_true(m.is_ripe(&"mangueira_0", 11 * 60))
-	assert_false(m.can_harvest(&"mangueira_0", 1, 10 * 60))
-	assert_true(m.can_harvest(&"mangueira_0", 1, 11 * 60))
-	assert_false(m.is_ripe(&"mangueira_4", 16 * 60))
-	assert_eq(m.available_today(1, 8 * 60), 0)
-	assert_eq(m.available_today(1, 18 * 60), MangoHarvest.TREES.size())
-
-func test_no_jogo_manga_verde_avisa_e_nao_entra_na_mochila():
-	await _make()
-	GameClock.model.minutes = 9.0 * 60.0
-	var heard: Array = []
-	EventBus.dialog_requested.connect(func(l): heard.append(l))
-	EventBus.interaction_performed.emit(&"mangueira_2")
-	assert_eq(GameState.inventory.count(&"manga"), 0)
-	assert_string_contains(heard[0][0], "verde")
-	var ctl: MangoController = street.get_node("MangoController")
-	ctl._process(0.1)
-	assert_string_contains(ctl._nodes[&"mangueira_2"].data.prompt, "verde")
-	GameClock.model.minutes = 15.0 * 60.0
-	ctl._process(0.1)
-	assert_string_contains(ctl._nodes[&"mangueira_2"].data.prompt, "madura")
-
 # --- minigames ---
 
 func _aim_win(m: MinigameModel, game: int) -> void:

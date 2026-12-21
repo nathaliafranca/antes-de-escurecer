@@ -10,7 +10,7 @@ const ITEM := &"cartao_telefonico"
 ## Onde cada cartão fica (pés), na ordem de PhoneCards.NAMES. Todos longe da saída de casa (a criança
 ## começa sem cartão e precisa explorar o bairro).
 const SPOTS: Array[Vector2] = [Vector2(330, 232), Vector2(480, 153), Vector2(570, 232),
-		Vector2(660, 153), Vector2(705, 232), Vector2(430, 250)]
+		Vector2(690, 153), Vector2(705, 232), Vector2(430, 250)]
 
 var screen: PhoneScreen
 var pickups: Dictionary = {}      # índice do cartão → {sprite, area}

@@ -61,6 +61,8 @@ var _puddle_spots: Array[Interactable] = []
 var _puddle_lines: LinePool
 var _splash_until := 0.0
 var _clock := 0.0
+## Relógio só da animação: a chuva continua caindo mesmo com o relógio do jogo parado (sentar, falar...).
+var _vclock := 0.0
 var _outdoors := true
 var _last_runoff := true     # força a primeira aplicação (começa seca)
 var _rng := RandomNumberGenerator.new()
@@ -181,15 +183,31 @@ func _build_spots() -> void:
 
 # --- estado → tela ---
 
+## Janelas das salas (casa e quarto) com a chuva batendo no vidro e o céu fechado lá fora.
+const WINDOWS := {&"casa": [Rect2(66, 7, 48, 28), Rect2(225, 7, 50, 28)], &"quarto": [Rect2(105, 8, 48, 38)]}
+var _window_glass: Node2D
+
 func _on_area_changed(area_id: StringName) -> void:
 	_outdoors = area_id == AreaManager.STREET
+	if _window_glass != null and is_instance_valid(_window_glass):
+		_window_glass.queue_free()
+	_window_glass = null
+	if not _outdoors and WINDOWS.has(area_id):
+		var interior := (_street.get_node("AreaManager") as AreaManager).interior
+		if interior != null:
+			_window_glass = _RainGlass.new()
+			_window_glass.set("rects", WINDOWS[area_id])
+			_window_glass.set("model", model)
+			interior.entities.add_child(_window_glass)
 	_apply()
 
 func _apply() -> void:
 	if _tint == null:
 		return
 	var k := model.intensity if _outdoors else 0.0
-	_tint.color = Color.WHITE.lerp(COOL_TINT, k) * (extra_tint if _outdoors else Color.WHITE)
+	# dentro de casa a luz também esfria um pouco com a chuva lá fora
+	var shade := model.intensity * (1.0 if _outdoors else 0.5)
+	_tint.color = Color.WHITE.lerp(COOL_TINT, shade) * (extra_tint if _outdoors else Color.WHITE)
 	_rain_rect.modulate.a = k * RAIN_MAX_ALPHA
 	_rain_layer.visible = _outdoors and model.is_active()
 	_ground.visible = _outdoors
@@ -223,6 +241,7 @@ func _process(delta: float) -> void:
 	if _tint == null:
 		return
 	var stopped := GameClock.is_stopped()
+	_vclock += delta
 	if not stopped:
 		_clock += delta
 		_expose(delta)
@@ -230,14 +249,14 @@ func _process(delta: float) -> void:
 		if removed > 0 or boats.count() != _boat_nodes.size():
 			_sync_boats()
 	_apply()
-	var frame := int(_clock * FPS)
+	var frame := int(_vclock * FPS)
 	_rain_atlas.region = Rect2((frame % 8) * 128, 0, 128, 128)
 	for i in _runoff_atlas.size():
 		var f := (frame + 3 * i) % 8
 		_runoff_atlas[i].region = Rect2(f * 64, 0, 64, 16)
 	for i in _puddles.size():
 		_puddles[i].frame = (frame / 2 + i * 3) % 8
-	_reflection.frame = int(_clock * 5.0) % 4
+	_reflection.frame = int(_vclock * 5.0) % 4
 	for i in _drips.size():
 		_drips[i].frame = (frame + i * 2) % 8
 	for i in _splashes.size():
@@ -246,7 +265,7 @@ func _process(delta: float) -> void:
 			_splashes[i].position = _random_spot()       # um respingo novo, em outro lugar
 		_splashes[i].frame = f
 	for i in _boat_nodes.size():
-		_boat_nodes[i].frame = int(_clock * 5.0 + i) % 4
+		_boat_nodes[i].frame = int(_vclock * 5.0 + i) % 4
 		_boat_nodes[i].position.x = boats.boats[i]["x"]
 
 ## Na rua, debaixo de chuva, a roupa vai molhando; a condição é da criança e continua depois.
@@ -300,6 +319,50 @@ func _jump_in_puddle() -> void:
 	GameState.condition.rain_exposure(1000.0, BALANCE.wet_after_rain_seconds)
 	EventBus.sfx_requested.emit(&"sfx_poca")
 	_splash_until = _clock + 0.8
+	_animate_jump()
 	if _puddle_lines == null:
 		_puddle_lines = LinePool.new(PUDDLE_LINES, _rng)
 	EventBus.dialog_requested.emit(PackedStringArray([_puddle_lines.next()]))
+
+## A criança dá um pulinho (sobe e desce) e aparecem respingos nos pés por uns instantes.
+func _animate_jump() -> void:
+	var player := _street.player
+	var splash := Sprite2D.new()
+	splash.texture = TEX_SPLASH
+	splash.hframes = 8
+	splash.centered = false
+	splash.offset = Vector2(-8, -6)
+	splash.position = player.global_position
+	splash.z_index = 5
+	splash.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_street.add_child(splash)
+	var tween := create_tween()
+	tween.tween_method(func(t: float): splash.frame = mini(int(t * 8.0), 7), 0.0, 1.0, 0.7)
+	tween.tween_callback(splash.queue_free)
+	var hop := create_tween()
+	hop.tween_method(func(t: float): player.visual.position.y = -sin(t * PI) * 7.0, 0.0, 1.0, 0.35)
+	hop.tween_callback(func(): player.visual.position.y = 0.0)
+
+## O vidro da janela com chuva: céu cinza-azulado por cima do sol da arte e fiozinhos escorrendo.
+class _RainGlass extends Node2D:
+	var rects: Array = []
+	var model: WeatherModel
+	var _t := 0.0
+
+	func _ready() -> void:
+		z_index = 2
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		if model == null or model.intensity <= 0.05:
+			return
+		for r in rects:
+			draw_rect(r, Color(0.43, 0.5, 0.6, 0.75 * model.intensity))
+			var drops := int(r.size.x / 6.0)
+			for i in drops:
+				var x: float = r.position.x + 3.0 + i * 6.0
+				var y: float = r.position.y + fmod(_t * (30.0 + i * 4.0) + i * 9.0, r.size.y)
+				draw_rect(Rect2(x, y, 1, 3), Color(0.8, 0.9, 1.0, 0.8))

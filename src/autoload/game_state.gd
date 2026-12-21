@@ -18,6 +18,8 @@ var mango: MangoHarvest
 var garden: GardenMission
 ## O primeiro chamado das 18h já aconteceu: voltar para casa agora encerra o dia.
 var evening_called := false
+## Quem já foi cumprimentado hoje (beijinho da mãe, bênção da vó).
+var greeted_today: Array[StringName] = []
 ## Motivo do chamado atual da mãe ({id, text}) e os já usados hoje.
 var summons_reason: Dictionary = {}
 var used_call_reasons: Array[StringName] = []
@@ -119,6 +121,7 @@ func _begin_day() -> void:
 	weather.reset()
 	mother_calls_today = 0
 	evening_called = false
+	greeted_today.clear()
 	summons_reason = {}
 	used_call_reasons.clear()
 	ContextLines.reset()

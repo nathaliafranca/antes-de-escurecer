@@ -118,35 +118,72 @@ func test_poca_so_na_chuva_molha_a_crianca_e_nao_repete_a_fala():
 
 # --- manga ---
 
-func test_uma_manga_por_arvore_por_dia_e_no_dia_seguinte_tem_outra():
+func test_mangueiras_tem_situacoes_diferentes_verde_madura_e_sem_fruta():
 	var m := MangoHarvest.new()
-	assert_eq(m.available_today(1), MangoHarvest.TREES.size())
-	assert_true(m.harvest(&"mangueira_0", 1))
-	assert_false(m.harvest(&"mangueira_0", 1), "uma por árvore por dia")
-	assert_true(m.harvest(&"mangueira_1", 1), "outra árvore pode")
-	assert_true(m.harvest(&"mangueira_0", 2), "no dia seguinte tem outra")
-	assert_false(m.harvest(&"mangueira_x", 2), "árvore que não existe")
+	var seen := {}
+	for tree in MangoHarvest.TREES:
+		seen[m.state(tree, 1, 9 * 60)] = true
+	assert_true(seen.has(MangoHarvest.STATE_RIPE) and seen.has(MangoHarvest.STATE_GREEN) and seen.has(MangoHarvest.STATE_EMPTY),
+			"no dia 1, de manhã, tem madura, verde e sem fruta")
 
-func test_colher_manga_no_jogo_poe_na_mochila_uma_vez_e_recupera_energia_ao_comer():
+func test_a_verde_amadurece_ao_longo_do_dia_e_o_estado_nao_volta_a_ficar_verde():
+	var m := MangoHarvest.new()
+	assert_eq(m.state(&"mangueira_0", 1, 9 * 60), MangoHarvest.STATE_GREEN)
+	assert_eq(m.state(&"mangueira_0", 1, 11 * 60), MangoHarvest.STATE_RIPE)
+	assert_eq(m.state(&"mangueira_0", 1, 18 * 60), MangoHarvest.STATE_RIPE)
+
+func test_com_os_dias_algumas_arvores_ficam_sem_fruta_e_depois_voltam():
+	var m := MangoHarvest.new()
+	var empty_days := 0
+	for day in range(1, 17):
+		if m.is_empty_day(&"mangueira_0", day):
+			empty_days += 1
+	assert_gt(empty_days, 0, "a árvore descansa alguns dias")
+	assert_lt(empty_days, 16, "e volta a dar fruta")
+	assert_eq(m.state(&"mangueira_0", 6, 20 * 60), MangoHarvest.STATE_EMPTY)
+
+func test_colher_so_madura_uma_por_arvore_por_dia():
+	var m := MangoHarvest.new()
+	assert_false(m.can_harvest(&"mangueira_0", 1, 9 * 60), "verde")
+	assert_false(m.can_harvest(&"mangueira_2", 1, 12 * 60), "sem fruta")
+	assert_true(m.harvest(&"mangueira_1", 1, 9 * 60), "já madura de manhã")
+	assert_false(m.harvest(&"mangueira_1", 1, 12 * 60), "uma por árvore por dia")
+	assert_false(m.harvest(&"mangueira_x", 1))
+
+func test_no_jogo_verde_avisa_sem_fruta_avisa_e_madura_entra_na_mochila_e_da_energia():
 	await _make()
-	GameClock.model.minutes = 15.0 * 60.0          # as mangas já amadureceram
-	EventBus.interaction_performed.emit(&"mangueira_2")
-	assert_eq(GameState.inventory.count(&"manga"), 1)
+	GameClock.model.minutes = 9.0 * 60.0
+	var heard: Array = []
+	EventBus.dialog_requested.connect(func(l): heard.append(l))
+	EventBus.interaction_performed.emit(&"mangueira_0")
+	assert_eq(GameState.inventory.count(&"manga"), 0)
+	assert_string_contains(heard[0][0], "verde")
 	EventBus.dialog_finished.emit()
 	EventBus.interaction_performed.emit(&"mangueira_2")
-	assert_eq(GameState.inventory.count(&"manga"), 1, "sem duplicar no mesmo dia")
+	assert_string_contains(heard[1][0], "sem fruta")
+	EventBus.dialog_finished.emit()
+	EventBus.interaction_performed.emit(&"mangueira_1")
+	assert_eq(GameState.inventory.count(&"manga"), 1)
 	GameState.energy.value = 20.0
-	var r := Consumables.use(&"manga", GameState.inventory, GameState.energy, GameState.BALANCE)
-	assert_true(r["ok"])
+	assert_true(Consumables.use(&"manga", GameState.inventory, GameState.energy, GameState.BALANCE)["ok"])
 	assert_eq(GameState.energy.value, 20.0 + GameState.BALANCE.energy_mango)
-	GameState.start_new_day()
-	GameClock.model.minutes = 15.0 * 60.0
-	EventBus.interaction_performed.emit(&"mangueira_2")
-	assert_eq(GameState.inventory.count(&"manga"), 1, "no dia seguinte colhe de novo (a de ontem já foi comida)")
+
+func test_frutinhas_e_prompts_mostram_o_estado():
+	await _make()
+	GameClock.model.minutes = 9.0 * 60.0
+	var ctl: MangoController = street.get_node("MangoController")
+	ctl._process(0.1)
+	assert_string_contains(ctl._nodes[&"mangueira_0"].data.prompt, "verde")
+	assert_eq(ctl.fruits[&"mangueira_0"][0].texture, MangoController.TEX_GREEN)
+	assert_eq(ctl.fruits[&"mangueira_1"][0].texture, MangoController.TEX_RIPE)
+	assert_false(ctl.fruits[&"mangueira_2"][0].visible, "sem fruta: nada na copa")
+	GameClock.model.minutes = 12.0 * 60.0
+	ctl._process(0.1)
+	assert_eq(ctl.fruits[&"mangueira_0"][0].texture, MangoController.TEX_RIPE, "a verde amadureceu")
 
 func test_colheita_vai_para_o_save():
-	GameState.mango.harvest(&"mangueira_3", 4)
+	GameState.mango.harvest(&"mangueira_1", 4, 12 * 60)
 	var data := GameState.export_progress()
 	GameState.mango.reset()
 	GameState.import_progress(data)
-	assert_false(GameState.mango.can_harvest(&"mangueira_3", 4))
+	assert_false(GameState.mango.can_harvest(&"mangueira_1", 4, 12 * 60))

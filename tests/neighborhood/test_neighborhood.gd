@@ -54,6 +54,7 @@ func test_elementos_do_bairro_existem_sem_duplicar():
 
 func test_carrinho_de_picole_passa_e_vai_embora():
 	nb._next_cart = 0.0
+	GameClock.model.minutes = 14.0 * 60.0       # o sorveteiro só passa depois das 13h
 	for i in 20:
 		await wait_physics_frames(1)
 	assert_true(nb.cart_active)

@@ -249,6 +249,11 @@ func test_o_carrinho_novo_vem_com_sorveteiro_e_so_oferece_conversa_quando_passa(
 	assert_eq(NeighborhoodController.TEX_CART.get_size(), Vector2(272, 40))
 	assert_false(nb._cart_talk.monitorable)
 	nb._next_cart = 0.0
+	GameClock.model.minutes = 9.0 * 60.0
+	for i in 10:
+		await wait_physics_frames(2)
+	assert_false(nb.cart_active, "de manhã ninguém toma sorvete")
+	GameClock.model.minutes = 13.5 * 60.0
 	for i in 10:
 		await wait_physics_frames(2)
 	assert_true(nb.cart_active)

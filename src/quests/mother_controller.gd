@@ -25,7 +25,8 @@ func _ready() -> void:
 func _on_interaction(id: StringName) -> void:
 	match id:
 		&"casa:mae":
-			_talk_to_mother()
+			if not DailyGreetings.pending(DailyGreetings.MOTHER):      # o cumprimento do dia é do GreetingController
+				_talk_to_mother()
 
 ## A lógica da mãe roda UMA vez por entrada em casa (a porta da rua leva para dentro).
 func _on_area_entered(area_id: StringName) -> void:

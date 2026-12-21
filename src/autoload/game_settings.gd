@@ -16,6 +16,9 @@ var run_intro := true
 
 ## Abre o jogo pela tela de título (menu e introdução). Os testes desligam.
 var title_enabled := true
+## Cada novo dia começa em casa (no quarto) e a primeira conversa com a mãe e a vó é um cumprimento.
+var start_day_at_home := true
+var daily_greetings := true
 ## Som ligado e velocidade do texto (índice em SettingsStore.TEXT_SPEEDS). Vêm das Configurações.
 var sound_enabled := true
 var text_speed_index := 0

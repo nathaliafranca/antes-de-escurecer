@@ -21,7 +21,8 @@ const DOG_AT := Vector2(186, 123)                 # canto de cima à esquerda do
 const GATE_BARS := [188, 193, 198, 203, 208]      # grades do portão (1 px), por cima do cachorro
 const GATE_COLOR := Color("24516A")
 const DOG_SORT_Y := 144.1                         # logo depois da base da fachada
-const SWEEPER_FEET := Vector2(103, 148)
+## A vizinha varre a calçada da casa do VIZINHO (à direita; 'v' do mapa), não a da família.
+const SWEEPER_FEET := Vector2(650, 148)
 const CHICKEN_X := [245.0, 262.0, 279.0]
 const CHICKEN_TOP := 150.0
 const CHICKEN_BOTTOM := 238.0
@@ -33,6 +34,8 @@ const CHICKEN_LINES: Array[String] = ["Có, có, có! A galinha deu um pulo e sa
 		"A galinha te olhou de lado e continuou o passeio.", "Có-có! Quase que ela te bica!"]
 const CART_Y := 205.0                             # pés do carrinho (a pista)
 const CART_SPEED := 31.0
+## O sorveteiro só passa depois das 13h (de manhã ninguém toma sorvete).
+const CART_FROM_MINUTES := 13 * 60
 const CART_FRAME_W := 68.0                        # largura de um quadro da folha do sorveteiro
 const STREET_W := 768.0
 const LIGHTS_AT := Vector2(0, 48)
@@ -46,6 +49,9 @@ var dusk := 0.0
 var lights_alpha := 0.0
 var cart_active := false
 var kids_present := false
+var _insects: LampInsects
+var _flicker_until := 0.0
+var _next_flicker := 3.0
 
 var _street: Street
 var _weather: WeatherView
@@ -179,6 +185,9 @@ func _populate() -> void:
 	_cart_talk.setup(cart_data)
 	_cart_talk.monitorable = false
 	_vendor = _street.get_node("VendorScreen") as VendorScreen
+	# insetos voando em volta das lâmpadas dos postes
+	_insects = LampInsects.new()
+	_add(_insects)
 	# luzes das casas e dos postes
 	_lights = _sprite(TEX_LIGHTS, 4, LIGHTS_AT, 400.0)
 	_lights.z_index = 3
@@ -296,7 +305,7 @@ func _update_cart(delta: float, frame: int) -> void:
 	if GameClock.is_stopped():
 		return
 	if not cart_active:
-		if _t >= _next_cart and not GameState.weather.is_active():
+		if _t >= _next_cart and not GameState.weather.is_active() and GameClock.model.minutes >= CART_FROM_MINUTES:
 			cart_active = true
 			_cart.visible = true
 			_cart.position.x = -CART_FRAME_W
@@ -319,7 +328,9 @@ func _update_cart(delta: float, frame: int) -> void:
 func _update_dusk(frame: int) -> void:
 	dusk = DuskModel.progress(GameClock.model.minutes)
 	lights_alpha = DuskModel.lights(dusk)
-	_lights.modulate.a = lights_alpha
+	_lights.modulate.a = lights_alpha * _flicker()
+	if _insects != null:
+		_insects.visible = lights_alpha > 0.3
 	_lights.frame = frame % 4
 	if _weather != null:
 		_weather.extra_tint = DuskModel.tint(dusk)
@@ -358,6 +369,7 @@ func _on_interaction(id: StringName) -> void:
 		&"vizinha":
 			_neighbor_talk()
 		&"sorveteiro":
+			_vendor.counter_title = ""
 			_vendor.open()
 		_:
 			if String(id).begins_with("galinha_"):
@@ -451,3 +463,12 @@ func _set_talking(on: bool) -> void:
 
 func _on_neighbor_done() -> void:
 	_set_talking(false)
+
+## O poste pisca de vez em quando: uma rajada curta em que a luz cai e volta (1.0 = luz firme).
+func _flicker() -> float:
+	if _t >= _next_flicker and _t >= _flicker_until:
+		_flicker_until = _t + _rng.randf_range(0.25, 0.6)
+		_next_flicker = _flicker_until + _rng.randf_range(4.0, 11.0)
+	if _t < _flicker_until:
+		return 0.35 if int(_t * 18.0) % 2 == 0 else 0.8
+	return 1.0

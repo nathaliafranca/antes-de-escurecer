@@ -10,24 +10,26 @@ const DONE_REWARD_ID := &"compras_da_vo"
 
 var _street: Street
 var _shop: ShopScreen
+var _menu: ChoiceMenu
 var _busy := false
 var _token := 0
 
 ## A vó e o Seu Zé "falam" por aqui (em vez de só girar as falas) enquanto a missão pede.
 static func takes_over(id: StringName) -> bool:
-	if GardenController.takes_over(id):
+	if GardenController.takes_over(id) or (id == &"casa:avo" and DailyGreetings.pending(DailyGreetings.GRANDMA)):
 		return false        # a vó está tratando da plantinha: a conversa é do GardenController
 	var state := GameState.shopping.state
 	match id:
 		&"casa:avo":
 			return state != ShoppingMission.DELIVERED
 		&"mercearia:vendeiro", &"mercearia:mercearia":
-			return state == ShoppingMission.ASKED or state == ShoppingMission.PURCHASED
+			return true        # sempre: missão da vó ou compras voluntárias
 	return false
 
 func _ready() -> void:
 	_street = get_parent() as Street
 	_shop = _street.get_node("ShopScreen") as ShopScreen
+	_menu = _street.get_node("ChoiceMenu") as ChoiceMenu
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.day_started.connect(func(_d): _token += 1; _busy = false)
 
@@ -98,8 +100,29 @@ func _reward(change: int) -> RewardData:
 
 # --- Seu Zé ---
 
+const CANDIES: Array[StringName] = [&"chiclete", &"pirulito", &"pacoca", &"geladinho", &"salgadinho"]
+
+## Sem missão em andamento: a criança pode gastar as moedas dela na Venda Sol ou só bater papo.
+func _free_shopping() -> void:
+	_busy = true
+	var token := _token
+	var choice: int = await _menu.ask(["Comprar guloseimas", "Só bater papo"] as Array[String])
+	if token != _token:
+		return
+	_busy = false
+	if choice == 0:
+		var list: Array[Dictionary] = []
+		for id in CANDIES:
+			list.append({"id": id, "name": ItemDB.find(id).display_name})
+		(_street.get_node("VendorScreen") as VendorScreen).open_counter(list, "Venda Sol")
+	elif choice == 1:
+		(_street.get_node("InteriorTalk") as InteriorTalk).talk(&"mercearia:mercearia", true)
+
 func _talk_to_seu_ze() -> void:
 	var m := GameState.shopping
+	if m.state != ShoppingMission.ASKED and m.state != ShoppingMission.PURCHASED:
+		_free_shopping()
+		return
 	if m.state == ShoppingMission.PURCHASED:
 		_say([SEU_ZE, ["\"Já tá tudo na sacola, freguesia! Leva pra sua vó.\"", "\"Manda lembrança pra ela!\""]])
 		return

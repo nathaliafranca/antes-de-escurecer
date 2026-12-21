@@ -7,4 +7,6 @@ func run() -> void:
 	GameSettings.persist_progress = false
 	GameSettings.run_intro = false
 	GameSettings.title_enabled = false
+	GameSettings.start_day_at_home = false
+	GameSettings.daily_greetings = false
 	GameSettings.cutscene_time_scale = 40.0     # cenas rápidas nos testes (o tempo real é testado à parte)

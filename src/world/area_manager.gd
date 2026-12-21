@@ -157,7 +157,25 @@ func _leave_interior() -> void:
 	EventBus.area_changed.emit(STREET)
 
 ## Um novo dia sempre começa na rua (o jogador pode ter dormido dentro de casa).
-func _on_day_started(_day: int) -> void:
+func _on_day_started(day: int) -> void:
+	if busy:
+		return
+	# todo novo dia começa em casa, no quarto (o primeiro dia é da primeira manhã guiada)
+	if GameSettings.start_day_at_home and day > 1 and not GameState.morning.is_active():
+		_wake_at_home()
+		return
 	if current != STREET and not busy:
 		_player = _street.player
 		_leave_interior()
+
+## Acorda no quarto: da rua entra pela porta de casa (fade); de dentro, troca de sala.
+func _wake_at_home() -> void:
+	_player = _street.player
+	var spawn := Vector2(91, 93)
+	if current == STREET:
+		go_to(&"quarto")
+	elif current == &"quarto":
+		_player.position = spawn
+		_player.reset_to_idle()
+	else:
+		switch_room(&"quarto", spawn)

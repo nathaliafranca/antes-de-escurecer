@@ -19,7 +19,8 @@ const HOLD := &"rega"
 
 ## A vó entra na conversa (adiou ou retomou): ela decide o que dizer.
 static func takes_over(id: StringName) -> bool:
-	return id == &"casa:avo" and GameState.garden.stage in [GardenMission.OFFERED, GardenMission.POSTPONED]
+	return id == &"casa:avo" and not DailyGreetings.pending(DailyGreetings.GRANDMA) \
+			and GameState.garden.stage in [GardenMission.OFFERED, GardenMission.POSTPONED]
 
 var _street: Street
 var _manager: AreaManager

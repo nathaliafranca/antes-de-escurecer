@@ -54,3 +54,14 @@ O código já tem os ganchos; falta a arte. Nada foi improvisado: o jogo usa os 
 
 ### Próximo cenário: "a rua da frente"
 Ver a proposta no chat/PR; precisamos da decisão da Nath antes de qualquer arte.
+
+## Rodada 3 (Nath) — fila para o Codex (14h)
+Feitos por mim por código, só para não travar (o Codex pode refinar/substituir): `item_manga.png` e `item_manga_verde.png`.
+1. **Escolha de personagem (menina ou menino):** camadas de cabelo e roupa de menina (as quatro direções, parado e andando, mais os clipes) e o retrato; hoje só existe o menino.
+2. **Natal brasileiro (a partir de 23/12):** árvore de Natal na sala, pisca-pisca nas janelas e na rua, enfeites na Venda Sol.
+3. **Gato preto de rua:** parado, andando, deitado, comendo petisco, fazendo carinho (4 direções).
+4. **Postes típicos do Brasil** (com transformador, fios e a lâmpada de rua) e os insetos como sprites (hoje são pontinhos por código).
+5. **Retrato de aniversário:** melhorar o rosto da criança.
+6. **Soneca da vó deitada/dormindo no sofá**, mãe mexendo a panela e vó vendo novela (hoje usam a pose sentada e a de costas).
+7. **Roupas no varal sendo recolhidas** (animação da criança tirando as roupas) e **vizinha entrando em casa** (andando).
+8. **Cenários novos:** campinho de terra com terreno baldio, locadora de DVD (interior), ponto de ônibus e praça com banco e orelhão.
