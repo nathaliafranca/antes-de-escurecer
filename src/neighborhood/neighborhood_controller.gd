@@ -212,13 +212,11 @@ func _populate() -> void:
 	_kids_talk = _add_talk(&"amigos", Vector2(48, 152), Vector2(44, 18), "Falar com os amigos", PackedStringArray())
 	_kids_talk.monitorable = false
 
+## Bia (esquerda) e Dudu (direita): a arte própria da turma (PR #66), não mais o visual do jogador.
+const KID_SHEETS := ["res://assets/sprites/npcs/turma/npc_bia_idle.png", "res://assets/sprites/npcs/turma/npc_dudu_idle.png"]
+
 func _kid_texture(index: int) -> Texture2D:
-	var appearance: PlayerAppearance = load("res://data/character/player_default.tres")
-	var skins := [PackedColorArray([Color("FFCCA0"), Color("EFA979"), Color("D98C61"), Color("98563B")]),
-			PackedColorArray([Color("D98C61"), Color("98563B"), Color("754035"), Color("542F30")])]
-	var hairs := [PackedColorArray([Color("E8C170"), Color("C99A4B"), Color("98563B"), Color("754035")]),
-			PackedColorArray([Color("542F30"), Color("38212B"), Color("2A1F3A"), Color("20334B")])]
-	return KidSprites.idle_sheet(appearance, skins[index % 2], hairs[index % 2])
+	return load(KID_SHEETS[index % KID_SHEETS.size()]) as Texture2D
 
 func _add_talk(key: StringName, center: Vector2, size: Vector2, prompt: String, lines: PackedStringArray) -> Interactable:
 	var node: Interactable = Street.INTERACTABLE_SCENE.instantiate()
@@ -373,14 +371,22 @@ func _on_interaction(id: StringName) -> void:
 			_vendor.counter_title = ""
 			_vendor.open()
 		&"amigos":
-			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\""]))
-			await EventBus.dialog_finished
+			await _invite_to_play()
 			(_street.get_node("MinigameScreen") as MinigameScreen).open()
 		_:
 			if String(id).begins_with("galinha_"):
 				_chicken_react(int(String(id).substr(8)))
 
 var _neighbor_turn := 0
+
+## Bia e Dudu chamam para brincar (cada um com o seu retrato).
+func _invite_to_play() -> void:
+	var bia: Array[String] = ["\"Ô de casa! Bora brincar antes de escurecer?\"", "\"Duvido você ganhar de mim na amarelinha!\""]
+	var dudu: Array[String] = ["\"Eu trouxe a bola! Bora pro campinho?\""]
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(bia, &"bia", &"alegre"))
+	await EventBus.dialog_finished
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(dudu, &"dudu", &"alegre"))
+	await EventBus.dialog_finished
 
 func _neighbor_talk() -> void:
 	var lines: Array[String] = []
