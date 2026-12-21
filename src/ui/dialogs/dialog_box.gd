@@ -48,6 +48,10 @@ const ARROW_BLINK_SECONDS := 0.4
 var panel: NinePatchRect
 var portrait_frame: TextureRect
 var portrait: TextureRect
+## A reação (fx_reacoes) no canto do retrato: carinho, sono, música ou alegria.
+var reaction_icon: TextureRect
+const REACTIONS := [&"carinho", &"sono", &"musica", &"alegria"]
+const TEX_REACTIONS: Texture2D = preload("res://assets/fx/rotinas/fx_reacoes.png")
 var name_label: Label
 var tag_bar: ColorRect
 var tag_label: Label
@@ -168,6 +172,12 @@ func _apply_layout(with_portrait: bool, info: Dictionary, mood: StringName = &"n
 		node.visible = with_portrait
 	var text_pos := TEXT_POS_PORTRAIT if with_portrait else TEXT_POS_NOTICE
 	label.position = text_pos
+	reaction_icon.visible = with_portrait and _items[_line].reaction in REACTIONS
+	if reaction_icon.visible:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = TEX_REACTIONS
+		atlas.region = Rect2(REACTIONS.find(_items[_line].reaction) * 16, 0, 16, 16)
+		reaction_icon.texture = atlas
 	if with_portrait:
 		portrait.texture = DialogSpeakers.portrait(current_speaker, mood)
 		name_label.text = info.get("name", "")
@@ -198,6 +208,8 @@ func _build() -> void:
 	add_child(panel)
 	portrait_frame = _make_texture("PortraitFrame", TEX_FRAME, FRAME_POS)
 	portrait = _make_texture("Portrait", null, PORTRAIT_POS)
+	reaction_icon = _make_texture("Reaction", null, PORTRAIT_POS + Vector2(34, -4))
+	reaction_icon.visible = false
 	name_label = _make_label("Name", NAME_SIZE, COLOR_NAME, NAME_POS)
 	tag_bar = ColorRect.new()
 	tag_bar.name = "TagBar"

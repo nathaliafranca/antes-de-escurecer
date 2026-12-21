@@ -50,7 +50,7 @@ func talk(id: StringName, force: bool = false) -> void:
 		_counters[id] = n + 1
 		# entre aspas = fala do personagem (com retrato); o resto é narração
 		EventBus.dialog_requested.emit(DialogLine.speech_lines(pools[n % pools.size()],
-				InteriorTexts.speaker(area, key)))
+				InteriorTexts.speaker(area, key), &"normal", RoutineController.reaction_for(key, int(GameClock.model.minutes))))
 
 ## A vó trata o dedão: dor, antisséptico (mertiolate), curativo e dedão novo, uma fala por quadro.
 func _treat_toe() -> void:
