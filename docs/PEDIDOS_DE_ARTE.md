@@ -79,3 +79,7 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 ## Corrida até o poste (minigame 3)
 1. **O amigo** como personagem jogável da corrida (correndo, de lado), diferente da criança; hoje é a criança com uma cor avermelhada.
 2. **Poste de chegada** com fita ou faixa, e a criança tropeçando (queda curta).
+
+## Equilíbrio no meio-fio (minigame 4)
+1. **Criança de braços abertos** equilibrando (parada e balançando para os dois lados) e **caindo** (queda curta); hoje a imagem é a criança normal inclinada por código.
+2. **Meio-fio** em perspectiva e um **vento visível** (folhas e papéis voando).

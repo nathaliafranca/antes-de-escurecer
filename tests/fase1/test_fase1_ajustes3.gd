@@ -24,6 +24,7 @@ func _make() -> void:
 	manager.fade_seconds = 0.0
 	menu = street.get_node("ChoiceMenu")
 	GameState.summons_schedule.clear()
+	GameState.rain_start_minute = -1      # a rua recomeça o jogo e sorteia chuva de novo
 	await wait_physics_frames(4)
 
 func _wait_until(cond: Callable, max_frames: int = 300) -> void:
