@@ -20,6 +20,12 @@ const LIST: Array[StringName] = [&"acucar", &"cafe", &"margarina"]
 var selected: Array[StringName] = []
 var bala := false
 
+## Preços fora do balcão que usam o mesmo cadastro (picolé do sorveteiro: R$ 0,50 é proposta).
+const EXTRA_PRICES := {&"picole": 50}
+
+static func price_of(id: StringName) -> int:
+	return EXTRA_PRICES[id] if EXTRA_PRICES.has(id) else price(id)
+
 static func price(id: StringName) -> int:
 	return int(PRODUCTS[id]["price"])
 

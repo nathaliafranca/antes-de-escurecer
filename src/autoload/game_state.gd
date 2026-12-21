@@ -12,6 +12,8 @@ var day := 1
 var chore: ChoreQuest
 ## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
 var phone: PhoneCards
+## Locais já coletados no mapa (moedas), uma vez por save.
+var collectibles: Collectibles
 ## Energia da criança (separada da paciência da mãe).
 var energy: EnergyModel
 ## A primeira manhã (quarto, rosto, café, pedido para brincar).
@@ -50,6 +52,8 @@ func _ready() -> void:
 	energy.walk_drain = BALANCE.energy_walk_drain
 	energy.empty_speed = BALANCE.energy_empty_speed
 	EventBus.player_walked.connect(energy.drain_walk)
+	collectibles = Collectibles.new()
+	collectibles.changed.connect(save_progress)
 	phone = PhoneCards.new()
 	phone.changed.connect(save_progress)
 	morning = MorningState.new()
@@ -80,6 +84,7 @@ func start_new_game() -> void:
 	shopping.reset()
 	house.reset()
 	phone.reset()
+	collectibles.reset()
 	notebook_events.clear()
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
@@ -179,7 +184,8 @@ func export_progress() -> Dictionary:
 	return {"phone": phone.to_dict(), "notebook": events, "morning": morning.to_dict(),
 			"chore": String(chore.state), "inventory": items,
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
-			"beans": house.beans_discovered, "energy": energy.value}
+			"beans": house.beans_discovered, "energy": energy.value,
+			"collected": collectibles.to_array()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -202,6 +208,7 @@ func import_progress(data: Dictionary) -> void:
 	house.beans_discovered = bool(data.get("beans", false))
 	energy.value = clampf(float(data.get("energy", energy.max_value)), 0.0, energy.max_value)
 	energy.changed.emit()
+	collectibles.from_array(data.get("collected", []))
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):

@@ -38,6 +38,7 @@ var _busy := false
 var _sitting := false
 var _inside := false
 var _clock := 0.0
+var _next_water := 0.0
 var _water_until := 0.0
 var _gust_until := 0.0
 var _next_gust := 6.0
@@ -194,6 +195,9 @@ func _on_interaction(id: StringName) -> void:
 		&"casa:ventilador": _fan_interact()
 		&"casa:sofa": _sofa()
 		&"casa:filtro_barro":
+			if _clock >= _next_water:           # beber água devolve energia (com espera, para não virar truque)
+				GameState.energy.recover(BALANCE.energy_water)
+				_next_water = _clock + BALANCE.energy_water_cooldown_seconds
 			_water_until = _clock + WATER_SECONDS
 			EventBus.sfx_requested.emit(&"sfx_agua_filtro")
 			_refresh()
