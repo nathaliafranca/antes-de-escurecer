@@ -75,3 +75,7 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 ## Amarelinha (minigame 2)
 1. **Casas desenhadas no chão** (giz) com números 1 a 8, estado normal, feita e errada.
 2. **Criança pulando num pé só** (pulo e aterrissagem) e **pedrinha** (ícone pequeno).
+
+## Corrida até o poste (minigame 3)
+1. **O amigo** como personagem jogável da corrida (correndo, de lado), diferente da criança; hoje é a criança com uma cor avermelhada.
+2. **Poste de chegada** com fita ou faixa, e a criança tropeçando (queda curta).

@@ -28,6 +28,7 @@ const MIN_ENERGY := 10.0
 var model := MinigameModel.new()
 var chinelo := ChineloGame.new()
 var hop := HopscotchGame.new()
+var race := RaceGame.new()
 var _flash := 0.0     # piscada de erro/acerto da amarelinha
 var _flash_ok := true
 ## Qual brincadeira está em jogo (0 = gol de chinelo, que tem regra própria).
@@ -54,6 +55,7 @@ func _ready() -> void:
 	model.finished.connect(_on_finished)
 	chinelo.finished.connect(_on_chinelo_finished)
 	hop.finished.connect(_on_hop_finished)
+	race.finished.connect(_on_race_finished)
 	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
@@ -80,6 +82,7 @@ func close() -> void:
 	model.running = false
 	chinelo.phase = &"idle"
 	hop.running = false
+	race.phase = &"idle"
 	EventBus.modal_closed.emit(MODAL)
 	closed.emit()
 
@@ -96,6 +99,8 @@ func play(index: int) -> void:
 		chinelo.start()
 	elif index == 1:
 		hop.start()
+	elif index == 2:
+		race.start()
 	else:
 		model.start(index)
 	mode = &"play"
@@ -110,6 +115,11 @@ func _on_chinelo_finished(ok: bool) -> void:
 	if chinelo.hurt:
 		GameState.condition.hurt_toe()
 	_finish(0, ok)
+
+func _on_race_finished(ok: bool) -> void:
+	new_record = GameState.records.submit(2, race.points, race.stars)
+	GameState.save_progress()
+	_finish(2, ok)
 
 func _on_hop_result(ok: bool) -> void:
 	_flash = 0.35
@@ -138,6 +148,8 @@ func _process(delta: float) -> void:
 			chinelo.tick(delta)
 		elif current == 1:
 			hop.tick(delta)
+		elif current == 2:
+			race.tick(delta)
 		else:
 			model.tick(delta)
 		_canvas.queue_redraw()
@@ -167,7 +179,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				model.running = false
 				chinelo.phase = &"idle"
 				hop.running = false
+				race.phase = &"idle"
 				mode = &"hub"
+			elif current == 2:
+				if left or right or confirm:
+					race.press(0 if left else (1 if right else -1))
 			elif current == 1:
 				if left or right or event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
 					hop.move(-1 if left else (1 if right else (-HopscotchGame.COLUMNS if event.is_action_pressed("move_up") else HopscotchGame.COLUMNS)))
@@ -212,9 +228,9 @@ func _panel(r: Rect2) -> void:
 	_canvas.draw_rect(r, Color("38212B"), false, 1.0)
 	_canvas.draw_rect(r.grow(-2), Color("F6B94F"), false, 1.0)
 
-func _draw_kid(x: float, y: float, row: int = 3, scale: int = 2) -> void:
+func _draw_kid(x: float, y: float, row: int = 3, scale: int = 2, tint: Color = Color.WHITE) -> void:
 	var frame := int(Time.get_ticks_msec() / 160) % 4
-	_canvas.draw_texture_rect_region(_kid, Rect2(x - 12 * scale, y - 32 * scale, 24 * scale, 32 * scale), Rect2(frame * 24, row * 32, 24, 32))
+	_canvas.draw_texture_rect_region(_kid, Rect2(x - 12 * scale, y - 32 * scale, 24 * scale, 32 * scale), Rect2(frame * 24, row * 32, 24, 32), tint)
 
 func _draw_screen() -> void:
 	if mode == &"hub":
@@ -226,7 +242,7 @@ func _draw_screen() -> void:
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i] + ("  ✓" if done else ""), Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
-		for gi in [0, 1]:
+		for gi in [0, 1, 2]:
 			if GameState.records.has(gi):
 				_stars(Vector2(372, 68 + gi * 16), GameState.records.best_stars(gi))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -239,6 +255,9 @@ func _draw_screen() -> void:
 		return
 	if current == 1:
 		_draw_hopscotch()
+		return
+	if current == 2:
+		_draw_race()
 		return
 	_draw_game()
 	_text(model.message, Vector2(0, 236), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -389,6 +408,38 @@ func _result_panel(title: String, line: String, star_count: int, extra: String) 
 	_stars(Vector2(226, 186), star_count)
 	_text(extra, Vector2(0, 192), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_text("[E] Outra vez   [Esc] Voltar", Vector2(0, 205), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _draw_race() -> void:
+	var r := race
+	_text("Você %d x %d Amigo" % [r.wins, r.losses], Vector2(24, 56), Color("FFDA7B"), 12)
+	_text("Recorde %d" % GameState.records.best_score(2), Vector2(0, 56), Color("97DDD1"), 12, 400.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stars(Vector2(418, 62), GameState.records.best_stars(2))
+	# a pista: o amigo em cima, a criança embaixo, o poste na chegada
+	_canvas.draw_rect(Rect2(30, 128, 390, 2), Color("38212B"))
+	_canvas.draw_rect(Rect2(30, 196, 390, 2), Color("38212B"))
+	_canvas.draw_rect(Rect2(30, 244, 390, 2), Color("38212B"))
+	_canvas.draw_rect(Rect2(414, 90, 6, 156), Color("38212B"))
+	_canvas.draw_rect(Rect2(415, 91, 4, 154), Color("B4AAAB"))
+	var x0 := 40.0
+	var x1 := 396.0
+	_draw_kid(x0 + (x1 - x0) * r.rival_progress(), 190, 2, 1, Color(1.0, 0.82, 0.82))
+	var hop_y := 0.0 if r.stun <= 0.0 else -6.0
+	_draw_kid(x0 + (x1 - x0) * r.player_progress(), 240 + hop_y, 2, 1)
+	# a barra de passos e a contagem
+	_canvas.draw_rect(Rect2(91, 78, 298, 8), Color("20334B"))
+	_canvas.draw_rect(Rect2(92, 79, 296 * r.player_progress(), 6), Color("89A34D"))
+	if r.phase == &"ready":
+		var n := r.countdown()
+		_text(str(n) if n > 0 else "JÁ!", Vector2(0, 100), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	elif r.phase == &"run" and r.run_time < 0.6:
+		_text("JÁ!", Vector2(0, 100), Color("89A34D"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	if mode == &"result":
+		var line := "%d pontos   %d x %d" % [r.points, r.wins, r.losses]
+		_result_panel("Ganhou a disputa!" if r.wins >= RaceGame.WINS_NEEDED else "O amigo levou", line, r.stars,
+				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(2))
+		return
+	_text(r.message, Vector2(0, 218), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[← →] alternar os pés (ou [E])   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_game() -> void:
 	var g := model.game
