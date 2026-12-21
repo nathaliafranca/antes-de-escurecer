@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -21,6 +21,9 @@
 [ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="14"]
 [ext_resource type="Script" path="res://src/ui/shop/shopping_list_view.gd" id="15"]
 [ext_resource type="Script" path="res://src/quests/shopping_controller.gd" id="16"]
+[ext_resource type="Script" path="res://src/ui/house/choice_menu.gd" id="17"]
+[ext_resource type="Script" path="res://src/ui/house/inspect_view.gd" id="18"]
+[ext_resource type="Script" path="res://src/quests/house_controller.gd" id="19"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -70,3 +73,12 @@ script = ExtResource("15")
 
 [node name="ShoppingController" type="Node" parent="."]
 script = ExtResource("16")
+
+[node name="ChoiceMenu" type="CanvasLayer" parent="."]
+script = ExtResource("17")
+
+[node name="InspectView" type="CanvasLayer" parent="."]
+script = ExtResource("18")
+
+[node name="HouseController" type="Node" parent="."]
+script = ExtResource("19")

@@ -1,0 +1,21 @@
+{
+  "canvas": [
+    168,
+    48
+  ],
+  "origin": "bottom_center",
+  "frame": [
+    56,
+    48
+  ],
+  "frames": 3,
+  "anchor": [
+    14,
+    48
+  ],
+  "states": [
+    "fechada",
+    "geladeira",
+    "congelador"
+  ]
+}
