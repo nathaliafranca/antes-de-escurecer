@@ -46,6 +46,7 @@ func _ready() -> void:
 	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
 	GameState.shopping.state_changed.connect(func(_s): _update_quest())
 	GameState.morning.changed.connect(_update_quest)
+	GameState.garden.changed.connect(_update_quest)
 	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
 	GameState.inventory.changed.connect(_update_prompt)
 	GameState.chinelo.state_changed.connect(func(_s): _update_prompt())
@@ -114,7 +115,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Mostra a missão em foco (título + próximo passo). As outras ficam resumidas embaixo; sem missão
 ## ativa o cartão some. Missões cumpridas saem da lista sozinhas (o estado muda, a lista muda).
 func _update_quest() -> void:
-	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping, GameState.morning)
+	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping, GameState.morning, GameState.garden)
 	quest_label.visible = not objectives.is_empty()
 	if mission_card != null:
 		mission_card.visible = quest_label.visible
@@ -205,7 +206,8 @@ func _on_mother_called(reason: StringName) -> void:
 
 func _on_summons_started(_window: float) -> void:
 	summons_label.visible = true
-	_show_banner("Mãe: \"Vem cá um minutinho!\"")
+	var reason: String = GameState.summons_reason.get("text", "Vem cá um minutinho!")
+	_show_banner("Mãe: \"%s\"" % reason)
 
 func _on_summons_ended(obeyed: bool) -> void:
 	summons_label.visible = false

@@ -27,4 +27,4 @@ func test_estado_do_chinelo():
 
 func test_motivo_casa_tem_fala_propria():
 	var s := DaySummary.build(&"home", 1, 0.5, {}, ChineloQuest.IDLE)
-	assert_string_contains(s.lines[0], "segurou em casa")
+	assert_string_contains(s.lines[0], "quando a mãe chamou")

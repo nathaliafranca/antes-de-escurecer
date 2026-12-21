@@ -199,7 +199,7 @@ func test_os_objetos_com_texto_os_dois_personagens_e_os_dois_novos_tem_interacao
 	ids.sort()
 	assert_eq(ids, ["casa:avo", "casa:cadeira_cafe", "casa:filtro_barro", "casa:fogao", "casa:geladeira", "casa:mae",
 			"casa:mesa_cafe", "casa:pia", "casa:porta_quarto", "casa:radio_relogio", "casa:sofa", "casa:telefone",
-			"casa:tv", "casa:ventilador"])
+			"casa:tv", "casa:vaso", "casa:ventilador"])
 	for c in manager.interior.objects.get_children():
 		assert_eq(c.data.visual_rect.size, Vector2.ZERO, "sem retângulo provisório")
 
@@ -270,17 +270,13 @@ func test_radio_relogio_diz_a_hora_do_jogo():
 	await _press_interact()
 	assert_string_contains(_box().text_flat, ClockModel.format_minutes(GameClock.model.whole_minutes()))
 
-func test_filtro_de_barro_da_agua_sem_sortear_a_trava_de_novo():
-	GameClock.tick(370.0)                                    # ~17:41: depois do horário da água
+func test_filtro_de_barro_da_agua_sem_encerrar_o_dia():
 	await _enter_house()
-	var after_entry := rolls
-	assert_eq(after_entry, 1, "a água é sorteada uma única vez, ao entrar")
 	await _close_dialog()
 	await _stand_at(_object("filtro_barro").position)
 	await _press_interact()
 	assert_string_contains(_box().text_flat, "filtro de barro")
 	await _close_dialog()
-	assert_eq(rolls, after_entry, "beber no filtro não sorteia de novo")
 	assert_false(GameClock.day_over)
 
 func test_avo_conversa_gira_as_falas_e_vira_para_o_jogador():
@@ -332,7 +328,6 @@ func test_logica_da_mae_roda_uma_vez_por_entrada():
 	await _stand_at(_object("mae").position + Vector2(-24, 8))
 	await _press_interact()
 	await _close_dialog()
-	assert_eq(rolls, 0, "antes das 17:30 nem sorteia")
 	manager.return_to_street()
 	await _wait_until(func(): return manager.current == &"rua" and not manager.busy)
 	await _enter_house()    # nova entrada = nova rodada
@@ -352,11 +347,10 @@ func test_dialogo_dentro_de_casa_pausa_o_relogio_e_prende_o_jogador():
 
 # --- fim de dia dentro de casa ---
 
-func test_mae_segura_em_casa_o_dia_acaba_dentro_e_o_novo_dia_comeca_na_rua():
-	GameClock.tick(370.0)
-	mother.roll_provider = func() -> float: return 0.0     # azar: a mãe segura
+func test_chamado_das_18h_o_dia_acaba_dentro_e_o_novo_dia_comeca_na_rua():
+	GameState.evening_called = true
 	await _enter_house()
-	assert_string_contains(_box().text_flat, "beber água")
+	assert_string_contains(_box().text_flat, "jantar")
 	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
 	await _close_dialog()
 	await wait_physics_frames(2)

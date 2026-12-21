@@ -79,11 +79,13 @@ func refresh() -> void:
 		_sprite.texture = _held.sheet
 		var column: int = visual.animator.frame if visual.is_walking() else 0
 		_sprite.frame = row * 4 + column
-	var item := _held if _held != null else CarryRegistry.find(ChoreQuest.BAG)
+	var item := _held if _held != null and _held.arm_sheet != null else CarryRegistry.find(ChoreQuest.BAG)
 	_arm.visible = _arm_frame >= 0 and item != null and item.arm_sheet != null and not visual.clip_active
 	if _arm.visible:
 		_arm.texture = _skin_baked(item.arm_sheet)
-		_arm.frame = row * 4 + _arm_frame
+		var one_row := item.arm_sheet.get_height() <= FRAME.y          # ex.: regador vertendo (uma linha só)
+		_arm.vframes = 1 if one_row else 4
+		_arm.frame = _arm_frame if one_row else row * 4 + _arm_frame
 	# atrás do corpo = antes do Visual na árvore (de costas); o braço sempre fica na frente
 	var behind := _held != null and _held.is_behind(visual.facing()) and not _arm.visible
 	var in_front := get_index() > visual.get_index()

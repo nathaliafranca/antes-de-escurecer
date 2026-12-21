@@ -36,14 +36,6 @@ extends Resource
 @export var summons_obeyed_reward: float = 10.0
 @export var summons_ignored_penalty: float = 15.0
 
-@export_group("Água no fim da tarde")
-## A partir deste horário (minutos desde 00:00; 1050 = 17:30), entrar em casa pode trancar o jogador.
-@export var water_from_minutes: int = 1050
-## Chance mínima de a mãe segurar em casa (com paciência cheia).
-@export var lockout_base_chance: float = 0.15
-## Quanto a chance sobe quando a paciência está baixa (chance = base + (1 - paciência) * fator).
-@export var lockout_patience_factor: float = 0.5
-
 @export_group("Inventário")
 ## 12 espaços (a mochila é o inventário único; era 6, depois 8): a missão das compras carrega lista, sacola, troco e bala junto com o resto. PROVISÓRIO.
 @export var inventory_capacity: int = 12

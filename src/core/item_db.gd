@@ -22,6 +22,8 @@ const ALL: Array[ItemData] = [
 	preload("res://data/items/gude.tres"),
 	preload("res://data/items/pedra.tres"),
 	preload("res://data/items/manga.tres"),
+	preload("res://data/items/regador_vo.tres"),
+	preload("res://data/items/lanche.tres"),
 	preload("res://data/items/troco_50.tres"),
 	preload("res://data/items/troco_10.tres"),
 	preload("res://data/items/sacola_compras.tres"),

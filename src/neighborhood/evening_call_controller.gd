@@ -37,6 +37,7 @@ func _ready() -> void:
 	EventBus.area_entered.connect(_on_area_entered)
 	EventBus.day_started.connect(func(_d): _reset())
 	EventBus.interaction_performed.connect(_on_interaction)
+	EventBus.mother_call_reason.connect(func(_id, text): if _outside and bubble != null: bubble.say(text, 4.0))
 	_populate.call_deferred()
 
 func _apply_config() -> void:
@@ -88,6 +89,7 @@ func _on_area_entered(area_id: StringName) -> void:
 
 func _on_time(minutes: int) -> void:
 	for text in schedule.due_messages(minutes):
+		GameState.evening_called = true       # a partir do primeiro chamado, voltar para casa encerra o dia
 		if _outside:
 			_call_out(text)
 	_check_gate(minutes)

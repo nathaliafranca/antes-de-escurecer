@@ -9,7 +9,7 @@ static func build(reason: StringName, day: int, patience_ratio: float,
 	if reason == &"patience":
 		lines.append("A mãe perdeu a paciência: \"Entra agora!\"")
 	elif reason == &"home":
-		lines.append("A mãe te segurou em casa: \"Chega por hoje, já bebeu água!\"")
+		lines.append("Você voltou quando a mãe chamou: \"Hora do jantar, meu bem!\"")
 	else:
 		lines.append("Escureceu e a mãe chamou: \"Entra, já deu a hora!\"")
 	lines.append("")

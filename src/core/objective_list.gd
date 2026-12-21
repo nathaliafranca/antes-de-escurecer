@@ -4,7 +4,7 @@ extends RefCounted
 ## Quando uma missão é concluída ela sai da lista; o que mudar no estado muda aqui na hora.
 
 ## Retorna uma lista de {id, title, step}.
-static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventory, shopping: ShoppingMission = null, morning: MorningState = null) -> Array[Dictionary]:
+static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventory, shopping: ShoppingMission = null, morning: MorningState = null, garden: GardenMission = null) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if chinelo.state == ChineloQuest.BROKEN:
 		out.append({"id": &"chinelo", "priority": 4, "title": "Chinelo arrebentado!",
@@ -22,6 +22,13 @@ static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventor
 		elif morning.stage == MorningState.ATE:
 			step = "Pedir pra brincar"
 		out.append({"id": &"manha", "priority": 0, "title": "Primeira manhã", "step": step})
+	if garden != null and garden.is_active():
+		var garden_step := "Falar com a vó sobre a plantinha"
+		if garden.stage == GardenMission.HAS_CAN:
+			garden_step = "Encher o regador na pia"
+		elif garden.stage == GardenMission.FILLED:
+			garden_step = "Regar o vaso da sala"
+		out.append({"id": &"plantinha", "priority": 1, "title": "A plantinha da vó", "step": garden_step})
 	if shopping != null:
 		match shopping.state:
 			ShoppingMission.ASKED:
