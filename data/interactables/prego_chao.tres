@@ -8,6 +8,6 @@ map_symbol = "1"
 id = &"prego_chao"
 prompt = "Pegar o prego"
 lines = PackedStringArray("Você achou um prego enferrujado no meio do mato.")
-visual_rect = Rect2(-4, -2, 8, 4)
+visual_rect = Rect2(0, 0, 0, 0)
 color = Color(0.75, 0.75, 0.8, 1)
 give_item = &"prego"

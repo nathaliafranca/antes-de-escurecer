@@ -54,7 +54,7 @@ func _enter_house() -> void:
 	if GameState.summons.answer():
 		GameState.patience.change(BALANCE.summons_obeyed_reward, &"obedeceu")
 		EventBus.summons_ended.emit(true)
-		lines.append("Demorou, hein? Mas veio quando eu chamei.")
+		lines.append("\"Demorou, hein? Mas veio quando eu chamei.\"")
 	# 2) No fim da tarde, entrar é beber água, e a mãe pode não deixar sair.
 	var chance := HomeEntry.lockout_chance(GameClock.model.whole_minutes(), GameState.patience.ratio(), BALANCE)
 	if chance > 0.0:
@@ -87,9 +87,9 @@ func _chore_lines() -> Array[String]:
 
 func _trash_can() -> void:
 	if GameState.chore.throw_bag(GameState.inventory):
-		_say(["Pof! O saco de lixo foi pro lugar certo.", "Agora é só contar pra mãe."])
+		_narrate(["Pof! O saco de lixo foi pro lugar certo.", "Agora é só contar pra mãe."])
 	else:
-		_say(["A lixeira da rua. Cheiro de lixo de domingo."])
+		_narrate(["A lixeira da rua. Cheiro de lixo de domingo."])
 
 ## O dia só acaba (por "mãe segurou em casa") depois que o jogador lê a fala.
 func _on_dialog_finished() -> void:
@@ -98,5 +98,10 @@ func _on_dialog_finished() -> void:
 		_pending_end = &""
 		GameClock.end_day(reason)
 
+## A mãe fala: o que está entre aspas vira fala dela (com retrato); o resto é narração.
 func _say(lines: Array[String]) -> void:
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"mae"))
+
+## Mensagem sem personagem (sem retrato).
+func _narrate(lines: Array[String]) -> void:
 	EventBus.dialog_requested.emit(PackedStringArray(lines))

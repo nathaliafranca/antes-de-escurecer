@@ -29,7 +29,6 @@ func _on_interaction(id: StringName) -> void:
 			return
 		var n: int = _counters.get(id, 0)
 		_counters[id] = n + 1
-		var lines := PackedStringArray()
-		for line in pools[n % pools.size()]:
-			lines.append(str(line))
-		EventBus.dialog_requested.emit(lines)
+		# entre aspas = fala do personagem (com retrato); o resto é narração
+		EventBus.dialog_requested.emit(DialogLine.speech_lines(pools[n % pools.size()],
+				InteriorTexts.speaker(area, key)))

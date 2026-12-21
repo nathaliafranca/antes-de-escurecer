@@ -256,7 +256,7 @@ func test_objeto_mostra_o_prompt_e_conta_a_fala_provisoria():
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Ver a TV")
 	await _press_interact()
 	assert_true(_box().visible)
-	assert_string_contains(_box().label.text, "chuvisco")
+	assert_string_contains(_box().text_flat, "chuvisco")
 
 func test_radio_relogio_diz_a_hora_do_jogo():
 	await _enter_house()
@@ -264,7 +264,7 @@ func test_radio_relogio_diz_a_hora_do_jogo():
 	var radio := _object("radio_relogio")
 	await _stand_at(radio.position)
 	await _press_interact()
-	assert_string_contains(_box().label.text, ClockModel.format_minutes(GameClock.model.whole_minutes()))
+	assert_string_contains(_box().text_flat, ClockModel.format_minutes(GameClock.model.whole_minutes()))
 
 func test_filtro_de_barro_da_agua_sem_sortear_a_trava_de_novo():
 	GameClock.tick(370.0)                                    # ~17:41: depois do horário da água
@@ -274,7 +274,7 @@ func test_filtro_de_barro_da_agua_sem_sortear_a_trava_de_novo():
 	await _close_dialog()
 	await _stand_at(_object("filtro_barro").position)
 	await _press_interact()
-	assert_string_contains(_box().label.text, "filtro de barro")
+	assert_string_contains(_box().text_flat, "filtro de barro")
 	await _close_dialog()
 	assert_eq(rolls, after_entry, "beber no filtro não sorteia de novo")
 	assert_false(GameClock.day_over)
@@ -289,24 +289,24 @@ func test_avo_conversa_gira_as_falas_e_vira_para_o_jogador():
 	assert_eq(_target(), obj)
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com a avó")
 	await _press_interact()
-	var first: String = _box().label.text
+	var first: String = _box().text_flat
 	assert_ne(first, "")
 	assert_eq(avo.current_row(), SpriteDirection.RIGHT, "virou para quem falou")
 	await _close_dialog()
 	assert_eq(avo.current_row(), SpriteDirection.DOWN, "volta a olhar para baixo")
 	await _press_interact()
-	assert_ne(_box().label.text, first, "a segunda conversa usa a próxima fala")
+	assert_ne(_box().text_flat, first, "a segunda conversa usa a próxima fala")
 
 func test_mae_pede_o_lixo_ao_entrar_e_lembra_na_conversa():
 	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.ASKED)
-	assert_string_contains(_box().label.text, "lixo")
+	assert_string_contains(_box().text_flat, "lixo")
 	await _close_dialog()
 	var mae := _object("mae")
 	await _stand_at(mae.position + Vector2(-24, 8))
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com a mãe")
 	await _press_interact()
-	assert_string_contains(_box().label.text, "Já levou o lixo")
+	assert_string_contains(_box().text_flat, "Já levou o lixo")
 	assert_eq(GameState.chore.state, ChoreQuest.ASKED, "conversar não muda a tarefa")
 
 func test_mae_reconhece_o_lixo_na_conversa_sem_precisar_sair_e_entrar():
@@ -332,7 +332,7 @@ func test_logica_da_mae_roda_uma_vez_por_entrada():
 	manager.return_to_street()
 	await _wait_until(func(): return manager.current == &"rua" and not manager.busy)
 	await _enter_house()    # nova entrada = nova rodada
-	assert_string_contains(_box().label.text, "lixo")
+	assert_string_contains(_box().text_flat, "lixo")
 
 func test_dialogo_dentro_de_casa_pausa_o_relogio_e_prende_o_jogador():
 	await _enter_house()
@@ -352,7 +352,7 @@ func test_mae_segura_em_casa_o_dia_acaba_dentro_e_o_novo_dia_comeca_na_rua():
 	GameClock.tick(370.0)
 	mother.roll_provider = func() -> float: return 0.0     # azar: a mãe segura
 	await _enter_house()
-	assert_string_contains(_box().label.text, "beber água")
+	assert_string_contains(_box().text_flat, "beber água")
 	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
 	await _close_dialog()
 	await wait_physics_frames(2)

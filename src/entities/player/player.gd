@@ -41,7 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _detector.interact():
 			get_viewport().set_input_as_handled()
 
-func _on_dialog_requested(_lines: PackedStringArray) -> void:
+func _on_dialog_requested(_lines) -> void:
 	_state_machine.transition_to(&"Interacting")
 
 func _on_dialog_finished() -> void:

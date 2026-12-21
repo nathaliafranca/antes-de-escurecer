@@ -1,0 +1,2326 @@
+{
+ "map": "rua_01",
+ "canvas": [
+  768,
+  384
+ ],
+ "spawn": [
+  168,
+  152
+ ],
+ "shadow_opacity": 0.35,
+ "player_shadow": "fx_shadow_s",
+ "shadow_textures": {
+  "fx_shadow_s": "res://assets/fx/fx_shadow_s.png",
+  "fx_shadow_m": "res://assets/fx/fx_shadow_m.png",
+  "fx_shadow_l": "res://assets/fx/fx_shadow_l.png"
+ },
+ "objects": [
+  {
+   "id": "bld_casa_familia_0",
+   "asset": "bld_casa_familia",
+   "texture": "res://assets/sprites/buildings/bld_casa_familia.png",
+   "layer": "entities",
+   "base": [
+    64,
+    144
+   ],
+   "canvas": [
+    160,
+    96
+   ],
+   "origin": "bottom_left",
+   "footprint": {
+    "x": 0,
+    "y": 64,
+    "w": 160,
+    "h": 32
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": "c",
+   "interaction_center": [
+    136,
+    152
+   ],
+   "hide_on_pickup": false,
+   "replace": "placeholder_predio",
+   "cell": null
+  },
+  {
+   "id": "bld_mercearia_0",
+   "asset": "bld_mercearia",
+   "texture": "res://assets/sprites/buildings/bld_mercearia.png",
+   "layer": "entities",
+   "base": [
+    304,
+    144
+   ],
+   "canvas": [
+    192,
+    96
+   ],
+   "origin": "bottom_left",
+   "footprint": {
+    "x": 0,
+    "y": 64,
+    "w": 192,
+    "h": 32
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": "m",
+   "interaction_center": [
+    392,
+    152
+   ],
+   "hide_on_pickup": false,
+   "replace": "placeholder_predio",
+   "cell": null
+  },
+  {
+   "id": "bld_casa_vizinho_0",
+   "asset": "bld_casa_vizinho",
+   "texture": "res://assets/sprites/buildings/bld_casa_vizinho.png",
+   "layer": "entities",
+   "base": [
+    576,
+    144
+   ],
+   "canvas": [
+    128,
+    96
+   ],
+   "origin": "bottom_left",
+   "footprint": {
+    "x": 0,
+    "y": 64,
+    "w": 128,
+    "h": 32
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": "v",
+   "interaction_center": [
+    632,
+    152
+   ],
+   "hide_on_pickup": false,
+   "replace": "placeholder_predio",
+   "cell": null
+  },
+  {
+   "id": "prop_caixa_agua_0",
+   "asset": "prop_caixa_agua",
+   "texture": "res://assets/sprites/props/rua/prop_caixa_agua.png",
+   "layer": "roof",
+   "base": [
+    190,
+    56
+   ],
+   "canvas": [
+    36,
+    28
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_antena_tv_0",
+   "asset": "prop_antena_tv",
+   "texture": "res://assets/sprites/props/rua/prop_antena_tv.png",
+   "layer": "roof",
+   "base": [
+    94,
+    58
+   ],
+   "canvas": [
+    34,
+    30
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_antena_tv_1",
+   "asset": "prop_antena_tv",
+   "texture": "res://assets/sprites/props/rua/prop_antena_tv.png",
+   "layer": "roof",
+   "base": [
+    667,
+    57
+   ],
+   "canvas": [
+    34,
+    30
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_orelhao_0",
+   "asset": "prop_orelhao",
+   "texture": "res://assets/sprites/props/rua/prop_orelhao.png",
+   "layer": "entities",
+   "base": [
+    264,
+    150
+   ],
+   "canvas": [
+    16,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 3,
+    "y": 26,
+    "w": 10,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_m",
+   "symbol": "o",
+   "interaction_center": [
+    264,
+    152
+   ],
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_cadeira_plastica_0",
+   "asset": "prop_cadeira_plastica",
+   "texture": "res://assets/sprites/props/rua/prop_cadeira_plastica.png",
+   "layer": "entities",
+   "base": [
+    88,
+    149
+   ],
+   "canvas": [
+    16,
+    22
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 2,
+    "y": 16,
+    "w": 12,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_m",
+   "symbol": "e",
+   "interaction_center": [
+    88,
+    152
+   ],
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_lixeira_0",
+   "asset": "prop_lixeira",
+   "texture": "res://assets/sprites/props/rua/prop_lixeira.png",
+   "layer": "entities",
+   "base": [
+    200,
+    239
+   ],
+   "canvas": [
+    20,
+    25
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 7,
+    "y": 20,
+    "w": 6,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_m",
+   "symbol": "l",
+   "interaction_center": [
+    200,
+    232
+   ],
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_prego_chao_0",
+   "asset": "prop_prego_chao",
+   "texture": "res://assets/sprites/props/rua/prop_prego_chao.png",
+   "layer": "entities",
+   "base": [
+    584,
+    320
+   ],
+   "canvas": [
+    16,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": "1",
+   "interaction_center": [
+    584,
+    312
+   ],
+   "hide_on_pickup": true,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_poste_concreto_0",
+   "asset": "prop_poste_concreto",
+   "texture": "res://assets/sprites/props/rua/prop_poste_concreto.png",
+   "layer": "entities",
+   "base": [
+    32,
+    132
+   ],
+   "canvas": [
+    28,
+    80
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 10,
+    "y": 74,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_poste_concreto_1",
+   "asset": "prop_poste_concreto",
+   "texture": "res://assets/sprites/props/rua/prop_poste_concreto.png",
+   "layer": "entities",
+   "base": [
+    240,
+    132
+   ],
+   "canvas": [
+    28,
+    80
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 10,
+    "y": 74,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_poste_concreto_2",
+   "asset": "prop_poste_concreto",
+   "texture": "res://assets/sprites/props/rua/prop_poste_concreto.png",
+   "layer": "entities",
+   "base": [
+    512,
+    132
+   ],
+   "canvas": [
+    28,
+    80
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 10,
+    "y": 74,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_poste_concreto_3",
+   "asset": "prop_poste_concreto",
+   "texture": "res://assets/sprites/props/rua/prop_poste_concreto.png",
+   "layer": "entities",
+   "base": [
+    720,
+    132
+   ],
+   "canvas": [
+    28,
+    80
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 10,
+    "y": 74,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_fios_208_0",
+   "asset": "prop_fios_208",
+   "texture": "res://assets/sprites/props/rua/prop_fios_208.png",
+   "layer": "overhead",
+   "base": [
+    136,
+    76
+   ],
+   "canvas": [
+    208,
+    22
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_fios_272_0",
+   "asset": "prop_fios_272",
+   "texture": "res://assets/sprites/props/rua/prop_fios_272.png",
+   "layer": "overhead",
+   "base": [
+    376,
+    76
+   ],
+   "canvas": [
+    272,
+    22
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_fios_208_1",
+   "asset": "prop_fios_208",
+   "texture": "res://assets/sprites/props/rua/prop_fios_208.png",
+   "layer": "overhead",
+   "base": [
+    616,
+    76
+   ],
+   "canvas": [
+    208,
+    22
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_pipa_sol_0",
+   "asset": "prop_pipa_sol",
+   "texture": "res://assets/sprites/props/rua/prop_pipa_sol.png",
+   "layer": "overhead",
+   "base": [
+    221,
+    86
+   ],
+   "canvas": [
+    32,
+    40
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_pipa_azul_0",
+   "asset": "prop_pipa_azul",
+   "texture": "res://assets/sprites/props/rua/prop_pipa_azul.png",
+   "layer": "overhead",
+   "base": [
+    536,
+    88
+   ],
+   "canvas": [
+    32,
+    40
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_0",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    24,
+    136
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_1",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    294,
+    139
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_2",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    530,
+    140
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_3",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    737,
+    143
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_4",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    337,
+    259
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_5",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    150,
+    290
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_6",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    665,
+    327
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_7",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    209,
+    347
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_8",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    302,
+    306
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_hibisco_9",
+   "asset": "veg_hibisco",
+   "texture": "res://assets/sprites/vegetation/veg_hibisco.png",
+   "layer": "entities",
+   "base": [
+    47,
+    340
+   ],
+   "canvas": [
+    32,
+    24
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 9,
+    "y": 19,
+    "w": 14,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_0",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    55,
+    116
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_1",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    254,
+    107
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_2",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    277,
+    137
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_3",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    684,
+    127
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_4",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    734,
+    131
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_5",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    311,
+    245
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_6",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    152,
+    268
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_7",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    220,
+    292
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_8",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    466,
+    311
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_9",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    657,
+    284
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_10",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    409,
+    351
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_11",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    70,
+    35
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_12",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    445,
+    33
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_13",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    44,
+    352
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_14",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    473,
+    250
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_15",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    52,
+    266
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_margaridas_16",
+   "asset": "veg_margaridas",
+   "texture": "res://assets/sprites/vegetation/veg_margaridas.png",
+   "layer": "ground",
+   "base": [
+    566,
+    355
+   ],
+   "canvas": [
+    32,
+    12
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_muro_tijolo_0",
+   "asset": "prop_muro_tijolo",
+   "texture": "res://assets/sprites/props/rua/prop_muro_tijolo.png",
+   "layer": "entities",
+   "base": [
+    40,
+    111
+   ],
+   "canvas": [
+    48,
+    26
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 0,
+    "y": 21,
+    "w": 48,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_muro_tijolo_1",
+   "asset": "prop_muro_tijolo",
+   "texture": "res://assets/sprites/props/rua/prop_muro_tijolo.png",
+   "layer": "entities",
+   "base": [
+    266,
+    111
+   ],
+   "canvas": [
+    48,
+    26
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 0,
+    "y": 21,
+    "w": 48,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_muro_tijolo_2",
+   "asset": "prop_muro_tijolo",
+   "texture": "res://assets/sprites/props/rua/prop_muro_tijolo.png",
+   "layer": "entities",
+   "base": [
+    548,
+    111
+   ],
+   "canvas": [
+    48,
+    26
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 0,
+    "y": 21,
+    "w": 48,
+    "h": 5
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_varal_0",
+   "asset": "prop_varal",
+   "texture": "res://assets/sprites/props/rua/prop_varal.png",
+   "layer": "entities",
+   "base": [
+    380,
+    348
+   ],
+   "canvas": [
+    72,
+    34
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": [
+    [
+     345,
+     344,
+     3,
+     4
+    ],
+    [
+     412,
+     344,
+     3,
+     4
+    ]
+   ],
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_bola_rua_0",
+   "asset": "prop_bola_rua",
+   "texture": "res://assets/sprites/props/rua/prop_bola_rua.png",
+   "layer": "entities",
+   "base": [
+    284,
+    266
+   ],
+   "canvas": [
+    16,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_bicicleta_0",
+   "asset": "prop_bicicleta",
+   "texture": "res://assets/sprites/props/rua/prop_bicicleta.png",
+   "layer": "entities",
+   "base": [
+    551,
+    118
+   ],
+   "canvas": [
+    40,
+    28
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 3,
+    "y": 24,
+    "w": 34,
+    "h": 4
+   },
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_0",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    58,
+    83
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_1",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    263,
+    94
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_2",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    510,
+    34
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_3",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    597,
+    30
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_4",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    265,
+    40
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_5",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    544,
+    32
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_6",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    158,
+    39
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_7",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    230,
+    334
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_8",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    90,
+    306
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_9",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    431,
+    283
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_10",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    658,
+    256
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_11",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    594,
+    359
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_12",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    542,
+    334
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_13",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    503,
+    298
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_14",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    304,
+    343
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_15",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    64,
+    362
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_capim_16",
+   "asset": "veg_capim",
+   "texture": "res://assets/sprites/vegetation/veg_capim.png",
+   "layer": "ground",
+   "base": [
+    32,
+    47
+   ],
+   "canvas": [
+    32,
+    16
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_0",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    270,
+    280
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_1",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    307,
+    278
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_2",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    569,
+    334
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_3",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    613,
+    326
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_4",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    513,
+    267
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "prop_terra_batida_5",
+   "asset": "prop_terra_batida",
+   "texture": "res://assets/sprites/props/rua/prop_terra_batida.png",
+   "layer": "ground",
+   "base": [
+    419,
+    353
+   ],
+   "canvas": [
+    80,
+    32
+   ],
+   "origin": "bottom_center",
+   "footprint": null,
+   "overhead": null,
+   "supports": null,
+   "shadow": null,
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": null,
+   "cell": null
+  },
+  {
+   "id": "veg_goiabeira_0",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    312,
+    48
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    19,
+    2
+   ]
+  },
+  {
+   "id": "veg_goiabeira_1",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    520,
+    48
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    32,
+    2
+   ]
+  },
+  {
+   "id": "veg_goiabeira_2",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    56,
+    256
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "veg_goiabeira_3",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    392,
+    272
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    24,
+    16
+   ]
+  },
+  {
+   "id": "veg_goiabeira_4",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    104,
+    288
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    6,
+    17
+   ]
+  },
+  {
+   "id": "veg_arvore_grande_0",
+   "asset": "veg_arvore_grande",
+   "texture": "res://assets/sprites/vegetation/veg_arvore_grande.png",
+   "layer": "entities",
+   "base": [
+    664,
+    288
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    41,
+    17
+   ]
+  },
+  {
+   "id": "veg_arvore_grande_1",
+   "asset": "veg_arvore_grande",
+   "texture": "res://assets/sprites/vegetation/veg_arvore_grande.png",
+   "layer": "entities",
+   "base": [
+    248,
+    304
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "veg_goiabeira_5",
+   "asset": "veg_goiabeira",
+   "texture": "res://assets/sprites/vegetation/veg_goiabeira.png",
+   "layer": "entities",
+   "base": [
+    712,
+    320
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_goiabeira_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    44,
+    19
+   ]
+  },
+  {
+   "id": "veg_arvore_grande_2",
+   "asset": "veg_arvore_grande",
+   "texture": "res://assets/sprites/vegetation/veg_arvore_grande.png",
+   "layer": "entities",
+   "base": [
+    536,
+    336
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    33,
+    20
+   ]
+  },
+  {
+   "id": "veg_arvore_grande_3",
+   "asset": "veg_arvore_grande",
+   "texture": "res://assets/sprites/vegetation/veg_arvore_grande.png",
+   "layer": "entities",
+   "base": [
+    168,
+    352
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    10,
+    21
+   ]
+  },
+  {
+   "id": "veg_arvore_grande_4",
+   "asset": "veg_arvore_grande",
+   "texture": "res://assets/sprites/vegetation/veg_arvore_grande.png",
+   "layer": "entities",
+   "base": [
+    456,
+    352
+   ],
+   "canvas": [
+    32,
+    48
+   ],
+   "origin": "bottom_center",
+   "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+   },
+   "overhead": "res://assets/sprites/vegetation/veg_arvore_grande_overhead.png",
+   "supports": null,
+   "shadow": "fx_shadow_l",
+   "symbol": null,
+   "interaction_center": null,
+   "hide_on_pickup": false,
+   "replace": "placeholder_arvore",
+   "cell": [
+    28,
+    21
+   ]
+  }
+ ]
+}

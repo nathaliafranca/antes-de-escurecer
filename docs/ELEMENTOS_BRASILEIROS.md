@@ -52,6 +52,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 3. Sala e quarto
 
+🟦 [Retratos nos diálogos](../art_source/dialogo/previa.png) · Mãe, avó e vendeiro, com pipa na moldura e avisos sem retrato. Interface fora da contagem de objetos.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | 🟦 | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
@@ -65,10 +67,12 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 4. Quintal e rua
 
+[Rua do nível 1](../art_source/rua_nivel_1/panorama.png) · Casas, venda, plantas, postes com fios e pipas presas. A pipa é decorativa. O cachorro na fachada ainda não é um NPC.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
-| ⬜ | Orelhão | prop | **P0 (já no mapa)** | Trote com cartão telefônico (evento planejado) |
-| ⬜ | Cadeira de plástico | prop | P0 | Na calçada da mercearia/casas; sentar e bater papo com vizinho |
+| 🟦 | Orelhão | prop | **P0 (já no mapa)** | Trote com cartão telefônico (evento planejado) |
+| 🟦 | Cadeira de plástico | prop | P0 | Na calçada da mercearia/casas; sentar e bater papo com vizinho |
 | ⬜ | Piscina de mil litros | prop | P2 | Brincar no quintal do amigo no calor; consome energia, ganha diversão |
 | 🟦 | Espada-de-são-jorge | prop | P1 | Vaso na porta das casas |
 | ⬜ | Cachorro | animal | P2 | O cachorro do vizinho (evento da bola) e vira-latas pela rua |
@@ -77,7 +81,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
-| ⬜ | Pipa | brinquedo | P3 | Minigame de soltar pipa no campinho |
+| 🟦 | Pipa | brinquedo | P3 | Minigame de soltar pipa no campinho |
 | ⬜ | Bolinha de gude | brinquedo/item | P3 | Minigame de gude; coleção de bolinhas |
 
 ---

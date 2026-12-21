@@ -8,7 +8,8 @@ extends RefCounted
 ##  - asfalto: asfalto_0..2; em x múltiplo de 3, faixa_superior/inferior nas duas linhas do meio
 ##    (uma única linha tracejada); remendos asfalto_3 com moderação;
 ##  - grama: terreno automático (Match Corners and Sides), as transições vêm do TileSet;
-##  - borda do mapa: mata_* (sólida). Prédios e árvores isoladas seguem provisórios.
+##  - borda do mapa: mata_* (sólida). Prédios e árvores isoladas NÃO são mais tiles: o cenário
+##    (StreetScenery) coloca as fachadas e as árvores definitivas sobre a grama.
 
 const HOUSE_SYMBOL := "c"
 const SHOP_SYMBOL := "m"
@@ -39,14 +40,13 @@ static func build(layout: MapLayout) -> TerrainPlan:
 			2:
 				plan.ground[cell] = _sidewalk_name(layout, cell, house_x, shop)
 			3:
+				# bloco de prédio: o chão é grama; o prédio vem do cenário (StreetScenery)
 				plan.grass.append(cell)
-				plan.structures[cell] = {"source": SOURCE_PLACEHOLDER, "name": "placeholder_predio"}
 			4:
 				plan.grass.append(cell)
 				if _is_border(layout, cell):
 					plan.structures[cell] = {"source": SOURCE_STREET, "name": "mata_%d" % _pick(cell, 4, 1)}
-				else:
-					plan.structures[cell] = {"source": SOURCE_PLACEHOLDER, "name": "placeholder_arvore"}
+				# árvore isolada: o chão é grama; a árvore vem do cenário (StreetScenery)
 	return plan
 
 static func _asphalt_name(layout: MapLayout, cell: Vector2i) -> String:

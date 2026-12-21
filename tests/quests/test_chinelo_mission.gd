@@ -46,7 +46,7 @@ func test_chinelo_arrebenta_avisa_e_deixa_mais_lento():
 	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN)
 	var box: DialogBox = street.get_node("DialogBox")
 	assert_true(box.visible)
-	assert_string_contains(box.label.text, "arrebentou")
+	assert_string_contains(box.text_flat, "arrebentou")
 	await _close_dialog()
 	assert_eq(_state(), &"Idle")
 	player.move(Vector2.RIGHT)
@@ -89,10 +89,10 @@ func test_cadeira_sem_prego_da_dica_e_nao_conserta():
 	await _press_interact()
 	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN)
 	var box: DialogBox = street.get_node("DialogBox")
-	assert_string_contains(box.label.text, "Falta um prego")
+	assert_string_contains(box.text_flat, "Falta um prego")
 
 func test_cadeira_com_chinelo_bom_so_conta_uma_historia():
 	await _go_to(street.get_node("Objects/cadeira").position)
 	await _press_interact()
 	assert_eq(GameState.chinelo.state, ChineloQuest.IDLE)
-	assert_string_contains(street.get_node("DialogBox").label.text, "cadeira")
+	assert_string_contains(street.get_node("DialogBox").text_flat, "cadeira")

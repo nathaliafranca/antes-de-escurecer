@@ -39,19 +39,16 @@ func test_grama_junto_da_calcada_ganha_peca_de_transicao_e_o_miolo_e_liso():
 func test_grama_sob_os_predios_para_nao_aparecer_calcada_perto_deles():
 	assert_true(_ground_name(Vector2i(8, 5)).begins_with("grama_"))
 
-func test_estruturas_sao_os_predios_e_as_arvores_do_mapa():
-	var expected := 0
-	for cell in layout.cells:
-		if layout.cells[cell] in [3, 4]:
-			expected += 1
-	assert_eq(street.structures.get_used_cells().size(), expected)
+func test_estruturas_do_terreno_sao_so_a_mata_da_borda():
+	assert_eq(street.structures.get_used_cells().size(), 2 * 48 + 2 * 22)
+	for cell in street.structures.get_used_cells():
+		assert_true(street.structures.get_cell_tile_data(cell).get_custom_data("name").begins_with("mata_"))
 
 func test_colisao_fica_nas_estruturas_e_nao_no_chao():
 	var mata := street.structures.get_cell_tile_data(Vector2i(0, 5))
 	assert_eq(mata.get_collision_polygons_count(0), 1)
 	assert_true(mata.get_custom_data("name").begins_with("mata_"))
-	var predio := street.structures.get_cell_tile_data(Vector2i(8, 5))
-	assert_eq(predio.get_collision_polygons_count(0), 1)
+	assert_null(street.structures.get_cell_tile_data(Vector2i(8, 5)), "o prédio não é mais tile: a colisão vem do cenário")
 	for cell in [Vector2i(12, 9), Vector2i(12, 12), Vector2i(12, 16)]:
 		assert_eq(street.ground.get_cell_tile_data(cell).get_collision_polygons_count(0), 0, "chão %s" % cell)
 

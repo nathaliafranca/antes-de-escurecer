@@ -103,6 +103,18 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Menu, inventário (grade) | P1 |
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
 
+#### Registro de licenças da interface de diálogo
+
+| Pacote | Origem | Licença | Data |
+|---|---|---|---|
+| `assets/ui/ui_*.png` e `assets/fonts/varanda.*` | Codex (IA), ornamentos e fonte bitmap originais desenhados em grade, incluindo glifos pt-BR | do projeto | 2026-12-20 |
+| `assets/ui/portraits/portrait_{mae,avo,vendeiro}.png` | [PixelLab](https://www.pixellab.ai/) Pro Flash (IA), na paleta Entardecer. IDs abaixo | termos PixelLab, conferir antes de publicar o jogo | 2026-12-20 |
+| `art_source/dialogo/` | Editáveis e montagens com os elementos acima e artes dos PRs #2, #3, #5, #6 e #10 | mesmas condições dos componentes | 2026-12-20 |
+
+- Mãe `0fbe9b3c-f3d3-5b7b-9162-1fad237ed55d`
+- Avó `51190759-590f-5e66-a18e-9329e354d456`
+- Vendeiro `56ef9390-6d0d-5682-9e37-166c29d5cf7f`
+
 ### 3.7 Efeitos
 | Asset | Prio |
 |---|---|
@@ -145,3 +157,9 @@ Todo asset de terceiros entra aqui **antes** de ser usado.
 1. **Agora (placeholder):** tileset provisório do projeto.
 2. **Próximo passo:** definir o caminho (pack CC0 como base, arte própria/IA com limpeza, ou artista contratado) e começar pelo kit **P0**.
 3. **Regra:** a arte nunca bloqueia código. Props novos entram por cena (`.tscn`) reutilizável + registro aqui.
+
+## 6. Registro de licenças por pacote
+
+| Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
+|---|---|---|---|---|---|
+| `bld_*`, `props/rua/`, `veg_*`, `fx_shadow_*`, `art_source/rua_nivel_1/` | Codex (IA), pixel art original por código | do projeto | estudos próprios dos PRs #2 e #3 (referências PixelLab) | 29 PNGs, metadados e mapa de montagem | 2026-12-20 |

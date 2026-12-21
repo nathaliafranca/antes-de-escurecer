@@ -89,8 +89,9 @@ func _enter_interior(area_id: StringName) -> void:
 	_street_limits = _street.camera_limits
 	_player_index = _player.get_index()
 	_street_slots.clear()
-	for node in [_street.ground, _street.structures, _street.objects]:
+	for node in _street.detachable_nodes():
 		_street_slots.append({"node": node, "index": node.get_index()})
+	_street_slots.sort_custom(func(a, b): return a.index < b.index)   # restaura de baixo para cima
 	for slot in _street_slots:
 		_street.remove_child(slot.node)
 	interior = INTERIOR_SCENE.instantiate()
