@@ -4,6 +4,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Como usar:** troque o ícone da coluna *Status* conforme avança. Para adicionar um item, copie uma linha. A coluna *Ideia no jogo* é sugestão minha (marcada com `?` quando é só palpite): pode apagar, mudar ou completar.
 
+🟦 [Aniversário e vizinhança](../art_source/vizinhanca/previa.png) · Retrato de família na estante, vizinha de lenço varrendo a calçada e mãe chamando para lanchar ou pôr a mesa. Integração no Godot pendente.
+
 **Legenda de status:** ⬜ só ideia · 🟨 arte pedida/em produção · 🟦 arte pronta · ✅ no jogo
 
 **Tipo:** `prop` = objeto de cenário · `item` = vai pro inventário · `roupa` = camada do personagem · `animal` · `comida` · `brinquedo`

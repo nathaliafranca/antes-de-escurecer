@@ -13,6 +13,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 - **Camadas de render:** chão → sombras → objetos sólidos → personagens → copas/telhados que passam por cima do jogador → HUD.
 - **Animação:** poucos quadros (andar: 4 por direção). Vegetação com leve balanço (2 quadros).
 
+**Registro de licenças · Vizinhança** — `assets/sprites/npcs/vizinhanca/`, `assets/ui/{portraits/vizinhanca,vizinhanca}/` e [estudo e editável](../art_source/vizinhanca/). Codex (IA), pixel art original por código, retratos da família e protótipo do acervo do jogo. Licença do projeto. 2026-12-21.
+
 ## 2. Especificações técnicas
 
 | Item | Regra |
