@@ -129,6 +129,7 @@ func test_uma_manga_por_arvore_por_dia_e_no_dia_seguinte_tem_outra():
 
 func test_colher_manga_no_jogo_poe_na_mochila_uma_vez_e_recupera_energia_ao_comer():
 	await _make()
+	GameClock.model.minutes = 15.0 * 60.0          # as mangas já amadureceram
 	EventBus.interaction_performed.emit(&"mangueira_2")
 	assert_eq(GameState.inventory.count(&"manga"), 1)
 	EventBus.dialog_finished.emit()
@@ -139,8 +140,9 @@ func test_colher_manga_no_jogo_poe_na_mochila_uma_vez_e_recupera_energia_ao_come
 	assert_true(r["ok"])
 	assert_eq(GameState.energy.value, 20.0 + GameState.BALANCE.energy_mango)
 	GameState.start_new_day()
+	GameClock.model.minutes = 15.0 * 60.0
 	EventBus.interaction_performed.emit(&"mangueira_2")
-	assert_eq(GameState.inventory.count(&"manga"), 1, "no dia seguinte colhe de novo")
+	assert_eq(GameState.inventory.count(&"manga"), 1, "no dia seguinte colhe de novo (a de ontem já foi comida)")
 
 func test_colheita_vai_para_o_save():
 	GameState.mango.harvest(&"mangueira_3", 4)

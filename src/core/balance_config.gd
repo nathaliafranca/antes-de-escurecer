@@ -71,8 +71,8 @@ extends Resource
 
 @export_group("Energia (PROPOSTA inicial: a autora ajusta)")
 @export var energy_max: float = 100.0
-## Gasto por segundo andando: um dia andando sem parar (~300 s) gasta ~36 de 100.
-@export var energy_walk_drain: float = 0.12
+## Gasto por segundo andando: uma célula (10 pontos) a cada ~40 s andando; um dia andando sem parar (~300 s) gasta ~75 de 100.
+@export var energy_walk_drain: float = 0.25
 ## Com a energia zerada a criança anda a 80% (nunca trava).
 @export var energy_empty_speed: float = 0.8
 ## Recuperação: água (com espera), manga, comida, doce e picolé.

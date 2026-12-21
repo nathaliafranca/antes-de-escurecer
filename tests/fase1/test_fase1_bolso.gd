@@ -111,7 +111,7 @@ func test_caderno_so_mostra_lembrancas_vividas():
 # --- moedas no mapa ---
 
 func test_poucas_moedas_a_de_um_real_e_unica_e_a_mais_valiosa():
-	assert_lte(CoinsController.SPOTS.size(), 6)
+	assert_lte(CoinsController.SPOTS.size(), 5, "poucas moedas")
 	var rare := 0
 	for s in CoinsController.SPOTS:
 		if s["item"] == &"moeda_100":
@@ -126,10 +126,10 @@ func test_moedas_em_lugares_livres_e_coleta_unica_acumulando_centavos():
 		assert_eq(street.structures.get_cell_source_id(cell), -1, "livre em %s" % spot["at"])
 	var ctl: CoinsController = street.get_node("CoinsController")
 	assert_eq(ctl.pickups.size(), CoinsController.SPOTS.size())
-	EventBus.interaction_performed.emit(&"moeda_cadeira")
-	EventBus.interaction_performed.emit(&"moeda_cadeira")
+	EventBus.interaction_performed.emit(&"moeda_hibisco")
+	EventBus.interaction_performed.emit(&"moeda_hibisco")
 	assert_eq(Money.wallet_value(GameState.inventory), 10, "sem duplicar")
-	EventBus.interaction_performed.emit(&"moeda_bola")
+	EventBus.interaction_performed.emit(&"moeda_arbusto")
 	assert_eq(Money.wallet_value(GameState.inventory), 60, "acumula")
 	EventBus.interaction_performed.emit(&"moeda_canto")
 	assert_eq(Money.wallet_value(GameState.inventory), 160)
@@ -139,11 +139,11 @@ func test_moeda_coletada_nao_reaparece_depois_de_carregar_o_save():
 	SaveStore.path = "user://teste_moedas.json"
 	SaveStore.delete()
 	GameSettings.persist_progress = true
-	GameState.collectibles.take(&"moeda_orelhao")
+	GameState.collectibles.take(&"moeda_lixeira")
 	GameState.save_progress()
 	await _make()
 	var ctl: CoinsController = street.get_node("CoinsController")
-	assert_false(ctl.pickups.has(&"moeda_orelhao"))
+	assert_false(ctl.pickups.has(&"moeda_lixeira"))
 	assert_eq(ctl.pickups.size(), CoinsController.SPOTS.size() - 1)
 	SaveStore.delete()
 

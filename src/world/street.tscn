@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -39,6 +39,7 @@
 [ext_resource type="Script" path="res://src/ui/shop/vendor_screen.gd" id="32"]
 [ext_resource type="Script" path="res://src/quests/garden_controller.gd" id="33"]
 [ext_resource type="Script" path="res://src/neighborhood/mango_controller.gd" id="34"]
+[ext_resource type="Script" path="res://src/minigames/minigame_screen.gd" id="35"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -142,3 +143,6 @@ script = ExtResource("33")
 
 [node name="MangoController" type="Node" parent="."]
 script = ExtResource("34")
+
+[node name="MinigameScreen" type="CanvasLayer" parent="."]
+script = ExtResource("35")

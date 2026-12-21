@@ -363,7 +363,9 @@ func _on_interaction(id: StringName) -> void:
 			if String(id).begins_with("galinha_"):
 				_chicken_react(int(String(id).substr(8)))
 		&"amigos":
-			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\"", "(Brincar com os amigos: em breve.)"]))
+			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\""]))
+			await EventBus.dialog_finished
+			(_street.get_node("MinigameScreen") as MinigameScreen).open()
 
 var _neighbor_turn := 0
 

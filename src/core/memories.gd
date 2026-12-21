@@ -11,6 +11,16 @@ const TITLES := {
 	&"pote_de_feijao": "O pote do congelador",
 	&"plantinha_da_vo": "A plantinha da vó",
 	&"moeda_de_um_real": "A moeda de um real",
+	&"brincadeira_gol": "Gol de chinelo no campinho",
+	&"brincadeira_amarelinha": "Amarelinha até o céu",
+	&"brincadeira_corrida": "Corrida até o poste",
+	&"brincadeira_equilibrio": "Equilíbrio no meio-fio",
+	&"brincadeira_pedrinha": "Chutar pedrinha",
+	&"brincadeira_aviao": "Avião de papel",
+	&"brincadeira_pocas": "Pular poças",
+	&"brincadeira_bolha": "Plástico-bolha",
+	&"brincadeira_sofa": "Bater perna no sofá",
+	&"brincadeira_sabao": "Bolhas de sabão",
 }
 
 ## Os títulos das lembranças já vividas, na ordem em que aconteceram.
