@@ -124,9 +124,12 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 Todo asset de terceiros entra aqui **antes** de ser usado.
 
-| Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
+| Pacote | Autor | Licença | Fonte | Conteúdo | Data |
 |---|---|---|---|---|---|
 | `assets/ui/orelhao/`, `assets/items/item_cartao_telefonico.png` e [editáveis e prévia](../art_source/orelhao/) | Codex (IA), pixel art original por código | do projeto | Acervo do jogo, paleta Entardecer, fonte Varanda e rua do nível 1 | Teclado, concha, adesivos, seis cartões e estudo interativo offline | 2026-12-20 |
+
+| Arquivo/pack | Autor | Licença | Fonte (URL) | Alterações | Data |
+|---|---|---|---|---|---|
 | `assets/placeholder/tileset.png` | gerado por script (autoria do projeto) | do projeto | — | — | 2026-12 |
 
 ## 5. Estratégia de arte
