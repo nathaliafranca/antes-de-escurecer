@@ -33,6 +33,10 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ---
 
+### Calçados de férias
+
+🟦 [Chinelo com prego](../art_source/conserto/conserto.gif) · Arte para sentar na cadeira de plástico, consertar o chinelo e comemorar. A [recompensa](../art_source/conserto/previa.png) mostra a velocidade de volta ao normal. Falta ligar a animação à missão M5 no jogo.
+
 ## 2. Cozinha e área de serviço
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
