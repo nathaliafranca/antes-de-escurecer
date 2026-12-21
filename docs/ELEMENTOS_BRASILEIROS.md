@@ -30,6 +30,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ---
 
+🟦 Mochila, moedas, guloseimas e caderno de férias. [Prévia](../art_source/bolso/previa.png) para avaliação. Integração no Godot pendente.
+
 ## 1. Roupas (camisetas)
 
 🟦 [Jogador base com roupa Sol](../art_source/jogador/previa.png) · Camiseta amarela com faixa creme, bermuda verde-azulada e chinelo vermelho. Arte inicial fora da contagem de itens temáticos. Aguarda revisão e integração.

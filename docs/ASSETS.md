@@ -83,6 +83,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Placa "Vende-se", "Cuidado com o cão" | P1 |
 | Latas de lixo, sacolas, sacos de entulho | P1 |
 
+**Registro de licenças · bolso** — Mochila, moedas, guloseimas e caderno de férias. `art_source/bolso`, `assets/fx/bolso`, `assets/ui/bolso`, `assets/items/item_moeda_10.png`, `assets/items/item_moeda_50.png`, `assets/items/item_nota_cinco.png`, `assets/items/item_gude.png`, `assets/items/item_disco.png`, `assets/items/item_figurinha.png`, `assets/items/item_pedra.png`, `assets/items/item_chiclete.png`, `assets/items/item_pirulito.png`, `assets/items/item_geladinho.png`, `assets/items/item_pacoca.png`, `assets/items/item_salgadinho.png`, `assets/items/item_saquinho.png`, `assets/items/item_picole.png`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
+
 ### 3.4 Vegetação
 | Asset | Prio |
 |---|---|
