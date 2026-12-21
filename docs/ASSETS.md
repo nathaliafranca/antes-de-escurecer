@@ -92,6 +92,14 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Customização: olhos, cabelos (estilos × cores), roupas (3), tons de pele | camadas separadas | P3 |
 | Retratos para diálogo | rosto 48×48 por personagem | P2 |
 
+#### Registro de licenças da missão do chinelo
+
+| Pacote | Origem | Licença | Data |
+|---|---|---|---|
+| `char_player_*_{sentar,consertar,comemorar}`, calçados quebrado e consertado | Codex (IA), poses originais por código sobre o jogador em camadas do PR #2 | do projeto, mesmas condições da referência do jogador | 2026-12-20 |
+| Ícones `item_chinelo*` e `item_prego`, `ui_chinelo_consertado`, `ui_painel_recompensa`, `fx_brilho_conserto` | Codex (IA), desenho original em grade | do projeto | 2026-12-20 |
+| [Editáveis e sequência](../art_source/conserto/) | Codex (IA), composição com a rua do PR #10 e a fonte do PR #12 | mesmas condições dos componentes | 2026-12-20 |
+
 ### 3.6 Itens e UI
 | Asset | Prio |
 |---|---|
