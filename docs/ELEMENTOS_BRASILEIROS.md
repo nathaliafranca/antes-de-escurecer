@@ -1,4 +1,5 @@
 # Elementos brasileiros — lista de acompanhamento
+> 🟦 [A plantinha da vó](../art_source/rega/rega.html) · Chamado do lanche, regador emprestado, água da pia, vaso da sala e flor seca no caderno. Integração no Godot pendente.
 
 Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **pedir arte** e **marcar o que já entrou**.
 

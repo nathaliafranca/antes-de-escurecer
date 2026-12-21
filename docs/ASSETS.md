@@ -27,6 +27,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 
 ## 3. Lista de assets
 
+**Registro de licenças · A plantinha da vó** — `assets/items/item_regador_vo.png`, `assets/sprites/characters/player/accessory/rega/`, `assets/fx/rega/`, `assets/ui/rega/` e [estudo e editável](../art_source/rega/). Codex (IA), pixel art por código e adaptação do acervo do jogo. Licença do projeto. 2026-12-21.
+
 Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 ### 3.1 Terreno (tilesets)
