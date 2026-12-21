@@ -56,6 +56,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | 🟦 | Piso de caquinho | tile | P1 | [Calçada da venda](../art_source/rua/previa_rua.png), com meio-fio ao sul. Adaptar para uso interno na cozinha ou varanda da avó |
 | ⬜ | Pão francês | comida/item | P0 | Comprar na padaria; mandado da avó ou da mãe |
 
+- [x] Cachorro no portão, vizinha varrendo, galinha, varal, luzes e carrinho de picolé. [Arte e estudo interativo](../art_source/bairro/bairro.html) para avaliação. Integração no Godot pendente.
+
 ## 3. Sala e quarto
 
 🟦 [Retratos nos diálogos](../art_source/dialogo/previa.png) · Mãe, avó e vendeiro, com pipa na moldura e avisos sem retrato. Interface fora da contagem de objetos.

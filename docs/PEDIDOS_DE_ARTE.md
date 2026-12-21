@@ -23,3 +23,8 @@ Ao refazer a arte, manter nomes e medidas, para entrar sem mudança de código:
 - **Foto da estante** (inspeção ampliada): hoje `assets/placeholder/ui_foto_estante.png` (recorte de 18×16 da prévia). Pedido: foto de aniversário (a criança dormindo antes do parabéns), ~48×40.
 - **Canal "chiado" da TV** (imagem com interferência): um quadro extra em `fx_tv_casa` (22×12).
 - **Sofá com a criança sentada**: hoje usa o clipe `sentar` da cadeira; se quiser pose própria de sofá, 4 quadros 24×32.
+
+## Bairro ao entardecer
+- **Luzes** (`fx_bairro_luzes`, 4 quadros): hoje só cobrem x 0 a 480; a rua tem 768 px. Faltam as janelas e os postes da parte direita (vizinho, postes em x 512 e 720).
+- **Retrato da vizinha** (48×48 + expressões) e **sprite dos amigos** (hoje montados por código a partir da criança).
+- **Pose da mãe no portão** (ver PR do chamado da mãe).

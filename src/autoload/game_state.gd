@@ -15,6 +15,8 @@ var weather: WeatherModel
 var condition: PlayerCondition
 ## Minuto do dia em que a chuva começa (-1 = hoje não chove).
 var rain_start_minute := -1
+## Quantas vezes a mãe chamou hoje (chamados no portão e avisos). Usado nas falas da vizinhança.
+var mother_calls_today := 0
 ## O que a criança já mexeu na casa (TV, rádio, ventilador, pote de feijão...).
 var house: HouseState
 ## Compras da Vó (dura o jogo todo; só reinicia num jogo novo).
@@ -43,6 +45,8 @@ func _ready() -> void:
 	summons = MotherSummons.new()
 	rng.randomize()
 	summons.expired.connect(_on_summons_expired)
+	EventBus.summons_started.connect(func(_w): mother_calls_today += 1)
+	EventBus.mother_called.connect(func(_r): mother_calls_today += 1)
 	patience.changed.connect(_on_patience_changed)
 	EventBus.time_changed.connect(_on_time_changed)
 
@@ -67,6 +71,7 @@ func _begin_day() -> void:
 	patience.reset(BALANCE.patience_start)
 	chore.reset()
 	weather.reset()
+	mother_calls_today = 0
 	condition.reset()
 	rain_start_minute = WeatherModel.plan_day(rng.randf(), rng.randf(), BALANCE.rain_chance_per_day,
 			BALANCE.rain_from_hour * 60, BALANCE.rain_until_hour * 60)

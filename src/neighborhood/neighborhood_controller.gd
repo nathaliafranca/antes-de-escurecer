@@ -1,0 +1,315 @@
+class_name NeighborhoodController
+extends Node
+## O bairro ao entardecer (PR #29): cachorro atrás do portão, vizinha varrendo, galinhas, carrinho de
+## picolé, varal ao vento, amigos chamando no portão e o acender das luzes (cor do mundo + luzes das
+## casas e dos postes). Tudo no mundo da rua (some nos interiores junto com o cenário), sem bloquear
+## as rotas: só a vizinha tem os pés sólidos, e fora da faixa de passagem da calçada.
+## Coordenadas = as da rua (as do protótipo art_source/bairro). Textos provisórios.
+
+const TEX_VARAL: Texture2D = preload("res://assets/fx/bairro/fx_bairro_varal.png")
+const TEX_DOG: Texture2D = preload("res://assets/fx/bairro/fx_bairro_cao.png")
+const TEX_CHICKEN: Texture2D = preload("res://assets/fx/bairro/fx_bairro_galinha.png")
+const TEX_CART: Texture2D = preload("res://assets/fx/bairro/fx_bairro_picole.png")
+const TEX_LIGHTS: Texture2D = preload("res://assets/fx/bairro/fx_bairro_luzes.png")
+const TEX_SWEEPER: Texture2D = preload("res://assets/sprites/npcs/bairro/npc_vizinha_varrer.png")
+const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
+
+const FPS := 5.0
+const VARAL_AT := Vector2(76, 12)
+const DOG_AT := Vector2(186, 123)                 # canto de cima à esquerda do cachorro
+const GATE_BARS := [188, 193, 198, 203, 208]      # grades do portão (1 px), por cima do cachorro
+const GATE_COLOR := Color("24516A")
+const DOG_SORT_Y := 144.1                         # logo depois da base da fachada
+const SWEEPER_FEET := Vector2(103, 148)
+const CHICKEN_X := [245.0, 262.0, 279.0]
+const CHICKEN_TOP := 150.0
+const CHICKEN_BOTTOM := 238.0
+const CHICKEN_SPEED := 18.0
+const CART_Y := 205.0                             # pés do carrinho (a pista)
+const CART_SPEED := 31.0
+const STREET_W := 768.0
+const LIGHTS_AT := Vector2(0, 48)
+## Os amigos no portão da casa (pés) e quando aparecem (minutos do jogo).
+const KIDS_FEET := [Vector2(136, 157), Vector2(152, 158)]
+const KIDS_FROM := 14 * 60 + 30
+const KIDS_UNTIL := 16 * 60 + 30
+const KIDS_STAY := 30.0
+
+var dusk := 0.0
+var lights_alpha := 0.0
+var cart_active := false
+var kids_present := false
+
+var _street: Street
+var _weather: WeatherView
+var _rng := RandomNumberGenerator.new()
+var _t := 0.0
+var _varal: Sprite2D
+var _dog: Node2D
+var _dog_sprite: Sprite2D
+var _dog_bark_until := 0.0
+var _dog_calm_at := 0.0
+var _sweeper: Sprite2D
+var _chickens: Array[Dictionary] = []
+var _cart: Sprite2D
+var _next_cart := 40.0
+var _cart_bell := 0.0
+var _lights: Sprite2D
+var _lights_on := false
+var _kids: Array[NpcActor] = []
+var _kid_bubbles: Array[SpeechBubble] = []
+var _kids_day := 0
+var _kids_until := 0.0
+var _kids_at := -1
+var _kids_talk: Interactable
+
+func _ready() -> void:
+	_street = get_parent() as Street
+	_rng.randomize()
+	_populate.call_deferred()
+	EventBus.interaction_performed.connect(_on_interaction)
+	EventBus.day_started.connect(_on_day_started)
+
+func _on_day_started(_day: int) -> void:
+	_lights_on = false
+	_kids_at = _rng.randi_range(KIDS_FROM, KIDS_UNTIL)
+	kids_present = false
+	_set_kids(false)
+
+# --- montagem ---
+
+## Põe um nó na rua e o registra como cenário (some junto nos interiores e volta ao sair).
+func _add(node: Node) -> void:
+	_street.add_child(node)
+	_street.scenery_nodes.append(node)
+
+## Quadro animado ordenado por y: `top_left` é o canto de cima; `sort_y`, onde a base fica.
+func _sprite(texture: Texture2D, frames: int, top_left: Vector2, sort_y: float) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = texture
+	s.hframes = frames
+	s.centered = false
+	s.position = Vector2(top_left.x, sort_y)
+	s.offset = Vector2(0, top_left.y - sort_y)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return s
+
+func _populate() -> void:
+	_weather = _street.get_node_or_null("WeatherView") as WeatherView
+	_kids_at = _rng.randi_range(KIDS_FROM, KIDS_UNTIL)
+	_varal = _sprite(TEX_VARAL, 4, VARAL_AT, VARAL_AT.y + 34.0)
+	_add(_varal)
+	# cachorro atrás do portão: as grades ficam por cima dele
+	_dog = Node2D.new()
+	_dog.name = "Cachorro"
+	_dog.position = Vector2(0, DOG_SORT_Y)
+	_dog_sprite = _sprite(TEX_DOG, 4, DOG_AT, 0.0)
+	_dog_sprite.position = Vector2(DOG_AT.x, 0)
+	_dog_sprite.offset = Vector2(0, DOG_AT.y - DOG_SORT_Y)
+	_dog.add_child(_dog_sprite)
+	for x in GATE_BARS:
+		var bar := ColorRect.new()
+		bar.color = GATE_COLOR
+		bar.position = Vector2(x, 122.0 - DOG_SORT_Y)
+		bar.size = Vector2(1, 20)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_dog.add_child(bar)
+	_add(_dog)
+	_add_talk(&"cachorro", Vector2(206, 152), Vector2(26, 14), "Chamar o cachorro",
+			PackedStringArray(["Au! Au!", "Ele conhece até o barulho da sua bicicleta."]))
+	# vizinha varrendo a calçada (pés sólidos só em cima da faixa de passagem)
+	_sweeper = _sprite(TEX_SWEEPER, 4, SWEEPER_FEET - Vector2(12, 40), SWEEPER_FEET.y)
+	_add(_sweeper)
+	var body := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = NpcActor.FEET_SIZE
+	shape.shape = rect
+	shape.position = Vector2(12, -NpcActor.FEET_SIZE.y / 2.0)
+	body.add_child(shape)
+	_sweeper.add_child(body)
+	_add_talk(&"vizinha", SWEEPER_FEET + Vector2(0, -14), Vector2(36, 40), "Falar com a vizinha", PackedStringArray())
+	# galinhas
+	for i in CHICKEN_X.size():
+		var c := _sprite(TEX_CHICKEN, 4, Vector2.ZERO, 0.0)
+		_add(c)
+		_chickens.append({"node": c, "y": lerpf(CHICKEN_TOP, CHICKEN_BOTTOM, float(i) / 3.0), "dir": 1.0,
+				"peck_until": _rng.randf_range(1.0, 4.0), "x": CHICKEN_X[i]})
+	# carrinho de picolé (começa fora da tela)
+	_cart = _sprite(TEX_CART, 4, Vector2.ZERO, CART_Y)
+	_cart.visible = false
+	_add(_cart)
+	# luzes das casas e dos postes
+	_lights = _sprite(TEX_LIGHTS, 4, LIGHTS_AT, 400.0)
+	_lights.z_index = 3
+	_lights.modulate.a = 0.0
+	_add(_lights)
+	# amigos no portão (aparecem uma vez por dia, à tarde)
+	for feet in KIDS_FEET:
+		var kid := NpcActor.new()
+		kid.position = feet
+		_add(kid)
+		kid.setup(_kid_texture(_kids.size()), Vector2i(24, 32), SpriteDirection.DOWN)
+		kid.visible = false
+		for child in kid.get_children():
+			if child is StaticBody2D:
+				(child.get_child(0) as CollisionShape2D).disabled = true    # os amigos não bloqueiam a calçada
+		var bubble := SpeechBubble.new()
+		bubble.position = Vector2(0, -34)
+		kid.add_child(bubble)
+		_kids.append(kid)
+		_kid_bubbles.append(bubble)
+	_kids_talk = _add_talk(&"amigos", Vector2(144, 150), Vector2(44, 16), "Falar com os amigos", PackedStringArray())
+	_kids_talk.monitorable = false
+
+func _kid_texture(index: int) -> Texture2D:
+	var appearance: PlayerAppearance = load("res://data/character/player_default.tres")
+	var skins := [PackedColorArray([Color("FFCCA0"), Color("EFA979"), Color("D98C61"), Color("98563B")]),
+			PackedColorArray([Color("D98C61"), Color("98563B"), Color("754035"), Color("542F30")])]
+	var hairs := [PackedColorArray([Color("E8C170"), Color("C99A4B"), Color("98563B"), Color("754035")]),
+			PackedColorArray([Color("542F30"), Color("38212B"), Color("2A1F3A"), Color("20334B")])]
+	return KidSprites.idle_sheet(appearance, skins[index % 2], hairs[index % 2])
+
+func _add_talk(key: StringName, center: Vector2, size: Vector2, prompt: String, lines: PackedStringArray) -> Interactable:
+	var node: Interactable = Street.INTERACTABLE_SCENE.instantiate()
+	var data := InteractableData.new()
+	data.id = key
+	data.prompt = prompt
+	data.lines = lines
+	data.visual_rect = Rect2()
+	data.area_size = size
+	node.position = center
+	_add(node)
+	node.setup(data)
+	return node
+
+# --- a cada quadro ---
+
+func _process(delta: float) -> void:
+	if _cart == null:
+		return
+	if not GameClock.is_stopped():
+		_t += delta
+	var frame := int(_t * FPS)
+	_varal.frame = frame % 4
+	_sweeper.frame = frame % 4
+	_update_dog(frame)
+	_update_chickens(delta, frame)
+	_update_cart(delta, frame)
+	_update_dusk(frame)
+	_update_kids()
+
+func _update_dog(frame: int) -> void:
+	var hop := absf(sin(_t * 12.0)) * 5.0 if _t < _dog_bark_until else 0.0
+	_dog_sprite.frame = frame % 4
+	_dog_sprite.offset.y = DOG_AT.y - DOG_SORT_Y - hop
+	# reage a quem chega perto do portão
+	var player := _street.player
+	if _t >= _dog_calm_at and absf(player.global_position.x - 198.0) < 36.0 and player.global_position.y < 165.0 \
+			and player.get_parent() == _street:
+		bark()
+
+## O cachorro late (pula por 1 s). `quiet` evita latir sem parar.
+func bark() -> void:
+	_dog_bark_until = _t + 1.0
+	_dog_calm_at = _t + 5.0
+	EventBus.sfx_requested.emit(&"sfx_latido")
+
+func _update_chickens(delta: float, frame: int) -> void:
+	if GameClock.is_stopped():
+		return
+	for i in _chickens.size():
+		var c: Dictionary = _chickens[i]
+		var node: Sprite2D = c["node"]
+		if _t >= float(c["peck_until"]):
+			c["y"] += float(c["dir"]) * CHICKEN_SPEED * delta
+			if c["y"] >= CHICKEN_BOTTOM or c["y"] <= CHICKEN_TOP:
+				c["y"] = clampf(c["y"], CHICKEN_TOP, CHICKEN_BOTTOM)
+				c["dir"] = -float(c["dir"])
+				c["peck_until"] = _t + _rng.randf_range(3.0, 7.0)    # ciscando um pouco antes de atravessar
+			elif _rng.randf() < 0.002:
+				c["peck_until"] = _t + _rng.randf_range(1.5, 3.0)     # pára para ciscar no meio do caminho
+		node.frame = (frame + i) % 4
+		node.position = Vector2(c["x"], c["y"] + 16.0)
+		node.offset = Vector2(0, -16)
+
+func _update_cart(delta: float, frame: int) -> void:
+	if GameClock.is_stopped():
+		return
+	if not cart_active:
+		if _t >= _next_cart and not GameState.weather.is_active():
+			cart_active = true
+			_cart.visible = true
+			_cart.position.x = -48.0
+			_cart_bell = 0.0
+		return
+	_cart.position.x += CART_SPEED * delta
+	_cart.offset = Vector2(0, -40)
+	_cart.frame = frame % 4
+	_cart_bell -= delta
+	if _cart_bell <= 0.0:
+		_cart_bell = 6.0
+		EventBus.sfx_requested.emit(&"sfx_sininho_picole")
+	if _cart.position.x > STREET_W + 48.0:
+		cart_active = false
+		_cart.visible = false
+		_next_cart = _t + _rng.randf_range(60.0, 120.0)
+
+func _update_dusk(frame: int) -> void:
+	dusk = DuskModel.progress(GameClock.model.minutes)
+	lights_alpha = DuskModel.lights(dusk)
+	_lights.modulate.a = lights_alpha
+	_lights.frame = frame % 4
+	if _weather != null:
+		_weather.extra_tint = DuskModel.tint(dusk)
+	if lights_alpha > 0.0 and not _lights_on:
+		_lights_on = true
+		EventBus.sfx_requested.emit(&"sfx_poste_acende")
+
+func _update_kids() -> void:
+	var minutes := int(GameClock.model.minutes)
+	if not kids_present and _kids_day != GameState.day and _kids_at >= 0 and minutes >= _kids_at \
+			and minutes < KIDS_UNTIL + 30 and not GameState.weather.is_active():
+		_kids_day = GameState.day
+		kids_present = true
+		_kids_until = _t + KIDS_STAY
+		_set_kids(true)
+		_kid_bubbles[0].say("Ô de casa!", 3.5)
+		_kid_bubbles[1].say("Bora brincar?", 3.5)
+	elif kids_present and _t >= _kids_until:
+		kids_present = false
+		_set_kids(false)
+
+func _set_kids(on: bool) -> void:
+	for kid in _kids:
+		kid.visible = on
+	if _kids_talk != null:
+		_kids_talk.set_deferred("monitorable", on)
+	for b in _kid_bubbles:
+		b.hide_now()
+
+# --- conversa ---
+
+func _on_interaction(id: StringName) -> void:
+	match id:
+		&"cachorro":
+			bark()
+		&"vizinha":
+			_neighbor_talk()
+		&"amigos":
+			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\"", "(Brincar com os amigos: em breve.)"]))
+
+var _neighbor_turn := 0
+
+func _neighbor_talk() -> void:
+	var lines: Array[String] = []
+	if GameState.condition.wet and GameState.weather.ground_wet():
+		lines = ["\"Tá encharcado, hein! Vai se secar antes que a sua mãe veja.\""]
+	elif GameState.mother_calls_today >= 3:
+		lines = ["\"Sua mãe já chamou umas três vezes!\""]
+	else:
+		var pool := [["\"Pisa aqui não, que eu acabei de varrer!\""], ["\"Esse calor, hein? Daqui a pouco vem chuva.\""],
+				["\"Manda lembrança pra sua mãe!\""]]
+		lines.assign(pool[_neighbor_turn % pool.size()])
+		_neighbor_turn += 1
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"vizinha"))
