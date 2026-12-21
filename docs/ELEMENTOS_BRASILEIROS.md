@@ -48,6 +48,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Piso de caquinho | tile | P1 | Piso da cozinha ou da varanda da avó |
 | ⬜ | Pão francês | comida/item | P0 | Comprar na padaria; mandado da avó ou da mãe |
 
+- [x] Cachorro no portão, vizinha varrendo, galinha, varal, luzes e carrinho de picolé. [Arte e estudo interativo](../art_source/bairro/bairro.html) para avaliação. Integração no Godot pendente.
+
 ## 3. Sala e quarto
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
