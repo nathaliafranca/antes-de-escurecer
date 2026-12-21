@@ -294,7 +294,7 @@ func test_vo_dorme_deitada_no_sofa_e_ve_novela_virada_para_a_tv():
 	await wait_physics_frames(4)
 	var avo := manager.interior.npc(&"avo")
 	assert_eq(avo.position, RoutineController.TV_SIDE)
-	assert_eq(avo.current_row(), SpriteDirection.LEFT, "virada para a TV, à esquerda")
+	assert_eq(avo._sprite.texture, RoutineController.TEX_SOAP, "a vó da novela (de pé, virada para a TV)")
 	var rc: RoutineController = street.get_node("RoutineController")
 	GameClock.model.minutes = 14.5 * 60.0
 	rc._apply()

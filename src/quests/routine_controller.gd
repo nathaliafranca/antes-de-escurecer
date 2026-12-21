@@ -21,17 +21,31 @@ const SLOTS: Array[Dictionary] = [
 const STOVE := Vector2(292, 84)
 const SOFA_SEAT := Vector2(92, 67)
 const TABLE_SEAT := Vector2(241, 131)
-const TEX_SEATED: Texture2D = preload("res://assets/sprites/npcs/cafe/npc_avo_cafe_sentada.png")
-## Soneca: a vó deitada no sofá (a pose sentada girada 90°; o Codex refina depois).
-const TEX_LYING: Texture2D = preload("res://assets/sprites/npcs/cafe/npc_avo_deitada.png")
+## As poses animadas do Codex (PR #70): quatro quadros em uma linha, parada na rotina.
+const TEX_COOK: Texture2D = preload("res://assets/sprites/npcs/rotinas/npc_mae_panela.png")       # 24×40, 4 quadros/s
+const TEX_SOAP: Texture2D = preload("res://assets/sprites/npcs/rotinas/npc_avo_novela.png")       # 24×40, 2 quadros/s
+const TEX_LYING: Texture2D = preload("res://assets/sprites/npcs/rotinas/npc_avo_soneca.png")      # 40×24, 2 quadros/s
+const TEX_TEA: Texture2D = preload("res://assets/sprites/npcs/rotinas/npc_avo_xicara.png")        # 24×40, 2 quadros/s
+const TEX_STEAM: Texture2D = preload("res://assets/fx/rotinas/fx_vapor_panela.png")               # 16×14, 4 quadros, 5/s
+const TEX_FIRE: Texture2D = preload("res://assets/fx/rotinas/fx_panela_fogo.png")                 # 28×20, 4 quadros, 4/s
+const FIRE_AT := Vector2(269, 28)
+const STEAM_AT := Vector2(276, 20)
+const POSE_FRAME := Vector2i(24, 40)
+const NAP_FRAME := Vector2i(40, 24)
 const SOFA_LYING := Vector2(86, 62)
 const TV_SIDE := Vector2(64, 84)      # de pé ao lado do sofá, virada para a TV de tubo (à esquerda)
+## Reação mostrada junto ao retrato em cada situação (fx_reacoes).
+const REACTIONS := {COOKING: &"alegria", SOAP: &"musica", NAP: &"sono", TEA: &"alegria"}
 const LINES := {
 	COOKING: ["\"Tô no meio do almoço, meu bem. Daqui a pouco chamo!\"", "\"Cuidado, que a panela tá quente!\""],
 	SOAP: ["\"Shhh, é a hora da novela!\"", "\"Ai, esse vilão... nem pra falar agora.\""],
 	NAP: ["\"Zzz... hã? Ah, meu bem... deixa a vó só mais um cochilo.\""],
 	TEA: ["\"Senta aí, toma um cafezinho com a vó.\"", "\"Esse bolo de fubá tá uma beleza.\""],
 }
+
+## A reação do retrato de `who` agora (vazia fora de uma rotina).
+static func reaction_for(who: StringName, minutes: int) -> StringName:
+	return REACTIONS.get(slot_for(who, minutes), &"")
 
 ## Em que situação `who` está neste horário (&"" = no lugar de sempre).
 static func slot_for(who: StringName, minutes: int) -> StringName:
@@ -46,6 +60,7 @@ var _inside := false
 var _bubble: SpeechBubble
 var _next_zzz := 0.0
 var _clock := 0.0
+var _fx: Array[Sprite2D] = []          # fogo e vapor da panela (só enquanto a mãe cozinha)
 var _applied: Dictionary = {}          # quem → situação aplicada agora
 var _defaults: Dictionary = {}         # quem → {position, pools}
 ## As falas originais (guardadas uma vez; o rodízio é trocado por situação e restaurado ao sair).
@@ -117,15 +132,15 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))      # volta a respirar no lugar de sempre
 		actor.reset_facing()
 	elif slot == COOKING:
-		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))
-		actor.face_toward(where + Vector2(0, -40))         # de costas, mexendo na panela
+		actor.set_one_row(TEX_COOK, 4.0, POSE_FRAME)       # de costas, mexendo a panela
 	elif slot == SOAP:
-		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))
-		actor.face_toward(where + Vector2(-40, 0))        # virada para a TV (à esquerda)
+		actor.set_one_row(TEX_SOAP, 2.0, POSE_FRAME)       # de pé, virada para a TV
 	elif slot == NAP:
-		actor.set_static_pose(TEX_LYING, true)            # deitada no sofá, não sentada
+		actor.set_one_row(TEX_LYING, 2.0, NAP_FRAME)       # deitada no sofá, respirando
 	else:
-		actor.set_static_pose(TEX_SEATED)
+		actor.set_one_row(TEX_TEA, 2.0, POSE_FRAME)        # tomando café, de xícara na mão
+	if who == &"mae":
+		_set_pot_fx(slot == COOKING)
 	# as falas da situação trocam o rodízio normal
 	var pools := InteriorTexts.pools(&"casa", who)
 	pools.clear()
@@ -145,11 +160,34 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 		_bubble.say("Zzz...", 4.0)
 		_next_zzz = _clock + 5.0
 
+## Fogo e vapor da panela: só enquanto a mãe cozinha (ficam sobre o fogão da cozinha).
+func _set_pot_fx(on: bool) -> void:
+	for s in _fx:
+		if is_instance_valid(s):
+			s.queue_free()
+	_fx.clear()
+	if not on or _interior == null:
+		return
+	for spec in [[TEX_FIRE, FIRE_AT, Vector2i(28, 20)], [TEX_STEAM, STEAM_AT, Vector2i(16, 14)]]:
+		var s := Sprite2D.new()
+		s.texture = spec[0]
+		s.centered = false
+		s.position = spec[1]
+		s.hframes = 4
+		s.z_index = 3
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_interior.entities.add_child(s)
+		_fx.append(s)
+
 func _exit_tree() -> void:
+	_set_pot_fx(false)
 	_restore_pools()
 
 func _process(delta: float) -> void:
 	_clock += delta
+	if _fx.size() == 2 and is_instance_valid(_fx[0]) and is_instance_valid(_fx[1]):
+		_fx[0].frame = int(_clock * 4.0) % 4
+		_fx[1].frame = int(_clock * 5.0) % 4
 	if _inside and _applied.get(&"avo", &"") == NAP and _bubble != null and _bubble.get_parent() != null \
 			and not _bubble.is_showing() and _clock >= _next_zzz:
 		_bubble.say("Zzz...", 4.0)

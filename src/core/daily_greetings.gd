@@ -22,8 +22,10 @@ static func take(who: StringName) -> Array[DialogLine]:
 			out.append(DialogLine.narration("A mãe te dá um beijinho na cabeça."))
 			out.append(DialogLine.say(&"mae", "Bom dia, meu bem! Dormiu bem?"))
 			out[1].mood = &"alegre"
+			out[1].reaction = &"carinho"
 		GRANDMA:
 			out.append(DialogLine.narration("Você pede a bênção da vó."))
 			out.append(DialogLine.say(&"avo", "Deus lhe dê saúde!"))
 			out[1].mood = &"alegre"
+			out[1].reaction = &"carinho"
 	return out

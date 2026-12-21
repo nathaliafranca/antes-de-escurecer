@@ -356,13 +356,16 @@ class _RainGlass extends Node2D:
 		_t += delta
 		queue_redraw()
 
+	## Cada janela usa a faixa de vidro com chuva do seu tamanho (fx_vidro_LxA.png, 8 quadros a 8/s).
 	func _draw() -> void:
 		if model == null or model.intensity <= 0.05:
 			return
+		var frame := int(_t * 8.0) % 8
 		for r in rects:
-			draw_rect(r, Color(0.43, 0.5, 0.6, 0.75 * model.intensity))
-			var drops := int(r.size.x / 6.0)
-			for i in drops:
-				var x: float = r.position.x + 3.0 + i * 6.0
-				var y: float = r.position.y + fmod(_t * (30.0 + i * 4.0) + i * 9.0, r.size.y)
-				draw_rect(Rect2(x, y, 1, 3), Color(0.8, 0.9, 1.0, 0.8))
+			var path := "res://assets/fx/rotinas/fx_vidro_%dx%d.png" % [int(r.size.x), int(r.size.y)]
+			if ResourceLoader.exists(path):
+				var tex: Texture2D = load(path)
+				var w := int(r.size.x)
+				draw_texture_rect_region(tex, r, Rect2(frame * w, 0, w, int(r.size.y)), Color(1, 1, 1, model.intensity))
+			else:
+				draw_rect(r, Color(0.43, 0.5, 0.6, 0.75 * model.intensity))
