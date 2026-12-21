@@ -37,6 +37,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
+| 🟦 | Cadeiras de madeira da cozinha | prop | P1 | [Cadeiras laterais](../art_source/cadeiras/previa.png) viradas para a mesa, com o encosto atrás da vó. |
 | ⬜ | Margarina Qualy (pote reaproveitado) | prop | P1 | A pegadinha clássica: abrir achando que é margarina e ter outra coisa dentro (feijão, linha, parafusos) ? |
 | ⬜ | Filtro de barro | prop | P0 | Beber água (sede); mãe aumenta a paciência se não deixar a água acabar? |
 | ⬜ | Jarra de abacaxi | prop | P2 | Suco na mesa; "o jarro bom" que não pode quebrar ? |
