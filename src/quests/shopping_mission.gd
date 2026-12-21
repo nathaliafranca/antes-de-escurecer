@@ -21,12 +21,27 @@ var state: StringName = NOT_STARTED
 var ending: StringName = &""
 ## Troco que o jogador recebeu (centavos).
 var change_cents := 0
+## O pedido de hoje (muda a cada dia; ver ShoppingOrder).
+var order: ShoppingOrder = ShoppingOrder.default_order()
 
 func reset() -> void:
 	state = NOT_STARTED
 	ending = &""
 	change_cents = 0
+	order = ShoppingOrder.default_order()
 	state_changed.emit(state)
+
+## Um dia novo: se a missão de ontem foi entregue (ou nem começou), a vó pede o pedido de hoje.
+## Uma missão em andamento mantém o pedido dela.
+func start_day(day: int) -> void:
+	if state == DELIVERED:
+		state = NOT_STARTED
+		ending = &""
+		change_cents = 0
+		order = ShoppingOrder.for_day(day)
+		state_changed.emit(state)
+	elif state == NOT_STARTED:
+		order = ShoppingOrder.for_day(day)
 
 ## A vó entrega a lista e a nota de R$ 5. Falha (sem mudar nada) se não couber no bolso.
 func ask(inventory: Inventory) -> bool:

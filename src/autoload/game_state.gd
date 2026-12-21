@@ -127,6 +127,7 @@ func start_new_day() -> void:
 	save_progress()
 
 func _begin_day() -> void:
+	shopping.start_day(day)
 	_last_minute = -1
 	_called_for_time = false
 	_called_for_patience = false
@@ -236,7 +237,8 @@ func export_progress() -> Dictionary:
 		items[String(id)] = inventory.count(id)
 	return {"phone": phone.to_dict(), "notebook": events, "morning": morning.to_dict(),
 			"chore": String(chore.state), "inventory": items,
-			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
+			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents,
+					"order": shopping.order.to_dict()},
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
 			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict(), "album": album.to_dict()}
@@ -258,6 +260,9 @@ func import_progress(data: Dictionary) -> void:
 		shopping.state = StringName(sh.get("state", "not_started"))
 		shopping.ending = StringName(sh.get("ending", ""))
 		shopping.change_cents = int(sh.get("change", 0))
+		shopping.order = ShoppingOrder.default_order()
+		if sh.has("order"):
+			shopping.order.from_dict(sh["order"])      # save antigo: o pedido de sempre
 		shopping.state_changed.emit(shopping.state)
 	house.beans_discovered = bool(data.get("beans", false))
 	energy.value = clampf(float(data.get("energy", energy.max_value)), 0.0, energy.max_value)

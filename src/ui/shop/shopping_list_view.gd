@@ -11,6 +11,7 @@ const MODAL := &"lista"
 var _open := false
 var _blocked := 0       # diálogos, recompensas e outras telas abertas
 var _shown_at := 0
+var _sheet: OrderSheet
 
 func _ready() -> void:
 	layer = 5
@@ -36,6 +37,7 @@ func open() -> void:
 		return
 	_open = true
 	_shown_at = Time.get_ticks_msec()
+	_sheet.show_order(GameState.shopping.order)          # a lista de hoje
 	visible = true
 	GameClock.hold(HOLD)
 	EventBus.modal_opened.emit(MODAL)
@@ -66,18 +68,9 @@ func _build() -> void:
 	dim.size = Vector2(480, 270)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
-	var sheet := TextureRect.new()
-	sheet.texture = TEX_PAPEL
-	sheet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sheet.position = Vector2(148, 40)
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(sheet)
-	var paper := TextureRect.new()
-	paper.texture = TEX_LISTA
-	paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	paper.position = Vector2(148, 40)
-	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(paper)
+	_sheet = OrderSheet.new()
+	_sheet.position = Vector2(148, 40)
+	add_child(_sheet)
 	var hint := Label.new()
 	hint.text = "[L] Fechar"
 	hint.position = Vector2(0, 228)

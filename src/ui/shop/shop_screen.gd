@@ -30,6 +30,8 @@ const COLOR_HINT := Color("97DDD1")
 ## Posição (no papel da lista) do visto de cada item da lista da vó.
 const CHECK_POS := [Vector2(24, 45), Vector2(24, 68), Vector2(24, 91)]
 
+## O pedido de hoje (quem abre o balcão passa o da missão); a sacola começa vazia.
+var order: ShoppingOrder = ShoppingOrder.default_order()
 var cart := ShoppingCart.new()
 ## "balcao" ou "caixa".
 var stage: StringName = &"balcao"
@@ -41,7 +43,8 @@ var _shown_at := 0
 var _root: Control
 var _cells: Array[Control] = []
 var _marks: Array[TextureRect] = []
-var _list_marks: Array[TextureRect] = []
+var _counts: Array[Label] = []         # a quantidade de cada produto na sacola (aparece com 2 ou mais)
+var _sheet: OrderSheet
 var _focus: Panel
 var _status: Label
 var _message: Label
@@ -63,7 +66,8 @@ func is_open() -> bool:
 
 ## Abre o balcão com a sacola vazia. `caption` é a fala do Seu Zé no alto da tela.
 func open(caption: String = "\"Ô, freguesia! O que vai levar hoje?\"") -> void:
-	cart = ShoppingCart.new()
+	order = GameState.shopping.order
+	cart = ShoppingCart.new(order)
 	stage = &"balcao"
 	cursor = 0
 	message = ""
@@ -103,6 +107,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		if Time.get_ticks_msec() - _shown_at >= 200:   # o E que abriu a tela não vale aqui
 			confirm()
+	elif event is InputEventKey and (event.keycode == KEY_X or event.keycode == KEY_BACKSPACE):
+		remove_one()
 	elif event is InputEventKey and (event.keycode == KEY_ESCAPE or event.keycode == KEY_Q):
 		back()
 
@@ -118,12 +124,18 @@ func move(dir: Vector2i) -> void:
 	message = ""
 	_refresh()
 
+## X ou Backspace: tira uma unidade do produto sob o cursor (só no balcão).
+func remove_one() -> void:
+	if stage == &"balcao" and cursor < CELL_CHECKOUT:
+		message = "" if cart.remove(ShoppingCart.PRODUCTS.keys()[cursor]) else "Esse não está na sacola."
+		_refresh()
+
 func confirm() -> void:
 	if stage == &"balcao":
 		if cursor == CELL_CHECKOUT:
 			_go_to_checkout()
 		else:
-			message = cart.toggle(ShoppingCart.PRODUCTS.keys()[cursor])
+			message = cart.add(ShoppingCart.PRODUCTS.keys()[cursor])
 	else:
 		match cursor:
 			0:
@@ -170,17 +182,19 @@ func _refresh() -> void:
 	_grid.visible = stage == &"balcao"
 	_receipt.visible = stage == &"caixa"
 	for i in 5:
-		_marks[i].visible = cart.has(ShoppingCart.PRODUCTS.keys()[i])
-	for i in ShoppingCart.LIST.size():
-		_list_marks[i].visible = cart.has(ShoppingCart.LIST[i])
+		var id: StringName = ShoppingCart.PRODUCTS.keys()[i]
+		_marks[i].visible = cart.has(id)
+		_counts[i].text = "×%d" % cart.count(id)
+		_counts[i].visible = cart.count(id) > 1
+	_sheet.show_order(order, cart)
 	_status.visible = stage == &"balcao"
 	_status.text = "Na sacola %s   Da vó %s   Troco %s" % [Money.format(cart.total()),
-			Money.format(ShoppingCart.BUDGET), Money.format(cart.change())]
+			Money.format(cart.order.budget), Money.format(cart.change())]
 	if stage == &"balcao":
 		_focus.position = _cell_position(cursor) - Vector2(2, 2)
 		_focus.size = CARD + Vector2(4, 4)
 		_focus.visible = true
-		_hint.text = "[Setas] Escolher   [E] Pôr / Tirar   [Esc] Sair"
+		_hint.text = "[Setas] Escolher   [E] Pôr 1   [X] Tirar 1   [Esc] Sair"
 	else:
 		_focus.visible = false
 		_receipt_body.text = _receipt_text()
@@ -191,8 +205,10 @@ func _refresh() -> void:
 
 func _receipt_text() -> String:
 	var lines: Array[String] = []
-	for id in cart.selected:
-		lines.append("%s  %s" % [ShoppingCart.product_name(id), Money.format(ShoppingCart.price(id))])
+	for id in ShoppingCart.PRODUCTS:
+		if cart.count(id) > 0:
+			lines.append("%s%s  %s" % [ShoppingCart.product_name(id), " ×%d" % cart.count(id) if cart.count(id) > 1 else "",
+					Money.format(ShoppingCart.price(id) * cart.count(id))])
 	if cart.bala:
 		lines.append("Bala  %s" % Money.format(ShoppingCart.BALA_PRICE))
 	lines.append("Total  %s" % Money.format(cart.total()))
@@ -253,6 +269,16 @@ func _build() -> void:
 			mark.visible = false
 			card.add_child(mark)
 			_marks.append(mark)
+			var qty := Label.new()
+			qty.position = Vector2(2, 6)
+			qty.size = Vector2(30, 14)
+			qty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			qty.add_theme_font_override("font", FONT)
+			qty.add_theme_font_size_override("font_size", 12)
+			qty.add_theme_color_override("font_color", COLOR_DARK)
+			qty.visible = false
+			card.add_child(qty)
+			_counts.append(qty)
 		else:
 			_card_label(card, "Ir ao caixa", 30)
 	_focus = Panel.new()
@@ -263,26 +289,10 @@ func _build() -> void:
 	_focus.add_theme_stylebox_override("panel", style)
 	_focus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_grid.add_child(_focus)
-	# lista da vó (sempre à vista) com os vistos
-	var sheet := TextureRect.new()
-	sheet.texture = TEX_PAPEL
-	sheet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sheet.position = Vector2(292, 36)
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(sheet)
-	var list := TextureRect.new()
-	list.texture = TEX_LISTA
-	list.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	list.position = Vector2(292, 36)
-	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(list)
-	for i in ShoppingCart.LIST.size():
-		var mark := TextureRect.new()
-		mark.texture = TEX_VISTO
-		mark.position = CHECK_POS[i]
-		mark.visible = false
-		list.add_child(mark)
-		_list_marks.append(mark)
+	# a lista da vó (sempre à vista): a do dia 1 desenhada ou o pedido do dia escrito, com os vistos
+	_sheet = OrderSheet.new()
+	_sheet.position = Vector2(292, 36)
+	_root.add_child(_sheet)
 	var note := TextureRect.new()
 	note.texture = TEX_NOTA
 	note.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

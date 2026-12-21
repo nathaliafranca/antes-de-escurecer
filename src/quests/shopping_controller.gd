@@ -144,10 +144,10 @@ func _talk_to_seu_ze() -> void:
 		_say([SEU_ZE, ["\"Opa, seu bolso tá cheio demais! Guarda alguma coisa e volta.\""]])
 		return
 	if m.ending == ShoppingMission.ENDING_BALA:
-		_say([SEU_ZE, ["\"Prontinho! Aqui está a sacola.\"", "\"Com a bala, sobraram cinquenta centavos.\"",
+		_say([SEU_ZE, ["\"Prontinho! Aqui está a sacola.\"", "\"Com a bala, sobraram %s.\"" % Money.format(m.change_cents),
 			"Você recebeu a sacola, o troco e uma bala."]])
 	else:
-		_say([SEU_ZE, ["\"Prontinho! Aqui está a sacola.\"", "\"E sessenta centavos de troco. Confere aí!\"",
+		_say([SEU_ZE, ["\"Prontinho! Aqui está a sacola.\"", "\"E %s de troco. Confere aí!\"" % Money.format(m.change_cents),
 			"Você recebeu a sacola e o troco."], &"alegre"])
 
 ## args = [quem fala, [falas], (humor opcional)].
