@@ -1,8 +1,18 @@
 # Revisão visual da fase 1
 
-[Comparador local de 16 casos](telas.html) · [Camadas editáveis](telas.ora)
+[Comparador local de 20 casos](telas.html) · [Camadas editáveis](telas.ora)
 
 As capturas são da versão de engenharia 7d10ad4, das mesmas cenas após receber a arte em b9b7db8 e da seleção em abdcca2. A revisão foi feita no Godot 4.8 em 480×270 com persistência desativada. Foram simulados horários, conteúdo da mochila e telas de resultado para conferir a composição. Os testes de layout não validam pontuação, passagem de tempo real, áudio ou gravação. As imagens de proposta não representam mudanças já incorporadas à engenharia.
+
+## Soneca e fim do dia
+
+Na versão 557e584, a transição escura na camada 8 cobre o resumo na camada 3. No teste isolado, elevar DayEndScreen para 9 manteve o quarto escuro e o texto legível. Ocultar a instrução de deitar ao iniciar a soneca. Quando a criança já estiver dormindo, usar “[E] Acordar no dia seguinte”. Conferir também o encerramento das 18h antes de integrar a mudança.
+
+A sequência simulada de troca de camiseta, soneca e despertar chegou ao dia 2 às 08h com a camiseta Pitanga e a fala sobre a soneca. A continuidade foi conferida na mesma sessão.
+
+## Convites na rua
+
+Na versão 7cf1529, às 15h simuladas, os diálogos de Bia e Dudu aparecem com seus retratos. O balão “Bora brincar?” encobre o início do pedido da mãe. Ocultar o convite flutuante enquanto o pedido estiver visível e preservar a conversa com cada amigo.
 
 ## Sala e recados
 
