@@ -1,56 +1,130 @@
-[gd_resource type="Resource" script_class="PlayerAppearance" load_steps=18 format=3]
+[gd_resource type="Resource" script_class="PlayerAppearance" load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://src/entities/player/player_appearance.gd" id="a"]
 [ext_resource type="Script" path="res://src/entities/player/character_layer.gd" id="l"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_idle.png" id="body_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_walk.png" id="body_walk"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_idle.png" id="footwear_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_walk.png" id="footwear_walk"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_idle.png" id="outfit_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_walk.png" id="outfit_walk"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_idle.png" id="eyes_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_walk.png" id="eyes_walk"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_idle.png" id="hair_front_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_walk.png" id="hair_front_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/accessory/char_player_accessory_reparo_comemorar.png" id="char_player_accessory_reparo_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/accessory/char_player_accessory_reparo_consertar.png" id="char_player_accessory_reparo_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_comemorar.png" id="char_player_body_base_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_consertar.png" id="char_player_body_base_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_idle.png" id="char_player_body_base_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_sentar.png" id="char_player_body_base_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/body/char_player_body_base_walk.png" id="char_player_body_base_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_comemorar.png" id="char_player_eyes_padrao_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_consertar.png" id="char_player_eyes_padrao_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_idle.png" id="char_player_eyes_padrao_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_sentar.png" id="char_player_eyes_padrao_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/eyes/char_player_eyes_padrao_walk.png" id="char_player_eyes_padrao_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_comemorar.png" id="char_player_footwear_chinelo_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_idle.png" id="char_player_footwear_chinelo_consertado_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_sentar.png" id="char_player_footwear_chinelo_consertado_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertado_walk.png" id="char_player_footwear_chinelo_consertado_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_consertar.png" id="char_player_footwear_chinelo_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_idle.png" id="char_player_footwear_chinelo_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_inteiro_sentar.png" id="char_player_footwear_chinelo_inteiro_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_quebrado_idle.png" id="char_player_footwear_chinelo_quebrado_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_quebrado_walk.png" id="char_player_footwear_chinelo_quebrado_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_sentar.png" id="char_player_footwear_chinelo_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/footwear/char_player_footwear_chinelo_walk.png" id="char_player_footwear_chinelo_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_comemorar.png" id="char_player_hair_front_cacheado_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_consertar.png" id="char_player_hair_front_cacheado_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_idle.png" id="char_player_hair_front_cacheado_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_sentar.png" id="char_player_hair_front_cacheado_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/hair_front/char_player_hair_front_cacheado_walk.png" id="char_player_hair_front_cacheado_walk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_comemorar.png" id="char_player_outfit_sol_comemorar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_consertar.png" id="char_player_outfit_sol_consertar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_idle.png" id="char_player_outfit_sol_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_sentar.png" id="char_player_outfit_sol_sentar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/outfit/char_player_outfit_sol_walk.png" id="char_player_outfit_sol_walk"]
 
 [sub_resource type="Resource" id="layer_body"]
 script = ExtResource("l")
 id = &"body"
-idle = ExtResource("body_idle")
-walk = ExtResource("body_walk")
+idle = ExtResource("char_player_body_base_idle")
+walk = ExtResource("char_player_body_base_walk")
 ramp = &"skin"
+clips = {
+&"sentar": ExtResource("char_player_body_base_sentar"),
+&"consertar": ExtResource("char_player_body_base_consertar"),
+&"comemorar": ExtResource("char_player_body_base_comemorar")
+}
 
 [sub_resource type="Resource" id="layer_footwear"]
 script = ExtResource("l")
 id = &"footwear"
-idle = ExtResource("footwear_idle")
-walk = ExtResource("footwear_walk")
+idle = ExtResource("char_player_footwear_chinelo_idle")
+walk = ExtResource("char_player_footwear_chinelo_walk")
 ramp = &""
+clips = {
+&"sentar": ExtResource("char_player_footwear_chinelo_sentar"),
+&"consertar": ExtResource("char_player_footwear_chinelo_consertar"),
+&"comemorar": ExtResource("char_player_footwear_chinelo_comemorar")
+}
+variants = {
+&"idle": {
+&"idle": ExtResource("char_player_footwear_chinelo_idle"),
+&"walk": ExtResource("char_player_footwear_chinelo_walk"),
+&"sentar": ExtResource("char_player_footwear_chinelo_inteiro_sentar")
+},
+&"broken": {
+&"idle": ExtResource("char_player_footwear_chinelo_quebrado_idle"),
+&"walk": ExtResource("char_player_footwear_chinelo_quebrado_walk"),
+&"sentar": ExtResource("char_player_footwear_chinelo_sentar")
+},
+&"fixed": {
+&"idle": ExtResource("char_player_footwear_chinelo_consertado_idle"),
+&"walk": ExtResource("char_player_footwear_chinelo_consertado_walk"),
+&"sentar": ExtResource("char_player_footwear_chinelo_consertado_sentar")
+}
+}
 
 [sub_resource type="Resource" id="layer_outfit"]
 script = ExtResource("l")
 id = &"outfit"
-idle = ExtResource("outfit_idle")
-walk = ExtResource("outfit_walk")
+idle = ExtResource("char_player_outfit_sol_idle")
+walk = ExtResource("char_player_outfit_sol_walk")
 ramp = &""
+clips = {
+&"sentar": ExtResource("char_player_outfit_sol_sentar"),
+&"consertar": ExtResource("char_player_outfit_sol_consertar"),
+&"comemorar": ExtResource("char_player_outfit_sol_comemorar")
+}
 
 [sub_resource type="Resource" id="layer_eyes"]
 script = ExtResource("l")
 id = &"eyes"
-idle = ExtResource("eyes_idle")
-walk = ExtResource("eyes_walk")
+idle = ExtResource("char_player_eyes_padrao_idle")
+walk = ExtResource("char_player_eyes_padrao_walk")
 ramp = &"eyes"
+clips = {
+&"sentar": ExtResource("char_player_eyes_padrao_sentar"),
+&"consertar": ExtResource("char_player_eyes_padrao_consertar"),
+&"comemorar": ExtResource("char_player_eyes_padrao_comemorar")
+}
 
 [sub_resource type="Resource" id="layer_hair_front"]
 script = ExtResource("l")
 id = &"hair_front"
-idle = ExtResource("hair_front_idle")
-walk = ExtResource("hair_front_walk")
+idle = ExtResource("char_player_hair_front_cacheado_idle")
+walk = ExtResource("char_player_hair_front_cacheado_walk")
 ramp = &"hair"
+clips = {
+&"sentar": ExtResource("char_player_hair_front_cacheado_sentar"),
+&"consertar": ExtResource("char_player_hair_front_cacheado_consertar"),
+&"comemorar": ExtResource("char_player_hair_front_cacheado_comemorar")
+}
+
+[sub_resource type="Resource" id="layer_accessory"]
+script = ExtResource("l")
+id = &"accessory"
+ramp = &""
+clips = {
+&"consertar": ExtResource("char_player_accessory_reparo_consertar"),
+&"comemorar": ExtResource("char_player_accessory_reparo_comemorar")
+}
 
 [resource]
 script = ExtResource("a")
-layers = Array[ExtResource("l")]([SubResource("layer_body"), SubResource("layer_footwear"), SubResource("layer_outfit"), SubResource("layer_eyes"), SubResource("layer_hair_front")])
+layers = Array[ExtResource("l")]([SubResource("layer_body"), SubResource("layer_footwear"), SubResource("layer_outfit"), SubResource("layer_eyes"), SubResource("layer_hair_front"), SubResource("layer_accessory")])
 skin_ramp = PackedColorArray(0.9372549019607843, 0.6627450980392157, 0.4745098039215686, 1, 0.8509803921568627, 0.5490196078431373, 0.3803921568627451, 1, 0.596078431372549, 0.33725490196078434, 0.23137254901960785, 1, 0.32941176470588235, 0.1843137254901961, 0.18823529411764706, 1)
 hair_ramp = PackedColorArray(0.596078431372549, 0.33725490196078434, 0.23137254901960785, 1, 0.4588235294117647, 0.25098039215686274, 0.20784313725490197, 1, 0.32941176470588235, 0.1843137254901961, 0.18823529411764706, 1, 0.2196078431372549, 0.12941176470588237, 0.16862745098039217, 1)
 eye_ramp = PackedColorArray(0.32941176470588235, 0.1843137254901961, 0.18823529411764706, 1, 0.2196078431372549, 0.12941176470588237, 0.16862745098039217, 1)

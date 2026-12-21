@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/entities/player/player.gd" id="1"]
 [ext_resource type="Script" path="res://src/components/state_machine.gd" id="2"]
@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://data/character/player_default.tres" id="8"]
 
 [ext_resource type="Texture2D" path="res://assets/fx/fx_shadow_s.png" id="9"]
+[ext_resource type="Script" path="res://src/entities/player/states/cutscene.gd" id="10"]
 
 [sub_resource type="CircleShape2D" id="detect"]
 radius = 10.0
@@ -59,3 +60,6 @@ script = ExtResource("4")
 
 [node name="Interacting" type="Node" parent="StateMachine"]
 script = ExtResource("5")
+
+[node name="Cutscene" type="Node" parent="StateMachine"]
+script = ExtResource("10")

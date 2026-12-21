@@ -23,6 +23,8 @@ func _ready() -> void:
 	EventBus.interaction_target_changed.connect(_on_target_changed)
 	EventBus.dialog_requested.connect(func(_l): _set_dialog_open(true))
 	EventBus.dialog_finished.connect(func(): _set_dialog_open(false))
+	EventBus.reward_requested.connect(func(_r): _set_dialog_open(true))
+	EventBus.reward_closed.connect(func(_id): _set_dialog_open(false))
 	EventBus.time_changed.connect(_on_time_changed)
 	EventBus.mother_called.connect(_on_mother_called)
 	EventBus.summons_started.connect(_on_summons_started)
@@ -94,10 +96,20 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 	slot.add_theme_stylebox_override("panel", style)
 	if item_id != &"":
 		var data := ItemDB.find(item_id)
-		var icon := ColorRect.new()
-		icon.color = data.color if data else Color.MAGENTA
-		icon.position = Vector2(5, 5)
-		icon.size = Vector2(12, 12)
+		var icon: Control
+		if data != null and data.icon != null:
+			var art := TextureRect.new()
+			art.texture = data.icon
+			art.position = Vector2(3, 3)
+			art.size = Vector2(16, 16)
+			art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			icon = art
+		else:
+			var square := ColorRect.new()
+			square.color = data.color if data else Color.MAGENTA
+			square.position = Vector2(5, 5)
+			square.size = Vector2(12, 12)
+			icon = square
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(icon)
 		var qty: int = stacks[item_id]

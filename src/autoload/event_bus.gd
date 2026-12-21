@@ -34,3 +34,9 @@ signal summons_ended(obeyed: bool)
 signal area_changed(area_id: StringName)
 ## O jogador entrou numa área e a transição terminou (a tela já clareou).
 signal area_entered(area_id: StringName)
+
+## Uma missão pede a tela de recompensa. `reward` é um RewardData. Se houver diálogo aberto,
+## a tela espera ele fechar; várias recompensas entram numa fila.
+signal reward_requested(reward: RewardData)
+## O jogador confirmou e a tela de recompensa fechou. `reward_id` é o id do RewardData.
+signal reward_closed(reward_id: StringName)

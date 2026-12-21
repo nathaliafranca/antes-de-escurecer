@@ -9,3 +9,9 @@ extends Resource
 @export var walk: Texture2D
 ## Rampa de cores que esta camada troca: "skin", "hair", "eyes" ou "" (nenhuma, cores fixas).
 @export var ramp: StringName = &""
+
+## Folhas das animações de cena: nome do clipe (sentar, consertar, comemorar) → Texture2D.
+@export var clips: Dictionary = {}
+## Variantes por estado da missão do chinelo (idle, broken, fixed) → {idle, walk, sentar} → Texture2D.
+## O que não estiver aqui usa `idle`/`walk` acima.
+@export var variants: Dictionary = {}

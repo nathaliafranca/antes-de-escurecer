@@ -221,16 +221,20 @@ func test_entrar_numa_sala_guarda_todo_o_cenario_e_voltar_restaura():
 	assert_eq(street.detachable_nodes().size(), before + 3, "mesmos nós de antes (+ chão, estruturas e objetos)")
 	assert_true(street.y_sort_enabled)
 
-func test_chinelo_missao_cadeira_e_lixo_seguem_funcionando_com_o_cenario():
+func test_cadeira_do_cenario_inicia_a_cena_de_sentar():
 	GameState.chinelo.on_walked(1000.0)
+	EventBus.dialog_finished.emit()
 	GameState.inventory.add(&"prego")
 	var chair: Interactable = street.interactables["e"]
 	assert_eq(chair.data.id, &"cadeira")
-	player.position = chair.position
+	player.position = Vector2(88, 158)
 	await wait_physics_frames(3)
 	assert_eq(player.get_node("InteractionDetector").target, chair)
 	chair.interact(player)
-	assert_eq(GameState.chinelo.state, ChineloQuest.FIXED)
+	await wait_physics_frames(2)
+	assert_true(street.get_node("ChairSequence").active, "a cadeira agora começa a cena")
+	assert_eq(GameState.chinelo.state, ChineloQuest.BROKEN, "o conserto não é mais imediato")
+	street.get_node("ChairSequence").cancel()
 
 func test_jogador_anda_pela_calcada_em_frente_as_tres_casas():
 	player.speed = 120.0
