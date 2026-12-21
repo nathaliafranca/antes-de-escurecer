@@ -113,4 +113,7 @@ func _collect(id: StringName) -> void:
 	if item == &"moeda_100":
 		lines.insert(1, "Uma moeda de um real! Essa é rara.")
 		GameState.note_event(&"moeda_de_um_real")
+	if GameSettings.snack_animations:
+		# a criança levanta a moeda; a conversa vem depois (o valor e o saldo já estão certos)
+		await (_street.get_node("SnackAnimator") as SnackAnimator).play(&"moeda")
 	EventBus.dialog_requested.emit(PackedStringArray(lines))

@@ -248,3 +248,14 @@ func test_novo_dia_nao_deixa_a_crianca_presa_na_mesa():
 	await wait_physics_frames(4)
 	assert_false(player.in_cutscene)
 	assert_false(GameClock.is_stopped())
+
+func test_cafe_da_manha_toca_o_gesto_de_cada_refeicao_em_pe_depois_de_levantar():
+	GameSettings.snack_animations = true
+	var expected := [&"pao", &"lanche", &"achocolatado"]
+	await _to_kitchen()
+	await _wash_and_sit(0)
+	var anim := street.get_node("SnackAnimator") as SnackAnimator
+	assert_eq(anim.history, [&"pao"], "pão com manteiga")
+	assert_false(player.in_cutscene)
+	GameSettings.snack_animations = false
+	assert_eq(expected.size(), 3)

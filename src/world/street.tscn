@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -49,6 +49,10 @@
 [ext_resource type="Script" path="res://src/ui/album/album_screen.gd" id="alb1"]
 
 [ext_resource type="Script" path="res://src/core/audio_director.gd" id="aud1"]
+
+[ext_resource type="Script" path="res://src/entities/player/snack_animator.gd" id="snk1"]
+
+[ext_resource type="Script" path="res://src/neighborhood/critter_controller.gd" id="crit1"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -173,3 +177,9 @@ script = ExtResource("alb1")
 
 [node name="AudioDirector" type="Node" parent="."]
 script = ExtResource("aud1")
+
+[node name="SnackAnimator" type="Node" parent="."]
+script = ExtResource("snk1")
+
+[node name="CritterController" type="Node" parent="."]
+script = ExtResource("crit1")

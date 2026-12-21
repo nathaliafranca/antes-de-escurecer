@@ -178,6 +178,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Chuva, respingos | P2 |
 | [Varal, mangas e tênis](../art_source/varal/varal.ora) | Codex (IA por código), paleta e sprites do projeto, licença do projeto, 21/12/2026 · P1 |
 | Filtro de luz do entardecer (shader/overlay) | P1 |
+| [Lanche, moeda e bichinhos](../art_source/lanche/lanche.ora) | Codex (IA por código), arte e paleta do projeto, licença do projeto, 21/12/2026 · P1 |
 | Balão de fala, exclamação, emoji (!) | P1 |
 
 **Registro de licenças · lixo** — Saco de lixo, inventário, arremesso e lixeira vazia ou cheia. `art_source/lixo`, `assets/sprites/props/lixo`, `assets/sprites/characters/player/accessory/lixo`, `assets/fx/lixo`, `assets/items/item_saco_lixo.png`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.

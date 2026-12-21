@@ -104,3 +104,7 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 1. **Braço da colheita:** a faixa é um retângulo de braço sobreposto à criança; conferir com os três cabelos e as três camisetas (hoje só o tom de pele é remapeado).
 2. **Vizinha recolhendo:** a faixa tem o corpo inteiro; a troca do corpo andando para a faixa acontece num único quadro (sem quadro de transição). Um quadro de "parar e olhar o varal" suavizaria.
 3. **Volta do varal:** quando ela volta, as roupas aparecem de uma vez; uma animação de pendurar as quatro peças fecharia o ciclo.
+
+## Sobras da rodada do lanche (PR #86): áudio e arte
+**Sons que faltam** (hoje só há o estouro do chiclete com o som de bolha, o plim da moeda e o canto provisório do pardal): mastigar e lamber (picolé, geladinho, pirulito, paçoca, salgadinho, pão), o gole de água e de achocolatado, o crocante da manga, o ronronar do gato, o piado dos pintinhos e o bater de asas do pardal.
+**Arte:** (1) as flores onde as borboletas rodam não têm lugar marcado no cenário: usei três pontos do gramado (346,256), (88,262) e (560,258); se houver flores desenhadas, me diga onde. (2) O gesto da moeda tem só quatro quadros; um quadro de "olhar a moeda" antes de levantá-la ajudaria. (3) O gato no muro tem 4 quadros de cochilo; um quadro de "acorda e olha para a criança" quando ela passa por perto daria vida.

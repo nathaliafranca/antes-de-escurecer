@@ -322,6 +322,12 @@ func _update_chickens(delta: float, frame: int) -> void:
 		var hop := absf(sin(_t * 14.0)) * 4.0 if _t < float(c["scare_until"]) else 0.0
 		node.offset = Vector2(0, -16 - hop)
 
+## Onde estão os pés da galinha `index` (os pintinhos vão atrás da primeira).
+func hen_feet(index: int) -> Vector2:
+	if index < 0 or index >= _chickens.size():
+		return Vector2.ZERO
+	return (_chickens[index]["node"] as Sprite2D).position
+
 ## Mexeu com uma galinha: ela pula, cacareja e segue a vida (falas que não repetem em seguida).
 func _chicken_react(index: int) -> void:
 	_chickens[index]["scare_until"] = _t + 1.2
