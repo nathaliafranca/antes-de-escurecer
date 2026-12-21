@@ -107,6 +107,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Asset | Prio |
 |---|---|
 | Sombras (círculo suave sob personagens e objetos) | P0 |
+| [Varal, mangas e tênis](../art_source/varal/varal.ora) | Codex (IA por código), paleta e sprites do projeto, licença do projeto, 21/12/2026 · P1 |
 | Poeira ao andar | P2 |
 | Chuva, respingos | P2 |
 | Filtro de luz do entardecer (shader/overlay) | P1 |
