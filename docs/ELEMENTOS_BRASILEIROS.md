@@ -35,6 +35,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ## 2. Cozinha e área de serviço
 
+- [x] Geladeira, congelador, pote de feijão, ventilador e interações da casa. [Arte e estudo interativo](../art_source/casa/casa.html) para avaliação. Integração no Godot pendente.
+
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
 | ⬜ | Margarina Qualy (pote reaproveitado) | prop | P1 | A pegadinha clássica: abrir achando que é margarina e ter outra coisa dentro (feijão, linha, parafusos) ? |
