@@ -59,6 +59,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
+| 🟦 | [Vó no sofá e recado da mãe](../art_source/telas/telas.html) | interface | P1 | Liberar a área da sala e manter o chamado legível. |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
 ## 4. Quintal e rua
