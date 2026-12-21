@@ -72,6 +72,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Cachorro | animal | P2 | O cachorro do vizinho (evento da bola) e vira-latas pela rua |
 
 ## 5. Brincadeiras
+🟦 **[Cinco brincadeiras](../art_source/brincar/previa.png)** · Cenários, gestos e resultados. Inclui a bola e o curativo do dedão.
+
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
 |---|---|---|---|---|
