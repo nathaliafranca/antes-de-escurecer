@@ -146,6 +146,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | [Missões, energia e sacolinha](../art_source/missoes/missoes.ora) · `assets/ui/missoes/` e `assets/items/item_sacola_plastica.png` · Codex (IA por código), arte original, licença do projeto, 21/12/2026 | P1 |
 | Relógio (HUD) | P0 |
 | Barra/indicador de paciência da mãe | P0 |
+| [Recados e lembranças](../art_source/recados/recados.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Caixa de diálogo, prompt "E: interagir" | P0 |
 | [Álbum de férias](../art_source/album/album.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Ícones: tubaína de saquinho, figurinhas, bolinha de gude, pipa, doces | P2 |
