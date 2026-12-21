@@ -1,6 +1,26 @@
 {
- "mae": {"name": "Mãe", "tag": "Em casa", "portrait": "res://assets/ui/portraits/familia/portrait_mae.png", "expressions": "res://assets/ui/portraits/familia/portrait_mae_expressoes.png"},
- "avo": {"name": "Vó", "tag": "Em casa", "portrait": "res://assets/ui/portraits/familia/portrait_avo.png", "expressions": "res://assets/ui/portraits/familia/portrait_avo_expressoes.png"},
- "vendeiro": {"name": "Seu Zé", "tag": "Venda Sol", "portrait": "res://assets/ui/portraits/familia/portrait_vendeiro.png", "expressions": "res://assets/ui/portraits/familia/portrait_vendeiro_expressoes.png"},
- "vizinha": {"name": "Vizinha", "tag": "Na rua"}
+ "mae": {
+  "name": "Mãe",
+  "tag": "Em casa",
+  "portrait": "res://assets/ui/portraits/familia/portrait_mae.png",
+  "expressions": "res://assets/ui/portraits/expressoes/portrait_mae_expressoes.png"
+ },
+ "avo": {
+  "name": "Vó",
+  "tag": "Em casa",
+  "portrait": "res://assets/ui/portraits/familia/portrait_avo.png",
+  "expressions": "res://assets/ui/portraits/expressoes/portrait_avo_expressoes.png"
+ },
+ "vendeiro": {
+  "name": "Seu Zé",
+  "tag": "Venda Sol",
+  "portrait": "res://assets/ui/portraits/familia/portrait_vendeiro.png",
+  "expressions": "res://assets/ui/portraits/expressoes/portrait_vendeiro_expressoes.png"
+ },
+ "vizinha": {
+  "name": "Vizinha",
+  "tag": "Na rua",
+  "portrait": "res://assets/ui/portraits/vizinha/portrait_vizinha.png",
+  "expressions": "res://assets/ui/portraits/vizinha/portrait_vizinha_expressoes.png"
+ }
 }

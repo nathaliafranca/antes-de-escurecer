@@ -8,7 +8,7 @@ signal closed
 
 const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
 const POTE: Texture2D = preload("res://assets/ui/casa/ui_pote_feijao.png")
-const FOTO: Texture2D = preload("res://assets/placeholder/ui_foto_estante.png")
+const FOTO: Texture2D = preload("res://assets/ui/vizinhanca/ui_foto_estante.png")
 const POTE_FRAME := Vector2i(64, 56)
 const POTE_FRAMES := 5
 const POTE_FPS := 7.0
@@ -79,7 +79,7 @@ func show_pote(open_already: bool = false) -> void:
 func show_photo() -> void:
 	kind = &"foto"
 	_art.texture = FOTO
-	_art.size = Vector2(FOTO.get_size() * 6)
+	_art.size = Vector2(FOTO.get_size() * 2)
 	_art.position = ((Vector2(480, 270) - _art.size) / 2.0).floor() - Vector2(0, 8)
 	_hint.text = "[E] Guardar a foto"
 	_begin()

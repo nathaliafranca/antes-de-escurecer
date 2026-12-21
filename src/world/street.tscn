@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -31,6 +31,9 @@
 [ext_resource type="Script" path="res://src/phone/phone_screen.gd" id="24"]
 [ext_resource type="Script" path="res://src/phone/phone_controller.gd" id="25"]
 [ext_resource type="Script" path="res://src/quests/morning_controller.gd" id="26"]
+[ext_resource type="Script" path="res://src/ui/title/title_screen.gd" id="27"]
+[ext_resource type="Script" path="res://src/ui/title/intro_screen.gd" id="28"]
+[ext_resource type="Script" path="res://src/ui/title/start_flow.gd" id="29"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -110,3 +113,12 @@ script = ExtResource("25")
 
 [node name="MorningController" type="Node" parent="."]
 script = ExtResource("26")
+
+[node name="TitleScreen" type="CanvasLayer" parent="."]
+script = ExtResource("27")
+
+[node name="IntroScreen" type="CanvasLayer" parent="."]
+script = ExtResource("28")
+
+[node name="StartFlow" type="Node" parent="."]
+script = ExtResource("29")

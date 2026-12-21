@@ -4,11 +4,17 @@ extends RefCounted
 ## outras cores de pele e cabelo. Resultado: folha parada 24×128 (4 direções), pronta para NpcActor.
 
 static func idle_sheet(appearance: PlayerAppearance, skin: PackedColorArray, hair: PackedColorArray) -> Texture2D:
-	var out := Image.create(24, 128, false, Image.FORMAT_RGBA8)
+	return sheet(appearance, skin, hair, &"idle")
+
+## Folha andando 96×128 (4 quadros × 4 direções) ou parada 24×128, montada das camadas.
+static func sheet(appearance: PlayerAppearance, skin: PackedColorArray, hair: PackedColorArray, pose: StringName) -> Texture2D:
+	var width := 96 if pose == &"walk" else 24
+	var out := Image.create(width, 128, false, Image.FORMAT_RGBA8)
 	for layer in appearance.layers:
-		if layer.idle == null:
+		var tex: Texture2D = layer.walk if pose == &"walk" else layer.idle
+		if tex == null:
 			continue
-		var img := layer.idle.get_image()
+		var img := tex.get_image()
 		img.convert(Image.FORMAT_RGBA8)
 		var targets := PackedColorArray()
 		match layer.ramp:
@@ -20,5 +26,5 @@ static func idle_sheet(appearance: PlayerAppearance, skin: PackedColorArray, hai
 				targets = appearance.eye_ramp
 		if not targets.is_empty():
 			img = PaletteSwap.apply(img, CharacterPalette.keys_for(layer.ramp), targets)
-		out.blend_rect(img, Rect2i(0, 0, 24, 128), Vector2i.ZERO)
+		out.blend_rect(img, Rect2i(0, 0, width, 128), Vector2i.ZERO)
 	return ImageTexture.create_from_image(out)
