@@ -63,6 +63,8 @@ func test_hud_mostra_o_objetivo_e_muda_quando_pega_o_prego():
 	var label: Label = street.get_node("HUD/QuestLabel")
 	assert_false(label.visible)
 	await _break_chinelo()
+	assert_false(label.visible, "o cartão de missão sai de cena enquanto o diálogo está aberto")
+	await _close_dialog()
 	assert_true(label.visible)
 	assert_string_contains(label.text, "Achar um prego")
 	GameState.inventory.add(&"prego")
