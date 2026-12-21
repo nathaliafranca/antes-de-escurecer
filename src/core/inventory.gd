@@ -31,6 +31,21 @@ func remove(item_id: StringName, quantity: int = 1) -> bool:
 	changed.emit()
 	return true
 
+## Cabe tudo? Simula tirar `removes` e pôr `adds` (id → quantidade) sem mexer no inventário.
+func can_fit(adds: Dictionary, removes: Dictionary) -> bool:
+	var stacks := _stacks.duplicate()
+	for id in removes:
+		var left: int = int(stacks.get(id, 0)) - int(removes[id])
+		if left < 0:
+			return false
+		if left == 0:
+			stacks.erase(id)
+		else:
+			stacks[id] = left
+	for id in adds:
+		stacks[id] = int(stacks.get(id, 0)) + int(adds[id])
+	return stacks.size() <= capacity
+
 func count(item_id: StringName) -> int:
 	return _stacks.get(item_id, 0)
 

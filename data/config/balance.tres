@@ -24,6 +24,6 @@ summons_ignored_penalty = 15.0
 water_from_minutes = 1050
 lockout_base_chance = 0.15
 lockout_patience_factor = 0.5
-inventory_capacity = 6
+inventory_capacity = 8
 chinelo_break_after_walk_seconds = 20.0
 chinelo_broken_speed_multiplier = 0.6

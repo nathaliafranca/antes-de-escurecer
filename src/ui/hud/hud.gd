@@ -25,6 +25,8 @@ func _ready() -> void:
 	EventBus.dialog_finished.connect(func(): _set_dialog_open(false))
 	EventBus.reward_requested.connect(func(_r): _set_dialog_open(true))
 	EventBus.reward_closed.connect(func(_id): _set_dialog_open(false))
+	EventBus.modal_opened.connect(func(_id): _set_dialog_open(true))
+	EventBus.modal_closed.connect(func(_id): _set_dialog_open(false))
 	EventBus.time_changed.connect(_on_time_changed)
 	EventBus.mother_called.connect(_on_mother_called)
 	EventBus.summons_started.connect(_on_summons_started)
@@ -34,6 +36,7 @@ func _ready() -> void:
 	GameState.inventory.changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
 	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
+	GameState.shopping.state_changed.connect(func(_s): _update_quest())
 	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
 	GameState.inventory.changed.connect(_update_prompt)
 	patience_bar.max_value = GameState.patience.max_value
@@ -58,7 +61,7 @@ func _update_prompt() -> void:
 		prompt.text = "E: %s" % _target.get_prompt()
 
 func _update_quest() -> void:
-	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory)
+	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping)
 	quest_label.visible = not objectives.is_empty()
 	quest_label.text = ObjectiveList.as_text(objectives)
 

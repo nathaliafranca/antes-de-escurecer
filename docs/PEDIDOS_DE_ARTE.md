@@ -15,3 +15,11 @@ Ao refazer a arte, manter nomes e medidas, para entrar sem mudança de código:
 - Sprites de adulto: quadro **24×40**, âncora centro-base, linhas baixo/esquerda/direita/cima, parado (24×160) e, se houver, andando (96×160).
 - Retratos: **48×48**, um por personagem (mãe, vó, Seu Zé), mesmo enquadramento.
 - Caminho: `assets/sprites/npcs/<nome>/npc_<nome>_idle.png` e `assets/ui/portraits/` conforme `docs/ASSETS.md`.
+
+## Compras da Vó
+| O quê | Hoje | Pedido |
+|---|---|---|
+| Ícone da nota de R$ 5 (inventário) | `assets/placeholder/item_nota_cinco.png` (provisório) | 16×16, nota de cinco reais (pode derivar de `ui_nota_cinco.png`) |
+| Moedas no inventário | as duas usam `item_moeda.png` | 16×16 separados: moeda de 50 e de 10 centavos (derivar de `ui_moeda_50/10`) |
+| Sacola de compras na mão | não aparece na mão (só ícone) | mesmo formato do saco de lixo: sprite ~10×12 ancorado na alça; engenharia cria o `CarryItem` |
+| Seu Zé, vó e mãe | arte atual | ver seção NPCs: nenhuma mudança de código ao trocar |

@@ -42,5 +42,9 @@ signal reward_requested(reward: RewardData)
 ## Ids usados: &"sfx_saco_plastico" (saco farfalhando), &"sfx_lixeira_impacto" (saco batendo na lixeira).
 signal sfx_requested(sfx_id: StringName)
 
+## Uma tela própria (ex.: o balcão da venda) abriu/fechou: o jogador fica parado enquanto isso.
+signal modal_opened(modal_id: StringName)
+signal modal_closed(modal_id: StringName)
+
 ## O jogador confirmou e a tela de recompensa fechou. `reward_id` é o id do RewardData.
 signal reward_closed(reward_id: StringName)
