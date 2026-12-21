@@ -137,3 +137,18 @@ func test_a_vo_trata_o_dedao_com_a_vista_do_dedao_e_cura():
 	EventBus.dialog_finished.emit()
 	await wait_physics_frames(3)
 	assert_false(is_instance_valid(view) and view.is_inside_tree(), "a vista some no fim")
+
+func test_dicas_e_mensagens_cabem_na_largura_util_da_placa():
+	var font: FontFile = load("res://assets/fonts/varanda.fnt")
+	for i in [0, 1, 2, 3, 9]:
+		assert_lte(font.get_string_size(MinigameModel.HINTS[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x, 330.0, MinigameModel.HINTS[i])
+		assert_lte(font.get_string_size(MinigameModel.NAMES[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x, 330.0)
+	for t in ["Pisou na linha! Volta ao 1 (2 tentativas).", "Chutou demais, por cima!", "Bola mole, nem chegou lá! (0)"]:
+		for line in PocketScreens.wrap_text(t, MinigameScreen.MESSAGE_WIDTH):
+			assert_lte(font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x, MinigameScreen.MESSAGE_WIDTH)
+
+func test_placas_novas_e_posicoes_da_revisao():
+	assert_eq(load(MinigameScreen.TITLE_PLATE).get_size(), Vector2(342, 46))
+	assert_eq(load(MinigameScreen.CONTROLS_PLATE).get_size(), Vector2(360, 18))
+	assert_eq(MinigameScreen.RESULT_AT, Vector2(100, 104))
+	assert_gt(MinigameScreen.BALL_START.x, 240.0, "a bola começa ao lado do pé")
