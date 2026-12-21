@@ -14,6 +14,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 ---
 
+🟦 Mochila, moedas, guloseimas e caderno de férias. [Prévia](../art_source/bolso/previa.png) para avaliação. Integração no Godot pendente.
+
 ## 1. Roupas (camisetas)
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
