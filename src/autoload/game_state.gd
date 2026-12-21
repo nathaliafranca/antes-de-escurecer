@@ -33,6 +33,7 @@ var notebook_events: Array[StringName] = []
 ## A chuva (WeatherModel) e como a criança está (molhada).
 var weather: WeatherModel
 var condition: PlayerCondition
+var records := MinigameRecords.new()
 ## Minuto do dia em que a chuva começa (-1 = hoje não chove).
 var rain_start_minute := -1
 ## Quantas vezes a mãe chamou hoje (chamados no portão e avisos). Usado nas falas da vizinhança.
@@ -102,6 +103,7 @@ func start_new_game() -> void:
 	garden.reset()
 	collectibles.reset()
 	notebook_events.clear()
+	records.reset()
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false
@@ -221,7 +223,8 @@ func export_progress() -> Dictionary:
 			"chore": String(chore.state), "inventory": items,
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
-			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict()}
+			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
+			"records": records.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -247,6 +250,7 @@ func import_progress(data: Dictionary) -> void:
 	collectibles.from_array(data.get("collected", []))
 	garden.from_dict(data.get("garden", {}))
 	mango.from_dict(data.get("mango", {}))
+	records.from_dict(data.get("records", {}))
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):

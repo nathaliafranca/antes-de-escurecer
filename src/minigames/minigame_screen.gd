@@ -26,6 +26,10 @@ const MINUTES_PER_GAME := 15
 const MIN_ENERGY := 10.0
 
 var model := MinigameModel.new()
+var chinelo := ChineloGame.new()
+## Qual brincadeira está em jogo (0 = gol de chinelo, que tem regra própria).
+var current := 0
+var new_record := false
 ## "hub" (lista), "play" ou "result".
 var mode: StringName = &"hub"
 var hub_cursor := 0
@@ -45,6 +49,7 @@ func _ready() -> void:
 	_canvas.draw.connect(_draw_screen)
 	add_child(_canvas)
 	model.finished.connect(_on_finished)
+	chinelo.finished.connect(_on_chinelo_finished)
 	EventBus.day_started.connect(func(_d): close())
 
 func is_open() -> bool:
@@ -68,6 +73,7 @@ func close() -> void:
 	_open = false
 	visible = false
 	model.running = false
+	chinelo.phase = &"idle"
 	EventBus.modal_closed.emit(MODAL)
 	closed.emit()
 
@@ -78,23 +84,41 @@ func play(index: int) -> void:
 		_canvas.queue_redraw()
 		return
 	GameState.energy.spend(ENERGY_COST)
-	model.start(index)
+	current = index
+	new_record = false
+	if index == 0:
+		chinelo.start()
+	else:
+		model.start(index)
 	mode = &"play"
 	_canvas.queue_redraw()
 
 func _on_finished(ok: bool) -> void:
+	_finish(model.game, ok)
+
+func _on_chinelo_finished(ok: bool) -> void:
+	new_record = GameState.records.submit(0, chinelo.points, chinelo.stars)
+	GameState.save_progress()
+	if chinelo.hurt:
+		GameState.condition.hurt_toe()
+	_finish(0, ok)
+
+func _finish(game: int, ok: bool) -> void:
 	last_ok = ok
 	mode = &"result"
 	GameClock.tick(float(MINUTES_PER_GAME) / maxf(GameClock.model.rate, 0.001))     # o tempo do jogo passa
-	if MinigameModel.DIRTY.has(model.game):
+	if MinigameModel.DIRTY.has(game):
 		GameState.condition.walk_outdoors(1000.0, BALANCE.dirty_feet_after_seconds)   # sujou o pé
 	if ok:
-		GameState.note_event(MinigameModel.MEMORY_IDS[model.game])
+		GameState.note_event(MinigameModel.MEMORY_IDS[game])
 	_canvas.queue_redraw()
 
 func _process(delta: float) -> void:
 	if _open and mode == &"play":
-		model.tick(delta)
+		if current == 0:
+			chinelo.tick(delta)
+		else:
+			model.tick(delta)
 		_canvas.queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -120,7 +144,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		&"play":
 			if escape:
 				model.running = false
+				chinelo.phase = &"idle"
 				mode = &"hub"
+			elif current == 0:
+				if left or right or confirm:
+					chinelo.press()
 			elif model.cell_count() > 0 and (left or right):
 				model.select(-1 if left else 1)
 			elif model.cell_count() > 0 and confirm:
@@ -135,7 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if escape:
 				mode = &"hub"
 			elif confirm:
-				play(model.game)
+				play(current)
 	_canvas.queue_redraw()
 
 # --- desenho ---
@@ -171,17 +199,122 @@ func _draw_screen() -> void:
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i] + ("  ✓" if done else ""), Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
+		if GameState.records.has(0):
+			_stars(Vector2(372, 68), GameState.records.best_stars(0))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 		return
-	_canvas.draw_texture(_backdrop(model.game), Vector2.ZERO)
+	_canvas.draw_texture(_backdrop(current), Vector2.ZERO)
 	_panel(Rect2(81, 8, 318, 42))
-	_text(MinigameModel.NAMES[model.game], Vector2(0, 12), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(MinigameModel.NAMES[current], Vector2(0, 12), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	if current == 0:
+		_draw_chinelo()
+		return
 	_draw_game()
 	_text(model.message, Vector2(0, 236), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	if mode == &"result":
 		_text("[E] Outra vez   [Esc] Outras brincadeiras", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
 		_text("[Setas/E] jogar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+## Estrela de pixels (a fonte não tem ★): cheia ou vazia.
+func _star(c: Vector2, filled: bool) -> void:
+	var col := Color("FFDA7B") if filled else Color("5B6B7C")
+	_canvas.draw_rect(Rect2(c.x - 1, c.y - 5, 3, 11), Color("38212B"))
+	_canvas.draw_rect(Rect2(c.x - 5, c.y - 1, 11, 3), Color("38212B"))
+	_canvas.draw_rect(Rect2(c.x, c.y - 4, 1, 9), col)
+	_canvas.draw_rect(Rect2(c.x - 4, c.y, 9, 1), col)
+	_canvas.draw_rect(Rect2(c.x - 1, c.y - 1, 3, 3), col)
+
+func _stars(c: Vector2, n: int, total: int = 3) -> void:
+	for i in total:
+		_star(c + Vector2(i * 14.0, 0), i < n)
+
+func _draw_chinelo() -> void:
+	var c := chinelo
+	var cx := 240.0
+	# placar: pontos, chutes e recorde
+	_text("Pontos %d" % c.points, Vector2(24, 56), Color("FFDA7B"), 12)
+	_text("Recorde %d" % GameState.records.best_score(0), Vector2(0, 56), Color("97DDD1"), 12, 400.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stars(Vector2(418, 62), GameState.records.best_stars(0))
+	for i in ChineloGame.SHOTS:
+		var x := 208.0 + i * 16.0
+		var o: StringName = c.outcomes[i] if i < c.outcomes.size() else &""
+		var col := Color("FFF9EA")
+		if o in [&"perfeito", &"gol"]:
+			col = Color("89A34D")
+		elif o == &"trave":
+			col = Color("F6B94F")
+		elif o != &"":
+			col = Color("C2544A")
+		elif i == c.shot and c.running():
+			col = Color("FFDA7B")
+		_canvas.draw_rect(Rect2(x, 78, 10, 10), Color("38212B"))
+		_canvas.draw_rect(Rect2(x + 1, 79, 8, 8), col)
+	# barra de mira
+	_canvas.draw_rect(Rect2(91, 96, 298, 14), Color("20334B"))
+	_canvas.draw_rect(Rect2(cx - ChineloGame.ZONE_POST, 99, ChineloGame.ZONE_POST * 2, 8), Color("F6B94F"))
+	_canvas.draw_rect(Rect2(cx - ChineloGame.ZONE_GOAL, 99, ChineloGame.ZONE_GOAL * 2, 8), Color("89A34D"))
+	_canvas.draw_rect(Rect2(cx - ChineloGame.ZONE_PERFECT, 99, ChineloGame.ZONE_PERFECT * 2, 8), Color("B8D86B"))
+	var aim_x: float = c.marker if c.phase == &"aim" else c.aim_locked
+	if c.phase != &"idle":
+		_canvas.draw_rect(Rect2(cx + aim_x - 2, 94, 5, 18), Color("FFDA7B"))
+	# barra de força: fraca | mole | boa | forte | dedão
+	var px := 93.0
+	var pw := 294.0
+	var cuts: Array[float] = [0.0, ChineloGame.POWER_WEAK, ChineloGame.POWER_SOFT, ChineloGame.POWER_STRONG, ChineloGame.POWER_TOE, 1.0]
+	var cols: Array[Color] = [Color("6C7A89"), Color("F6B94F"), Color("89A34D"), Color("F6B94F"), Color("C2544A")]
+	_canvas.draw_rect(Rect2(px - 2, 116, pw + 4, 14), Color("20334B"))
+	for i in cols.size():
+		_canvas.draw_rect(Rect2(px + pw * cuts[i], 119, pw * (cuts[i + 1] - cuts[i]), 8), cols[i])
+	if c.phase in [&"power", &"flight", &"hurt", &"over"]:
+		_canvas.draw_rect(Rect2(px + pw * c.power - 2, 114, 5, 18), Color("FFDA7B"))
+	# os chinelos são as traves do gol
+	for x in [180, 284]:
+		_canvas.draw_texture(TEX_CHINELO, Vector2(x, 141))
+	# a bola (provisória, quadrada: a arte da bola é pedido ao Codex)
+	var ball := Vector2(cx, 232.0)
+	var kid_y := 247.0
+	var in_air: bool = c.phase in [&"flight", &"hurt", &"over"] and c.outcome != &"dedao" and c.outcome != &""
+	if in_air:
+		var t: float = c.flight_t if c.phase == &"flight" else 1.0
+		ball = ball.lerp(_ball_target(c), t) + Vector2(0, -sin(t * PI) * 46.0)
+	var size := 8.0 - 3.0 * (c.flight_t if in_air and c.phase == &"flight" else 0.0)
+	_canvas.draw_rect(Rect2(ball.x - size / 2 - 1, ball.y - size / 2 - 1, size + 2, size + 2), Color("38212B"))
+	_canvas.draw_rect(Rect2(ball.x - size / 2, ball.y - size / 2, size, size), Color("FFF9EA"))
+	# a criança pula de dor quando estoura o dedão
+	if c.phase == &"hurt" or (c.hurt and mode == &"result"):
+		kid_y -= absf(sin(Time.get_ticks_msec() / 90.0)) * 14.0
+		if c.phase == &"hurt":
+			_text("AI, O DEDÃO!", Vector2(0, 150), Color("C2544A"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_draw_kid(cx, kid_y)
+	if mode == &"result":
+		_draw_chinelo_result()
+		return
+	_text(c.message, Vector2(0, 218), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[E] travar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+## Para onde a bola vai, conforme o resultado do chute.
+func _ball_target(c: ChineloGame) -> Vector2:
+	var x := 240.0 + c.aim_locked * 0.7
+	match c.outcome:
+		&"fraco":
+			return Vector2(240.0 + c.aim_locked * 0.2, 196.0)
+		&"forte":
+			return Vector2(x, 96.0)
+		_:
+			return Vector2(x, 156.0)
+
+func _draw_chinelo_result() -> void:
+	var c := chinelo
+	_panel(Rect2(100, 134, 280, 88))
+	_text("Estourou o dedão!" if c.hurt else "Fim de jogo", Vector2(0, 138), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("%d pontos" % c.points, Vector2(0, 162), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_stars(Vector2(226, 186), c.stars)
+	var extra := "Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(0)
+	if c.hurt:
+		extra = "Passe mertiolate com a vó!"
+	_text(extra, Vector2(0, 192), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[E] Outra vez   [Esc] Voltar", Vector2(0, 205), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_game() -> void:
 	var g := model.game

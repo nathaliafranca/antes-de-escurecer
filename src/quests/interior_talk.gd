@@ -25,6 +25,13 @@ func talk(id: StringName, force: bool = false) -> void:
 		return   # MotherController
 	if id == &"casa:avo" and DailyGreetings.pending(DailyGreetings.GRANDMA):
 		return        # o cumprimento do dia é do GreetingController
+	if id == &"casa:avo" and GameState.condition.toe_hurt:
+		GameState.condition.treat_toe()      # mertiolate: o dedão sara
+		EventBus.dialog_requested.emit(DialogLine.speech_lines([
+				"\"Ai, meu Deus, o dedão! Vem cá que a vó passa mertiolate.\"",
+				"Arde, arde, arde!",
+				"\"Pronto. Da próxima vez chuta com mais jeito, tá?\""], &"avo", &"serio"))
+		return
 	if id == &"casa:avo" and not ShoppingController.takes_over(id):
 		var shoe := ContextLines.take_avo_shoe(GameState.chinelo)
 		if shoe != "":

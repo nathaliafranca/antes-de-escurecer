@@ -8,6 +8,8 @@ signal changed
 var wet := false
 ## Pé sujo de andar na rua (a mãe reclama no sofá).
 var feet_dirty := false
+## Dedão machucado (gol de chinelo): manca até passar mertiolate; some só no dia seguinte.
+var toe_hurt := false
 var _walked := 0.0
 var _exposure := 0.0
 
@@ -38,6 +40,23 @@ func walk_outdoors(seconds: float, needed: float) -> void:
 		feet_dirty = true
 		changed.emit()
 
+## Anda mais devagar com o dedão machucado.
+const TOE_LIMP := 0.9
+
+func speed_multiplier() -> float:
+	return TOE_LIMP if toe_hurt else 1.0
+
+func hurt_toe() -> void:
+	if not toe_hurt:
+		toe_hurt = true
+		changed.emit()
+
+## Mertiolate (ou curativo): o dedão sara.
+func treat_toe() -> void:
+	if toe_hurt:
+		toe_hurt = false
+		changed.emit()
+
 func clean_feet() -> void:
 	_walked = 0.0
 	if feet_dirty:
@@ -45,5 +64,6 @@ func clean_feet() -> void:
 		changed.emit()
 
 func reset() -> void:
+	treat_toe()
 	clean_feet()
 	dry()
