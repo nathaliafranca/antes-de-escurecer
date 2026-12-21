@@ -17,6 +17,10 @@ const OPTIONS: Array[String] = ["Comprar picolé", "Sair"]
 var cursor := 0
 var message := ""
 var bought := false
+## O que está à venda agora: [{id, name}]. O sorveteiro vende só o picolé (com a arte dele); a Venda Sol
+## mostra uma lista de guloseimas e dá para comprar várias, gastando as moedas da criança.
+var entries: Array[Dictionary] = [{"id": &"picole", "name": "Picolé de limão"}]
+var counter_title := ""      # "" = a tela do sorveteiro; senão, o título da lista (ex.: "Venda Sol")
 
 var _open := false
 var _shown_at := 0
@@ -28,12 +32,15 @@ static func price() -> int:
 
 ## Tenta comprar: devolve {ok, missing, reason}. Atômico: se algo falha, nada muda.
 static func buy(inventory: Inventory) -> Dictionary:
-	var cost := price()
+	return buy_item(inventory, ITEM)
+
+static func buy_item(inventory: Inventory, item_id: StringName) -> Dictionary:
+	var cost := ShoppingCart.price_of(item_id)
 	var wallet := Money.wallet_value(inventory)
 	if wallet < cost:
 		return {"ok": false, "missing": cost - wallet, "reason": "faltam"}
 	var snapshot := inventory.items()
-	if not Money.spend_wallet(inventory, cost) or not inventory.add(ITEM):
+	if not Money.spend_wallet(inventory, cost) or not inventory.add(item_id):
 		inventory.clear()                         # desfaz: volta exatamente como estava
 		for id in snapshot:
 			inventory.add(id, snapshot[id])
@@ -53,9 +60,17 @@ func _ready() -> void:
 func is_open() -> bool:
 	return _open
 
+## Abre a lista de guloseimas do balcão da Venda Sol (compras voluntárias, sem missão).
+func open_counter(list: Array[Dictionary], title: String) -> void:
+	entries = list
+	counter_title = title
+	open()
+
 func open() -> void:
 	if _open:
 		return
+	if counter_title == "" and entries.size() != 1:
+		entries = [{"id": &"picole", "name": "Picolé de limão"}]
 	cursor = 0
 	message = ""
 	bought = false
@@ -78,11 +93,15 @@ func close() -> void:
 func confirm() -> void:
 	if not _open or bought:
 		return
-	if cursor == 1:
+	if cursor >= entries.size():
 		close()
 		return
-	var res := buy(GameState.inventory)
-	if res["ok"]:
+	var entry: Dictionary = entries[cursor]
+	var res := buy_item(GameState.inventory, entry["id"])
+	if res["ok"] and counter_title != "":
+		EventBus.sfx_requested.emit(&"sfx_compra")
+		message = "Comprou: %s (%s)." % [entry["name"], Money.format(ShoppingCart.price_of(entry["id"]))]
+	elif res["ok"]:
 		bought = true
 		EventBus.sfx_requested.emit(&"sfx_compra")
 		close()
@@ -100,8 +119,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not event.is_pressed() or event.is_echo():
 		return
-	if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
-		cursor = 1 - cursor
+	if event.is_action_pressed("move_up"):
+		cursor = posmod(cursor - 1, entries.size() + 1)
+		message = ""
+	elif event.is_action_pressed("move_down"):
+		cursor = posmod(cursor + 1, entries.size() + 1)
 		message = ""
 	elif event.is_action_pressed("interact"):
 		if Time.get_ticks_msec() - _shown_at >= 200:
@@ -112,25 +134,42 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw_screen() -> void:
 	_canvas.draw_rect(Rect2(0, 0, 480, 270), Color(0.05, 0.03, 0.1, 0.45))
-	_canvas.draw_texture(ART, Vector2(80, 52))
 	var wallet := Money.wallet_value(GameState.inventory)
-	_canvas.draw_rect(Rect2(80, 146, 320, 106), Color("20334B"))
-	_canvas.draw_rect(Rect2(80, 146, 320, 106), Color("38212B"), false, 1.0)
-	_text("Seu saldo: %s" % Money.format(wallet), Vector2(90, 152), Color("FFF9EA"))
-	for i in OPTIONS.size():
-		var label := OPTIONS[i] if i != 0 else "%s  %s" % [OPTIONS[0], Money.format(price())]
-		_text(("> " if i == cursor else "  ") + label, Vector2(90, 172.0 + i * 16.0), Color("FFDA7B") if i == cursor else Color("FFF9EA"))
-	if message != "":
-		_text(message, Vector2(90, 208), Color("FA9470"))
-	else:
-		_text("[Setas] Escolher   [E] Confirmar   [Esc] Sair", Vector2(90, 232), Color("97DDD1"))
+	if counter_title == "":
+		_canvas.draw_texture(ART, Vector2(80, 52))
+		_canvas.draw_rect(Rect2(80, 146, 320, 106), Color("20334B"))
+		_canvas.draw_rect(Rect2(80, 146, 320, 106), Color("38212B"), false, 1.0)
+		_text("Seu saldo: %s" % Money.format(wallet), Vector2(90, 152), Color("FFF9EA"))
+		var label := "%s  %s" % ["Comprar picolé", Money.format(price())]
+		_text(("> " if cursor == 0 else "  ") + label, Vector2(90, 172), Color("FFDA7B") if cursor == 0 else Color("FFF9EA"))
+		_text(("> " if cursor == 1 else "  ") + "Sair", Vector2(90, 188), Color("FFDA7B") if cursor == 1 else Color("FFF9EA"))
+		_text(message if message != "" else "[Setas] Escolher   [E] Confirmar   [Esc] Sair", Vector2(90, 208 if message != "" else 232), Color("FA9470") if message != "" else Color("97DDD1"))
+		return
+	# balcão da Venda Sol: lista de guloseimas
+	_canvas.draw_rect(Rect2(90, 30, 300, 210), Color("20334B"))
+	_canvas.draw_rect(Rect2(90, 30, 300, 210), Color("38212B"), false, 1.0)
+	_canvas.draw_rect(Rect2(92, 32, 296, 206), Color("F6B94F"), false, 1.0)
+	_text(counter_title, Vector2(0, 38), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("Seu saldo: %s" % Money.format(wallet), Vector2(104, 70), Color("97DDD1"))
+	for i in entries.size():
+		var e: Dictionary = entries[i]
+		var y := 92.0 + i * 16.0
+		var data := ItemDB.find(e["id"])
+		if data != null and data.icon != null:
+			_canvas.draw_texture_rect(data.icon, Rect2(104, y - 1, 12, 12), false)
+		var mark := "> " if i == cursor else "  "
+		_text(mark + e["name"], Vector2(122, y), Color("FFDA7B") if i == cursor else Color("FFF9EA"))
+		_text(Money.format(ShoppingCart.price_of(e["id"])), Vector2(0, y), Color("FFF9EA"), 12, 370.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	var sair_y := 92.0 + entries.size() * 16.0
+	_text(("> " if cursor == entries.size() else "  ") + "Sair", Vector2(122, sair_y), Color("FFDA7B") if cursor == entries.size() else Color("FFF9EA"))
+	_text(message if message != "" else "[Setas] Escolher   [E] Comprar   [Esc] Sair", Vector2(104, 218), Color("FA9470") if message != "" else Color("97DDD1"))
 
-func _text(t: String, at: Vector2, color: Color) -> void:
+func _text(t: String, at: Vector2, color: Color, size: int = 12, width: float = -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	for dx in [-1, 0, 1]:
 		for dy in [-1, 0, 1]:
 			if dx != 0 or dy != 0:
-				_canvas.draw_string(FONT, at + Vector2(dx, dy + 10), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("38212B"))
-	_canvas.draw_string(FONT, at + Vector2(0, 10), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
+				_canvas.draw_string(FONT, at + Vector2(dx, dy + 10), t, align, width, size, Color("38212B"))
+	_canvas.draw_string(FONT, at + Vector2(0, 10), t, align, width, size, color)
 
 func _exit_tree() -> void:
 	GameClock.release_hold(HOLD)

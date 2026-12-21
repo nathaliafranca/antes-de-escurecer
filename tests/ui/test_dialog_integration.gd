@@ -80,17 +80,28 @@ func test_avo_fala_com_o_retrato_dela():
 	assert_eq(box.tag_label.text, "Em casa")
 	assert_true(box.portrait.visible)
 
+## Seu Zé agora pergunta o que a criança quer: comprar guloseimas ou só bater papo.
+func _talk_to_vendor() -> void:
+	await _press_interact()
+	var menu: ChoiceMenu = street.get_node("ChoiceMenu")
+	var n := 0
+	while not menu.is_open() and n < 60:
+		await wait_physics_frames(1)
+		n += 1
+	menu.choose(1)
+	await wait_physics_frames(3)
+
 func test_vendedor_fala_com_retrato_e_a_narracao_da_venda_fica_sem():
 	await _enter("mercearia", &"mercearia")
 	var counter := _object("mercearia", "mercearia")
 	player.position = counter.position + Vector2(0, 4)
 	await wait_physics_frames(4)
-	await _press_interact()
+	await _talk_to_vendor()
 	# 1ª fala do vendedor é narração ("o dono está de olho no troco") e "(Compras: em breve.)"
 	assert_eq(box.current_speaker, &"")
 	assert_string_contains(box.text_flat, "troco")
 	await _close()
-	await _press_interact()      # 2ª conversa: a fala do vendedor, com retrato, depois a narração
+	await _talk_to_vendor()      # 2ª conversa: a fala do vendedor, com retrato, depois a narração
 	assert_eq(box.current_speaker, &"vendeiro")
 	assert_eq(box.name_label.text, "Seu Zé")
 	assert_eq(box.tag_label.text, "Venda Sol")

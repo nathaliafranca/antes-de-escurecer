@@ -123,7 +123,8 @@ func test_nos_interiores_a_chuva_some_mas_o_estado_continua():
 		n += 1
 	await wait_physics_frames(3)
 	assert_false(view.is_rain_visible())
-	assert_eq(view._tint.color, Color.WHITE)
+	assert_lt(view._tint.color.r, 1.0, "dentro de casa a luz esfria um pouco com a chuva")
+	assert_gt(view._tint.color.r, WeatherView.COOL_TINT.r, "mas menos que na rua")
 	assert_false(view._ground.visible)
 	assert_true(GameState.weather.raining, "a chuva continua contando lá fora")
 	manager.return_to_street()

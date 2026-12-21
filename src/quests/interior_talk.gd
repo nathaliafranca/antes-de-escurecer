@@ -10,6 +10,12 @@ func _ready() -> void:
 	EventBus.interaction_performed.connect(_on_interaction)
 
 func _on_interaction(id: StringName) -> void:
+	if id == &"mercearia:mercearia" or id == &"mercearia:vendeiro":
+		return        # a Venda Sol é do ShoppingController (compras e conversa)
+	talk(id)
+
+## Fala do ponto `id` (rodízio de falas do interior). `force` ignora quem "toma a conversa".
+func talk(id: StringName, force: bool = false) -> void:
 	var parts := String(id).split(":")
 	if parts.size() != 2:
 		return
@@ -17,12 +23,14 @@ func _on_interaction(id: StringName) -> void:
 	var key := StringName(parts[1])
 	if area == &"casa" and key == &"mae":
 		return   # MotherController
+	if id == &"casa:avo" and DailyGreetings.pending(DailyGreetings.GRANDMA):
+		return        # o cumprimento do dia é do GreetingController
 	if id == &"casa:avo" and not ShoppingController.takes_over(id):
 		var shoe := ContextLines.take_avo_shoe(GameState.chinelo)
 		if shoe != "":
 			EventBus.dialog_requested.emit(DialogLine.speech_lines(["\"%s\"" % shoe], &"avo", &"serio"))
 			return
-	if HouseController.takes_over(id) or ShoppingController.takes_over(id) or GardenController.takes_over(id):
+	if not force and (HouseController.takes_over(id) or ShoppingController.takes_over(id) or GardenController.takes_over(id)):
 		return   # ShoppingController (compras da vó)
 	if InteriorTexts.is_dynamic(area, key):
 		var hora := ClockModel.format_minutes(GameClock.model.whole_minutes())

@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -40,6 +40,9 @@
 [ext_resource type="Script" path="res://src/quests/garden_controller.gd" id="33"]
 [ext_resource type="Script" path="res://src/neighborhood/mango_controller.gd" id="34"]
 [ext_resource type="Script" path="res://src/minigames/minigame_screen.gd" id="35"]
+[ext_resource type="Script" path="res://src/quests/greeting_controller.gd" id="36"]
+[ext_resource type="Script" path="res://src/quests/bedroom_controller.gd" id="37"]
+[ext_resource type="Script" path="res://src/quests/routine_controller.gd" id="38"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -146,3 +149,12 @@ script = ExtResource("34")
 
 [node name="MinigameScreen" type="CanvasLayer" parent="."]
 script = ExtResource("35")
+
+[node name="GreetingController" type="Node" parent="."]
+script = ExtResource("36")
+
+[node name="BedroomController" type="Node" parent="."]
+script = ExtResource("37")
+
+[node name="RoutineController" type="Node" parent="."]
+script = ExtResource("38")

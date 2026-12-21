@@ -140,12 +140,23 @@ func test_balcao_e_solido_e_o_vendedor_fica_atras_dele():
 	Input.action_release("move_up")
 	assert_gt(player.position.y, counter.position.y, "o balcão segura; o jogador não chega ao vendedor")
 
+## Seu Zé agora pergunta o que a criança quer: comprar guloseimas ou só bater papo.
+func _talk_to_vendor() -> void:
+	await _press_interact()
+	var menu: ChoiceMenu = street.get_node("ChoiceMenu")
+	var n := 0
+	while not menu.is_open() and n < 60:
+		await wait_physics_frames(1)
+		n += 1
+	menu.choose(1)
+	await wait_physics_frames(3)
+
 func test_conversa_no_balcao_nao_reabre_o_interior():
 	await _enter()
 	await _stand_below("mercearia")
 	assert_eq(_target().data.id, &"mercearia:mercearia")
 	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com o Seu Zé")
-	await _press_interact()
+	await _talk_to_vendor()
 	assert_true(_box().visible)
 	assert_false(manager.busy, "não começou outra transição")
 	assert_eq(manager.current, &"mercearia")
@@ -154,13 +165,13 @@ func test_conversa_no_balcao_nao_reabre_o_interior():
 func test_vendedor_conserva_o_dialogo_antigo_e_gira_as_falas():
 	await _enter()
 	await _stand_below("mercearia")
-	await _press_interact()
+	await _talk_to_vendor()
 	var first: String = _box().text_flat
 	assert_string_contains(first, "troco", "o diálogo que já existia na venda")
-	await _press_interact()
+	await _talk_to_vendor()
 	assert_string_contains(_box().text_flat, "Compras: em breve")
 	await _close_dialog()
-	await _press_interact()
+	await _talk_to_vendor()
 	assert_ne(_box().text_flat, first, "a segunda conversa usa outra fala")
 	assert_string_contains(_box().text_flat, "caderneta")
 
@@ -215,7 +226,7 @@ func test_colisao_nos_objetos_o_jogador_nao_atravessa_o_freezer():
 func test_dialogo_pausa_o_relogio_e_o_novo_dia_volta_para_a_rua():
 	await _enter()
 	await _stand_below("mercearia")
-	await _press_interact()
+	await _talk_to_vendor()
 	assert_true(GameClock.paused)
 	assert_eq(player.get_node("StateMachine").current_state.name, &"Interacting")
 	await _close_dialog()
