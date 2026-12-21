@@ -23,7 +23,7 @@ static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventor
 			step = "Pedir pra brincar"
 		out.append({"id": &"manha", "priority": 0, "title": "Primeira manhã", "step": step})
 	if garden != null and garden.is_active():
-		var garden_step := "Falar com a vó sobre a plantinha"
+		var garden_step := "Falar com a vó"
 		if garden.stage == GardenMission.HAS_CAN:
 			garden_step = "Encher o regador na pia"
 		elif garden.stage == GardenMission.FILLED:

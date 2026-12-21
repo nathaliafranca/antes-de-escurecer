@@ -9,11 +9,20 @@ signal changed
 var max_value := 100.0
 var value := 100.0
 ## Quanto gasta por segundo andando.
-var walk_drain := 0.12
+var walk_drain := 0.25
 ## Multiplicador de velocidade com a energia zerada (1 = sem efeito).
 var empty_speed := 0.8
 ## Células exibidas na barra (ui_energia tem 10).
 const CELLS := 10
+## Abaixo disto a barra pisca e a criança avisa que está cansada.
+const LOW := 25.0
+
+func is_low() -> bool:
+	return value <= LOW
+
+## Gasto por esforço (brincar, regar...): nunca deixa negativo.
+func spend(amount: float) -> void:
+	_apply_value(value - amount)
 
 func reset() -> void:
 	value = max_value

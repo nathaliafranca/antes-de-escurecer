@@ -46,7 +46,7 @@ func test_energia_zerada_so_deixa_mais_devagar_nunca_trava():
 func test_andar_gasta_energia_pouco_e_novo_dia_enche_de_novo():
 	var before := GameState.energy.value
 	EventBus.player_walked.emit(100.0)
-	assert_almost_eq(GameState.energy.value, before - 12.0, 0.01)
+	assert_almost_eq(GameState.energy.value, before - 100.0 * GameState.BALANCE.energy_walk_drain, 0.01)
 	GameState.start_new_day()
 	assert_eq(GameState.energy.value, GameState.energy.max_value)
 
@@ -54,7 +54,8 @@ func test_um_dia_andando_sem_parar_nao_cansa_demais():
 	var e := EnergyModel.new()
 	e.walk_drain = GameState.BALANCE.energy_walk_drain
 	e.drain_walk(300.0)
-	assert_gt(e.value, 50.0, "a exploração não é cansativa")
+	assert_gt(e.value, 20.0, "um dia andando sem parar não zera a energia")
+	assert_lt(e.value, 90.0, "mas a barra se mexe de verdade")
 
 func test_energia_vai_para_o_save():
 	GameState.energy.value = 42.0

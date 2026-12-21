@@ -31,3 +31,26 @@ Ao refazer a arte, manter nomes e medidas, para entrar sem mudança de código:
 
 ## Chamado da mãe no portão
 - **Pose da mãe chamando** (mão em concha na boca ou na cintura), 4 quadros 24×40 voltada para a rua; hoje ela usa o quadro parado olhando para baixo.
+
+## Pedidos novos da Nath (fase 1, rodada 2) — para o Codex
+O código já tem os ganchos; falta a arte. Nada foi improvisado: o jogo usa os ícones provisórios indicados.
+
+### Manga (design + animações)
+- **Ícone da manga madura** 16×16 (`assets/items/item_manga.png`) e **manga verde** 16×16 (`item_manga_verde.png`).
+- **Mangueira com fruta**: variantes **verde** e **madura** da copa das árvores grandes (os mesmos 5 locais; a cena já sabe quando cada uma amadurece: 11h, 12h30, 14h, 15h30 e 17h).
+- **Animação de colher**: a criança estica o braço, a manga cai e é pega (4 a 6 quadros 24×32, quatro direções ou só a de cima) + um balançar rápido dos galhos.
+- Hoje: a manga usa um quadrado de cor e a colheita é instantânea.
+
+### Comer (animações)
+- **Comer picolé, doces (pirulito, paçoca, chiclete, geladinho, salgadinho), manga, lanche e pão**: 4 quadros 24×32 por tipo (mão à boca, mordida, mastigar), sobrepondo o corpo; chiclete faz bola.
+- Hoje: comer é instantâneo na mochila.
+
+### Regador (estilo Stardew Valley)
+- **Encher o regador na pia**: a criança segura o regador sob a torneira, água caindo e o nível subindo (6 quadros) + brilho de cheio.
+- **Regar melhor**: inclinar o regador com um leve balanço do corpo, gotas em arco (não uma faixa), respingos no vaso, a folha da planta "levantando" e a terra escurecendo; 8 a 10 quadros. Verter hoje só tem 4 quadros virados para a esquerda.
+
+### Moeda no chão (esconderijo)
+- **Moeda pequena no mapa** (8×8, uma por valor: R$ 0,10, 0,50 e 1,00) + **brilho discreto** de 4 quadros. Hoje o jogo mostra o ícone de 16×16 só quando a criança chega perto.
+
+### Próximo cenário: "a rua da frente"
+Ver a proposta no chat/PR; precisamos da decisão da Nath antes de qualquer arte.
