@@ -162,7 +162,7 @@ func test_depois_do_chamado_das_18h_voltar_para_casa_encerra_o_dia_sem_falar_de_
 	assert_true(GameClock.day_over)
 	var screen: DayEndScreen = street.get_node("DayEndScreen")
 	assert_true(screen.visible)
-	assert_string_contains(screen.body.text, "quando a mãe chamou")
+	assert_string_contains(screen.body_text, "quando a mãe chamou")
 
 func test_o_dia_seguinte_preserva_moedas_colecionaveis_e_progresso():
 	GameState.inventory.add(&"moeda_100")

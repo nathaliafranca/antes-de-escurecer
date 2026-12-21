@@ -33,8 +33,8 @@ func test_escurecer_mostra_o_resumo_e_para_o_jogador():
 	GameClock.tick(1000.0)
 	await wait_physics_frames(2)
 	assert_true(screen.visible)
-	assert_eq(screen.title.text, "Fim do dia 1")
-	assert_string_contains(screen.body.text, "Escureceu")
+	assert_eq(screen.title_text, "Fim do dia 1")
+	assert_string_contains(screen.body_text, "Escureceu")
 	assert_eq(_state(), &"Interacting")
 
 func test_jogador_andando_para_quando_o_dia_acaba():
@@ -49,11 +49,11 @@ func test_jogador_andando_para_quando_o_dia_acaba():
 func test_resumo_traz_o_que_o_jogador_tem():
 	GameState.inventory.add(&"prego")
 	GameClock.tick(1000.0)
-	assert_string_contains(screen.body.text, "Prego ×1")
+	assert_string_contains(screen.body_text, "Prego ×1")
 
 func test_paciencia_zero_mostra_o_motivo():
 	GameState.patience.change(-1000.0, &"teste")
-	assert_string_contains(screen.body.text, "perdeu a paciência")
+	assert_string_contains(screen.body_text, "perdeu a paciência")
 
 func test_dormir_comeca_o_dia_seguinte_e_devolve_o_controle():
 	GameState.inventory.add(&"prego")
