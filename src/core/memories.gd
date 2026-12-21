@@ -21,6 +21,10 @@ const TITLES := {
 	&"brincadeira_bolha": "Plástico-bolha",
 	&"brincadeira_sofa": "Bater perna no sofá",
 	&"brincadeira_sabao": "Bolhas de sabão",
+	&"album_pagina_1": "Álbum: página dos bichos do bairro",
+	&"album_pagina_2": "Álbum: página da hora de brincar",
+	&"album_pagina_3": "Álbum: página dos doces da venda",
+	&"album_completo": "O álbum de férias completo!",
 }
 
 ## Os títulos das lembranças já vividas, na ordem em que aconteceram.

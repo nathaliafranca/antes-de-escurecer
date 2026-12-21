@@ -15,7 +15,7 @@ const COLOR_TEXT := Color("FFF9EA")
 const COLOR_DARK := Color("38212B")
 const COLOR_GOLD := Color("FFDA7B")
 const COLOR_SOFT := Color("97DDD1")
-const COLLECTION := [[&"figurinha", "Figurinhas"], [&"disco", "Discos"], [&"gude", "Gudes"], [&"pedra", "Pedras"]]
+const COLLECTION := [[&"figurinha", "Pacotes de figurinha"], [&"disco", "Discos"], [&"gude", "Gudes"], [&"pedra", "Pedras"]]
 
 ## "mochila" ou "caderno".
 var mode: StringName = &"mochila"
@@ -86,6 +86,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				move(1)
 			elif event.is_action_pressed("interact"):
 				use_selected()
+		elif mode == &"caderno" and event.is_action_pressed("interact"):
+			_open_album()
 		return
 	if event.is_action_pressed("abrir_mochila") and can_open():
 		get_viewport().set_input_as_handled()
@@ -93,6 +95,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("abrir_caderno") and can_open():
 		get_viewport().set_input_as_handled()
 		open(&"caderno")
+
+## Fecha o caderno/mochila e abre o álbum (capa, ou direto abrindo o pacote que acabou de vir).
+func _open_album(with_pack: bool = false) -> void:
+	var album := get_parent().get_node_or_null("AlbumScreen") as AlbumScreen
+	if album == null:
+		return
+	close()
+	if with_pack:
+		album.open_with_new_pack()
+	else:
+		album.open()
 
 func entries() -> Array:
 	return GameState.inventory.items().keys()
@@ -120,6 +133,9 @@ func use_selected() -> void:
 		message = "%s: +%d de energia." % [data.display_name, int(round(res["energy"]))]
 		if res["bonus"] != &"":
 			message += " Ganhou: %s!" % ItemDB.find(res["bonus"]).display_name
+			if res["bonus"] == &"figurinha" and GameSettings.album_auto_open:
+				_open_album(true)      # o pacote abre na hora, com a animação do álbum
+				return
 		cursor = clampi(cursor, 0, maxi(entries().size() - 1, 0))
 	else:
 		message = "Não deu: %s." % res["reason"]
@@ -178,8 +194,10 @@ func _draw_notebook() -> void:
 		var n := GameState.inventory.count(pair[0])
 		_text("%s: %d" % [pair[1], n], Vector2(250, y), COLOR_DARK)
 		y += 14.0
+	_text("Álbum: %d de %d coladas" % [GameState.album.total_pasted(), StickerAlbum.COUNT], Vector2(250, y), COLOR_DARK)
+	y += 14.0
 	_text("Cartões telefônicos: %d de %d" % [GameState.phone.count_discovered(), PhoneCards.COUNT], Vector2(250, y), COLOR_DARK)
-	_text("[Esc] Fechar", Vector2(0, 232), COLOR_DARK, 12, 440.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text("[E] Álbum   [Esc] Fechar", Vector2(0, 232), COLOR_DARK, 12, 440.0, HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _exit_tree() -> void:
 	GameClock.release_hold(HOLD)

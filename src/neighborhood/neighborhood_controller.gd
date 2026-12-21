@@ -352,6 +352,7 @@ func _update_kids() -> void:
 		_set_kids(false)
 
 func _set_kids(on: bool) -> void:
+	GameState.friends_nearby = on
 	for kid in _kids:
 		kid.visible = on
 	if _kids_talk != null:
@@ -372,7 +373,14 @@ func _on_interaction(id: StringName) -> void:
 			_vendor.open()
 		&"amigos":
 			await _invite_to_play()
-			(_street.get_node("MinigameScreen") as MinigameScreen).open()
+			var menu := _street.get_node("ChoiceMenu") as ChoiceMenu
+			var pick := await menu.ask(["Brincar", "Trocar figurinhas", "Agora não"] as Array[String])
+			if pick == 0:
+				(_street.get_node("MinigameScreen") as MinigameScreen).open()
+			elif pick == 1:
+				var album := _street.get_node("AlbumScreen") as AlbumScreen
+				album.open(0)
+				album.trade()
 		_:
 			if String(id).begins_with("galinha_"):
 				_chicken_react(int(String(id).substr(8)))

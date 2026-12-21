@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -45,6 +45,8 @@
 [ext_resource type="Script" path="res://src/quests/routine_controller.gd" id="38"]
 
 [ext_resource type="Script" path="res://src/ui/title/character_select_screen.gd" id="sel1"]
+
+[ext_resource type="Script" path="res://src/ui/album/album_screen.gd" id="alb1"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -163,3 +165,6 @@ script = ExtResource("38")
 
 [node name="CharacterSelectScreen" type="CanvasLayer" parent="."]
 script = ExtResource("sel1")
+
+[node name="AlbumScreen" type="CanvasLayer" parent="."]
+script = ExtResource("alb1")
