@@ -86,3 +86,11 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 
 ## Bolhas de sabão (minigame 5)
 1. **Bolha dourada** (a normal já existe) e **estouro** (3 quadros), mais a **mira** (aro com ponto) no estilo do jogo.
+
+## Sobras da integração das artes do Codex (fase 1)
+1. **Mira das bolhas** (aro com ponto) e **estouro** na mesma linguagem das bolhas novas; hoje a mira é desenhada por código.
+2. **Quarto:** o armário aberto não mostra a criança escolhendo; uma pose da criança de frente, de braços para a prateleira, ajudaria.
+3. **Fotografia da família:** compor com a aparência escolhida (menina/menino, camiseta) nas três camisetas e dois cabelos novos; hoje usa a criança padrão.
+4. **Roupa molhada** do cabelo novo (maria-chiquinha e franja) e a **cena de sentar/consertar** de cada camiseta: conferir no jogo, estão ligadas mas sem revisão de arte.
+5. **Estrela do hub** (a lista de brincadeiras usa estrelas pequenas desenhadas por código) e selo "Novo recorde!".
+6. **Reações** de "brilho" para conquistas (hoje só carinho, música e sono estão ligadas).
