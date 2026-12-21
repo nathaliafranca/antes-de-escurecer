@@ -61,10 +61,14 @@ func play(item: StringName) -> bool:
 	player.add_child(_overlay)
 	player.move_child(_overlay, player.visual.get_index() + 1)
 	var scale := maxf(GameSettings.cutscene_time_scale, 0.001)
+	if item == &"moeda":
+		EventBus.sfx_requested.emit(&"sfx_confirma")          # o plim de achar a moeda (som provisório)
 	var sequence: Array = [[gesture, SECONDS_PER_FRAME]]
 	if item == &"chiclete":
 		sequence.append([&"estouro", BURST_SECONDS_PER_FRAME])          # depois da bola, o estouro (uma vez)
 	for part in sequence:
+		if part[0] == &"estouro":
+			EventBus.sfx_requested.emit(&"sfx_bolha")          # o estouro da bola de chiclete
 		_overlay.texture = SnackArt.strip(part[0])
 		for f in SnackArt.FRAMES:
 			if token != _token:

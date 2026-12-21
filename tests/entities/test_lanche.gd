@@ -308,3 +308,18 @@ func test_moeda_levanta_a_moeda_e_o_valor_e_o_saldo_continuam_certos():
 	await wait_physics_frames(2)
 	assert_eq(Money.wallet_value(GameState.inventory), before + 50, "nunca duas vezes")
 	assert_eq(anim.history.count(&"moeda"), 1)
+
+func test_sons_existentes_acompanham_estouro_moeda_e_o_pardal():
+	var heard: Array = []
+	EventBus.sfx_requested.connect(func(s): heard.append(s))
+	anim.play(&"chiclete")
+	await _wait_done()
+	assert_true(&"sfx_bolha" in heard, "o estouro usa o som de bolha que já existe")
+	heard.clear()
+	anim.play(&"moeda")
+	await _wait_done()
+	assert_true(&"sfx_confirma" in heard)
+	heard.clear()
+	anim.play(&"manga")
+	await _wait_done()
+	assert_false(&"sfx_bolha" in heard, "só o chiclete estoura")

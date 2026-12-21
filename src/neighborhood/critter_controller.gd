@@ -97,7 +97,10 @@ func _update_cat() -> void:
 func _update_sparrow(delta: float) -> void:
 	var player := _street.player
 	var on_street := player != null and player.get_parent() == _street
+	var before := sparrow_ai.state
 	sparrow_ai.tick(delta, player.global_position.x if on_street else 0.0, on_street)
+	if before == SparrowBehavior.PERCHED and sparrow_ai.state == SparrowBehavior.FLYING:
+		EventBus.sfx_requested.emit(&"sfx_passarinho")          # o pardal levanta voo (som provisório)
 	sparrow.visible = sparrow_ai.is_visible()
 	sparrow.position = sparrow_ai.pos
 	sparrow.flip_h = sparrow_ai.facing < 0.0
