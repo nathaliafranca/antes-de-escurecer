@@ -13,6 +13,7 @@ func before_each():
 	nb = street.get_node("NeighborhoodController")
 	street.get_node("AreaManager").fade_seconds = 0.0
 	GameState.summons_schedule.clear()
+	GameState.rain_start_minute = -1      # a rua recomeça o jogo e sorteia chuva de novo
 	await wait_physics_frames(4)
 
 func after_each():
@@ -65,7 +66,10 @@ func test_carrinho_de_picole_passa_e_vai_embora():
 func test_amigos_aparecem_a_tarde_uma_vez_e_depois_saem():
 	nb._kids_at = 15 * 60
 	GameClock.model.minutes = 15 * 60
-	await wait_physics_frames(6)
+	for i in 60:
+		if nb.kids_present:
+			break
+		await wait_physics_frames(1)        # espera os amigos chegarem (sem depender de contar quadros)
 	assert_true(nb.kids_present)
 	assert_true(nb._kids[0].visible)
 	nb._kids_until = 0.0

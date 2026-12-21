@@ -29,6 +29,7 @@ var model := MinigameModel.new()
 var chinelo := ChineloGame.new()
 var hop := HopscotchGame.new()
 var race := RaceGame.new()
+var balance := BalanceGame.new()
 var _flash := 0.0     # piscada de erro/acerto da amarelinha
 var _flash_ok := true
 ## Qual brincadeira está em jogo (0 = gol de chinelo, que tem regra própria).
@@ -56,6 +57,7 @@ func _ready() -> void:
 	chinelo.finished.connect(_on_chinelo_finished)
 	hop.finished.connect(_on_hop_finished)
 	race.finished.connect(_on_race_finished)
+	balance.finished.connect(_on_balance_finished)
 	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
@@ -83,6 +85,7 @@ func close() -> void:
 	chinelo.phase = &"idle"
 	hop.running = false
 	race.phase = &"idle"
+	balance.phase = &"idle"
 	EventBus.modal_closed.emit(MODAL)
 	closed.emit()
 
@@ -101,6 +104,8 @@ func play(index: int) -> void:
 		hop.start()
 	elif index == 2:
 		race.start()
+	elif index == 3:
+		balance.start()
 	else:
 		model.start(index)
 	mode = &"play"
@@ -120,6 +125,11 @@ func _on_race_finished(ok: bool) -> void:
 	new_record = GameState.records.submit(2, race.points, race.stars)
 	GameState.save_progress()
 	_finish(2, ok)
+
+func _on_balance_finished(ok: bool) -> void:
+	new_record = GameState.records.submit(3, balance.points, balance.stars)
+	GameState.save_progress()
+	_finish(3, ok)
 
 func _on_hop_result(ok: bool) -> void:
 	_flash = 0.35
@@ -150,6 +160,8 @@ func _process(delta: float) -> void:
 			hop.tick(delta)
 		elif current == 2:
 			race.tick(delta)
+		elif current == 3:
+			balance.tick(delta)
 		else:
 			model.tick(delta)
 		_canvas.queue_redraw()
@@ -180,7 +192,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				chinelo.phase = &"idle"
 				hop.running = false
 				race.phase = &"idle"
+				balance.phase = &"idle"
 				mode = &"hub"
+			elif current == 3:
+				if left or right:
+					balance.push(0 if left else 1)
 			elif current == 2:
 				if left or right or confirm:
 					race.press(0 if left else (1 if right else -1))
@@ -228,8 +244,13 @@ func _panel(r: Rect2) -> void:
 	_canvas.draw_rect(r, Color("38212B"), false, 1.0)
 	_canvas.draw_rect(r.grow(-2), Color("F6B94F"), false, 1.0)
 
-func _draw_kid(x: float, y: float, row: int = 3, scale: int = 2, tint: Color = Color.WHITE) -> void:
+func _draw_kid(x: float, y: float, row: int = 3, scale: int = 2, tint: Color = Color.WHITE, rot: float = 0.0) -> void:
 	var frame := int(Time.get_ticks_msec() / 160) % 4
+	if rot != 0.0:
+		_canvas.draw_set_transform(Vector2(x, y), rot, Vector2.ONE)
+		_canvas.draw_texture_rect_region(_kid, Rect2(-12 * scale, -32 * scale, 24 * scale, 32 * scale), Rect2(frame * 24, row * 32, 24, 32), tint)
+		_canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	_canvas.draw_texture_rect_region(_kid, Rect2(x - 12 * scale, y - 32 * scale, 24 * scale, 32 * scale), Rect2(frame * 24, row * 32, 24, 32), tint)
 
 func _draw_screen() -> void:
@@ -242,7 +263,7 @@ func _draw_screen() -> void:
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i] + ("  ✓" if done else ""), Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
-		for gi in [0, 1, 2]:
+		for gi in [0, 1, 2, 3]:
 			if GameState.records.has(gi):
 				_stars(Vector2(372, 68 + gi * 16), GameState.records.best_stars(gi))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -258,6 +279,9 @@ func _draw_screen() -> void:
 		return
 	if current == 2:
 		_draw_race()
+		return
+	if current == 3:
+		_draw_balance()
 		return
 	_draw_game()
 	_text(model.message, Vector2(0, 236), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -440,6 +464,42 @@ func _draw_race() -> void:
 		return
 	_text(r.message, Vector2(0, 218), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_text("[← →] alternar os pés (ou [E])   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _draw_balance() -> void:
+	var b := balance
+	_text("Em pé: %.1f s" % b.elapsed, Vector2(24, 56), Color("FFDA7B"), 12)
+	_text("Recorde %d" % GameState.records.best_score(3), Vector2(0, 56), Color("97DDD1"), 12, 400.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stars(Vector2(418, 62), GameState.records.best_stars(3))
+	for i in BalanceGame.LIVES:
+		var lx := 24.0 + i * 14.0
+		_canvas.draw_rect(Rect2(lx, 70, 10, 10), Color("38212B"))
+		_canvas.draw_rect(Rect2(lx + 1, 71, 8, 8), Color("FFF9EA") if i < b.lives else Color("5B6B7C"))
+	# o vento: setas para o lado que ele empurra, mais fortes com o tempo
+	var arrows := "> > >" if b.wind_dir > 0.0 else "< < <"
+	var power := clampf(b.wind_strength() / 80.0, 0.2, 1.0)
+	_text(arrows, Vector2(0, 100), Color("97DDD1").lerp(Color("C2544A"), power), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	# a barra de equilíbrio: o centro é seguro, as pontas são a queda
+	_canvas.draw_rect(Rect2(150, 76, 180, 10), Color("C2544A"))
+	_canvas.draw_rect(Rect2(150 + 180 * 0.2, 76, 180 * 0.6, 10), Color("F6B94F"))
+	_canvas.draw_rect(Rect2(150 + 180 * 0.4, 76, 180 * 0.2, 10), Color("89A34D"))
+	var bx := 240.0 + clampf(b.side / BalanceGame.LIMIT, -1.0, 1.0) * 90.0
+	_canvas.draw_rect(Rect2(bx - 2, 73, 5, 16), Color("FFDA7B"))
+	# o meio-fio e a criança (inclina para o lado em que está tombando)
+	_canvas.draw_rect(Rect2(200, 121, 80, 149), Color("B4AAAB"))
+	var fallen: bool = b.phase == &"fall"
+	var rot := clampf(b.side / BalanceGame.LIMIT, -1.0, 1.0) * 0.35
+	var ky := 210.0
+	if fallen:
+		rot = 1.4 if b.side > 0.0 else -1.4
+		ky = 226.0
+	_draw_kid(240.0 + b.side, ky, 0, 2, Color.WHITE, rot)
+	if mode == &"result":
+		var line := "%.1f s em pé  (%d pontos)" % [b.elapsed, b.points]
+		_result_panel("Equilibrista!" if b.stars >= 1 else "Caiu cedo", line, b.stars,
+				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(3))
+		return
+	_text(b.message, Vector2(0, 232), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text("[← →] empurrar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_game() -> void:
 	var g := model.game
