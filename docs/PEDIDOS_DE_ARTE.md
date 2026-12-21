@@ -83,3 +83,6 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 ## Equilíbrio no meio-fio (minigame 4)
 1. **Criança de braços abertos** equilibrando (parada e balançando para os dois lados) e **caindo** (queda curta); hoje a imagem é a criança normal inclinada por código.
 2. **Meio-fio** em perspectiva e um **vento visível** (folhas e papéis voando).
+
+## Bolhas de sabão (minigame 5)
+1. **Bolha dourada** (a normal já existe) e **estouro** (3 quadros), mais a **mira** (aro com ponto) no estilo do jogo.
