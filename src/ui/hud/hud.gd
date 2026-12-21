@@ -39,6 +39,7 @@ func _ready() -> void:
 	GameState.shopping.state_changed.connect(func(_s): _update_quest())
 	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
 	GameState.inventory.changed.connect(_update_prompt)
+	GameState.chinelo.state_changed.connect(func(_s): _update_prompt())
 	patience_bar.max_value = GameState.patience.max_value
 	_on_time_changed(GameClock.model.whole_minutes())
 	_on_patience_changed(GameState.patience.value, 0.0, &"")

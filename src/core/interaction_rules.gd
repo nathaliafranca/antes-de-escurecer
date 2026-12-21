@@ -10,9 +10,11 @@ static func can_throw_trash(chore: ChoreQuest, inventory: Inventory) -> bool:
 	return chore.state == ChoreQuest.ASKED and inventory.has(ChoreQuest.BAG)
 
 ## Texto do prompt "E: …" do objeto `id` agora; `default_prompt` é o dos dados do objeto.
-static func prompt_for(id: StringName, default_prompt: String, chore: ChoreQuest, inventory: Inventory) -> String:
+static func prompt_for(id: StringName, default_prompt: String, chore: ChoreQuest, inventory: Inventory, chinelo: ChineloQuest = null) -> String:
 	if id == TRASH_ID:
 		return default_prompt if can_throw_trash(chore, inventory) else "Olhar a lixeira"
+	if id == &"cadeira" and chinelo != null and chinelo.state == ChineloQuest.BROKEN and inventory.has(ChineloQuest.NAIL):
+		return "Sentar e consertar o chinelo"
 	return default_prompt
 
 ## Falas ao só olhar a lixeira (sem jogar nada). Depois de jogar, ela lembra que já foi feito.
