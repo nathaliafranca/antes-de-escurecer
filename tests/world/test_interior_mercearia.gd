@@ -144,7 +144,7 @@ func test_conversa_no_balcao_nao_reabre_o_interior():
 	await _enter()
 	await _stand_below("mercearia")
 	assert_eq(_target().data.id, &"mercearia:mercearia")
-	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com o vendedor")
+	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com o Seu Zé")
 	await _press_interact()
 	assert_true(_box().visible)
 	assert_false(manager.busy, "não começou outra transição")

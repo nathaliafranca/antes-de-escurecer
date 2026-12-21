@@ -18,13 +18,17 @@
   "frutas": {"prompt": "Olhar as frutas", "lines": [
     "Banana, maçã e mamão. A manga ainda tá verde."]},
   "balanca": {"prompt": "Olhar a balança", "lines": [
-    "Balança de ponteiro. Dizem que o vendedor pesa com o dedão."]}
+    "Balança de ponteiro. Dizem que o Seu Zé pesa com o dedão."]}
  },
  "talk": {
-  "vendeiro": {"prompt": "Falar com o vendedor", "pools": [
-    ["Mercearia. O dono está de olho no troco de todo mundo.", "(Compras: em breve.)"],
+  "vendeiro": {"prompt": "Falar com o Seu Zé", "pools": [
+    ["Venda Sol. O Seu Zé está de olho no troco de todo mundo.", "(Compras: em breve.)"],
     ["\"Fiado só anotando na caderneta, hein.\"", "(Compras: em breve.)"],
-    ["\"Cuidado com a tubaína, que tá geladinha demais!\""]]},
-  "mercearia": {"prompt": "Falar com o vendedor", "alias": "vendeiro"}
+    ["\"Ô, freguesia! O que vai levar hoje?\""],
+    ["\"Foi sua vó que mandou, né?\"", "\"Deixa eu ver essa listinha.\""],
+    ["\"Vai querer uma balinha também?\""],
+    ["\"Cuidado com a tubaína, que tá geladinha demais!\""],
+    ["\"Manda lembrança pra sua vó!\""]]},
+  "mercearia": {"prompt": "Falar com o Seu Zé", "alias": "vendeiro"}
  }
 }

@@ -92,7 +92,7 @@ func test_vendedor_fala_com_retrato_e_a_narracao_da_venda_fica_sem():
 	await _close()
 	await _press_interact()      # 2ª conversa: a fala do vendedor, com retrato, depois a narração
 	assert_eq(box.current_speaker, &"vendeiro")
-	assert_eq(box.name_label.text, "Vendedor")
+	assert_eq(box.name_label.text, "Seu Zé")
 	assert_eq(box.tag_label.text, "Venda Sol")
 	assert_string_contains(box.text_flat, "caderneta")
 	await _press_interact()
