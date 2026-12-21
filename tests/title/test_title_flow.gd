@@ -159,7 +159,7 @@ func test_novo_jogo_com_save_pede_confirmacao_e_cancelar_preserva():
 	assert_true(GameState.phone.discovered[2], "nada foi apagado")
 	title.cursor = 0
 	title.confirm()
-	title.cursor = 0                      # Apagar e começar de novo
+	title.cursor = 0                      # Apagar e recomeçar
 	title.confirm()
 	assert_true(intro.is_open())
 	assert_false(GameState.phone.discovered[2])

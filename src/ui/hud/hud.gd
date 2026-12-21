@@ -1,6 +1,6 @@
 class_name Hud
 extends CanvasLayer
-## HUD: relógio, paciência da mãe, inventário e o prompt "E: <ação>".
+## HUD: relógio, energia, paciência da mãe, cartão de missão, inventário e o prompt "E: <ação>".
 
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 const COLOR_OK := Color(0.45, 0.8, 0.4)
@@ -12,6 +12,14 @@ const COLOR_LOW := Color(0.9, 0.3, 0.3)
 @onready var patience_bar: ProgressBar = $PatienceBox/Bar
 @onready var inventory_bar: HBoxContainer = $InventoryBar
 @onready var quest_label: Label = $QuestLabel
+const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
+const TEX_MISSION: Texture2D = preload("res://assets/ui/missoes/ui_missao.png")
+const MISSION_AT := Vector2(7, 46)
+## O cartão mostra a missão mais importante; M passa para as outras.
+var mission_index := 0
+var mission_card: TextureRect
+var more_label: Label
+var energy_bar: EnergyBar
 @onready var call_banner: Label = $CallBanner
 @onready var summons_label: Label = $SummonsLabel
 
@@ -41,6 +49,7 @@ func _ready() -> void:
 	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
 	GameState.inventory.changed.connect(_update_prompt)
 	GameState.chinelo.state_changed.connect(func(_s): _update_prompt())
+	_build_extras()
 	patience_bar.max_value = GameState.patience.max_value
 	_on_time_changed(GameClock.model.whole_minutes())
 	_on_patience_changed(GameState.patience.value, 0.0, &"")
@@ -62,10 +71,68 @@ func _update_prompt() -> void:
 	if show_prompt:
 		prompt.text = "E: %s" % _target.get_prompt()
 
+## Cartão de missão (ui_missao 152×42) e barra de energia, criados por código.
+func _build_extras() -> void:
+	energy_bar = EnergyBar.new()
+	energy_bar.name = "EnergyBar"
+	energy_bar.position = Vector2(7, 24)
+	add_child(energy_bar)
+	mission_card = TextureRect.new()
+	mission_card.name = "MissionCard"
+	mission_card.texture = TEX_MISSION
+	mission_card.position = MISSION_AT
+	mission_card.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	mission_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(mission_card)
+	move_child(mission_card, quest_label.get_index())
+	quest_label.position = MISSION_AT + Vector2(9, 3)
+	quest_label.size = Vector2(138, 36)
+	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	quest_label.max_lines_visible = 3
+	quest_label.clip_text = true
+	quest_label.add_theme_font_override("font", FONT)
+	quest_label.add_theme_font_size_override("font_size", 12)
+	quest_label.add_theme_color_override("font_color", Color("38212B"))
+	quest_label.add_theme_constant_override("outline_size", 0)
+	quest_label.add_theme_constant_override("line_spacing", -2)
+	more_label = Label.new()
+	more_label.name = "MoreLabel"
+	more_label.position = MISSION_AT + Vector2(2, 44)
+	more_label.add_theme_font_override("font", FONT)
+	more_label.add_theme_font_size_override("font_size", 12)
+	more_label.add_theme_color_override("font_color", Color("FFDA7B"))
+	more_label.add_theme_color_override("font_outline_color", Color("38212B"))
+	more_label.add_theme_constant_override("outline_size", 4)
+	more_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(more_label)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ver_missoes") and not _dialog_open:
+		mission_index += 1
+		_update_quest()
+
+## Mostra a missão em foco (título + próximo passo). As outras ficam resumidas embaixo; sem missão
+## ativa o cartão some. Missões cumpridas saem da lista sozinhas (o estado muda, a lista muda).
 func _update_quest() -> void:
 	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping, GameState.morning)
 	quest_label.visible = not objectives.is_empty()
-	quest_label.text = ObjectiveList.as_text(objectives)
+	if mission_card != null:
+		mission_card.visible = quest_label.visible
+	if objectives.is_empty():
+		quest_label.text = ""
+		if more_label != null:
+			more_label.text = ""
+		mission_index = 0
+		return
+	mission_index = mission_index % objectives.size()
+	var current: Dictionary = objectives[mission_index]
+	quest_label.text = "%s\n%s" % [current["title"], current["step"]]
+	if more_label != null:
+		var others: Array[String] = []
+		for i in objectives.size():
+			if i != mission_index:
+				others.append(objectives[i]["title"])
+		more_label.text = "" if others.is_empty() else "M: %s" % ", ".join(others)
 
 func _on_time_changed(minutes: int) -> void:
 	clock_label.text = "Dia %d  %s" % [GameState.day, ClockModel.format_minutes(minutes)]

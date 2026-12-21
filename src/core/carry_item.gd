@@ -11,6 +11,12 @@ extends Resource
 @export var behind: Array[bool] = [false, false, false, true]
 ## Braço do descarte: 4 quadros por direção (mesma grade). As cores de pele dela seguem a pele do jogador.
 @export var arm_sheet: Texture2D
+## Item pequeno sem camada própria (ex.: a sacolinha de compras): um sprite 10×12 ancorado no
+## topo-centro, na mão da criança. `hands[i]` = onde fica a âncora (relativo aos pés) para baixo,
+## esquerda, direita e cima; o sprite balança com o andar. Usado só se `sheet` for nulo.
+@export var sprite: Texture2D
+@export var hands: PackedVector2Array = PackedVector2Array([Vector2(-7, -12), Vector2(-2, -12), Vector2(2, -12), Vector2(-8, -12)])
+
 ## Voo do item (sprite 10×12 × 4 quadros girando) e item parado na mão (10×12, topo-centro).
 @export var flight_sheet: Texture2D
 

@@ -66,7 +66,7 @@ func deliver(inventory: Inventory) -> bool:
 	if state != PURCHASED or not inventory.has(BAG_ITEM):
 		return false
 	inventory.remove(BAG_ITEM)
-	for coin in Money.COINS:
+	for coin in Money.CHANGE_COINS:           # só o troco da vó; as moedas da criança ficam
 		var n := inventory.count(coin[0])
 		if n > 0:
 			inventory.remove(coin[0], n)

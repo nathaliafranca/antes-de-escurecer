@@ -101,6 +101,7 @@ func _chore_lines() -> Array[String]:
 		ChoreQuest.DONE:
 			chore.report()
 			_mood = &"alegre"
+			EventBus.reward_requested.emit(_trash_reward())
 			GameState.patience.change(BALANCE.chore_patience_reward, &"ajudou")
 			return ["\"Já jogou? Obrigada, meu bem.\"", "A mãe sorriu. (a paciência dela subiu)",
 				"\"Agora vai brincar. Mas volta antes de escurecer, hein!\""]
@@ -121,3 +122,13 @@ func _say(lines: Array[String]) -> void:
 ## Mensagem sem personagem (sem retrato).
 func _narrate(lines: Array[String]) -> void:
 	EventBus.dialog_requested.emit(PackedStringArray(lines))
+
+## Cartão de missão concluída do lixo: só o ganho real (a paciência da mãe), uma vez.
+func _trash_reward() -> RewardData:
+	var reward := RewardData.new()
+	reward.id = &"lixo_levado"
+	reward.card = true
+	reward.title = "Missão concluída!"
+	reward.message = "Lixo levado.\nA mãe ficou orgulhosa (+%d de paciência)." % int(BALANCE.chore_patience_reward)
+	reward.icons.append(ItemDB.find(ChoreQuest.BAG).icon)
+	return reward

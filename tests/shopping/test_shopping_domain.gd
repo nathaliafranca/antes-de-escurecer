@@ -20,8 +20,8 @@ func test_dinheiro_formata_centavos():
 	assert_eq(Money.format(500), "R$ 5,00")
 
 func test_troco_em_moedas():
-	assert_eq(Money.coins_for(60), {&"moeda_50": 1, &"moeda_10": 1})
-	assert_eq(Money.coins_for(50), {&"moeda_50": 1})
+	assert_eq(Money.coins_for(60), {&"troco_50": 1, &"troco_10": 1})
+	assert_eq(Money.coins_for(50), {&"troco_50": 1})
 	assert_eq(Money.coins_for(0), {})
 
 func test_pedido_da_vo_custa_440_e_o_troco_e_60():
@@ -84,7 +84,7 @@ func test_pagar_sem_bala():
 	assert_true(mission.pay(cart, inv))
 	assert_eq(inv.count(&"nota_cinco"), 0)
 	assert_eq(inv.count(&"sacola_compras"), 1)
-	assert_eq(Money.coins_value(inv), 60)
+	assert_eq(Money.change_value(inv), 60)
 	assert_eq(inv.count(&"bala"), 0)
 	assert_eq(mission.ending, ShoppingMission.ENDING_PLAIN)
 
@@ -93,7 +93,7 @@ func test_pagar_com_bala():
 	_fill_list()
 	cart.toggle_bala()
 	assert_true(mission.pay(cart, inv))
-	assert_eq(Money.coins_value(inv), 50)
+	assert_eq(Money.change_value(inv), 50)
 	assert_eq(inv.count(&"bala"), 1)
 	assert_eq(mission.ending, ShoppingMission.ENDING_BALA)
 
@@ -103,7 +103,7 @@ func test_nao_paga_duas_vezes_nem_duplica_produtos_ou_troco():
 	mission.pay(cart, inv)
 	assert_false(mission.pay(cart, inv))
 	assert_eq(inv.count(&"sacola_compras"), 1)
-	assert_eq(Money.coins_value(inv), 60)
+	assert_eq(Money.change_value(inv), 60)
 
 func test_nao_paga_com_sacola_errada():
 	mission.ask(inv)
@@ -119,7 +119,7 @@ func test_entrega_leva_tudo_e_so_acontece_uma_vez():
 	assert_true(mission.deliver(inv))
 	assert_eq(mission.state, ShoppingMission.DELIVERED)
 	assert_eq(inv.count(&"sacola_compras"), 0)
-	assert_eq(Money.coins_value(inv), 0)
+	assert_eq(Money.change_value(inv), 0)
 	assert_eq(inv.count(&"lista_vo"), 0)
 	assert_false(mission.deliver(inv))
 

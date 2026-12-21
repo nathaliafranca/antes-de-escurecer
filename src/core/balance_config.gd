@@ -45,8 +45,8 @@ extends Resource
 @export var lockout_patience_factor: float = 0.5
 
 @export_group("Inventário")
-## 8 espaços (era 6): a missão das compras carrega lista, sacola, troco e bala junto com o resto. PROVISÓRIO.
-@export var inventory_capacity: int = 8
+## 12 espaços (a mochila é o inventário único; era 6, depois 8): a missão das compras carrega lista, sacola, troco e bala junto com o resto. PROVISÓRIO.
+@export var inventory_capacity: int = 12
 
 @export_group("Missão do chinelo")
 ## Segundos andando até o chinelo arrebentar (provisório: não há atividades ainda).
@@ -76,3 +76,17 @@ extends Resource
 @export var evening_call_interval_minutes: int = 10
 ## Segundos que a criança precisa andar na rua para ficar com o pé sujo.
 @export var dirty_feet_after_seconds: float = 15.0
+
+@export_group("Energia (PROPOSTA inicial: a autora ajusta)")
+@export var energy_max: float = 100.0
+## Gasto por segundo andando: um dia andando sem parar (~300 s) gasta ~36 de 100.
+@export var energy_walk_drain: float = 0.12
+## Com a energia zerada a criança anda a 80% (nunca trava).
+@export var energy_empty_speed: float = 0.8
+## Recuperação: água (com espera), manga, comida, doce e picolé.
+@export var energy_water: float = 8.0
+@export var energy_water_cooldown_seconds: float = 20.0
+@export var energy_mango: float = 15.0
+@export var energy_food: float = 30.0
+@export var energy_sweet: float = 8.0
+@export var energy_popsicle: float = 12.0

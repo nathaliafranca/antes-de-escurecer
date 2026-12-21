@@ -12,6 +12,8 @@ var day := 1
 var chore: ChoreQuest
 ## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
 var phone: PhoneCards
+## Energia da criança (separada da paciência da mãe).
+var energy: EnergyModel
 ## A primeira manhã (quarto, rosto, café, pedido para brincar).
 var morning: MorningState
 var notebook_events: Array[StringName] = []
@@ -42,6 +44,12 @@ func _ready() -> void:
 	chinelo = ChineloQuest.new(BALANCE.chinelo_break_after_walk_seconds, BALANCE.chinelo_broken_speed_multiplier)
 	EventBus.player_walked.connect(chinelo.on_walked)
 	chore = ChoreQuest.new()
+	energy = EnergyModel.new()
+	energy.max_value = BALANCE.energy_max
+	energy.value = BALANCE.energy_max
+	energy.walk_drain = BALANCE.energy_walk_drain
+	energy.empty_speed = BALANCE.energy_empty_speed
+	EventBus.player_walked.connect(energy.drain_walk)
 	phone = PhoneCards.new()
 	phone.changed.connect(save_progress)
 	morning = MorningState.new()
@@ -88,6 +96,7 @@ func _begin_day() -> void:
 	_called_for_patience = false
 	patience.reset(BALANCE.patience_start)
 	chore.reset()
+	energy.reset()
 	weather.reset()
 	mother_calls_today = 0
 	ContextLines.reset()
@@ -170,7 +179,7 @@ func export_progress() -> Dictionary:
 	return {"phone": phone.to_dict(), "notebook": events, "morning": morning.to_dict(),
 			"chore": String(chore.state), "inventory": items,
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
-			"beans": house.beans_discovered}
+			"beans": house.beans_discovered, "energy": energy.value}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -191,6 +200,8 @@ func import_progress(data: Dictionary) -> void:
 		shopping.change_cents = int(sh.get("change", 0))
 		shopping.state_changed.emit(shopping.state)
 	house.beans_discovered = bool(data.get("beans", false))
+	energy.value = clampf(float(data.get("energy", energy.max_value)), 0.0, energy.max_value)
+	energy.changed.emit()
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):

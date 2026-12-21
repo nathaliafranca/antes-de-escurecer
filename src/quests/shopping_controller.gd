@@ -87,10 +87,10 @@ func _deliver() -> void:
 func _reward(change: int) -> RewardData:
 	var reward := RewardData.new()
 	reward.id = DONE_REWARD_ID
-	reward.kicker = "Compras entregues"
+	reward.card = true
 	reward.title = "Missão concluída!"
-	reward.message = "Troco de %s" % Money.format(change)
-	for id in [ShoppingMission.BAG_ITEM, &"moeda_50", ShoppingMission.LIST_ITEM]:
+	reward.message = "Compras da Vó entregues.\nTroco devolvido: %s" % Money.format(change)
+	for id in [ShoppingMission.BAG_ITEM, &"troco_50", ShoppingMission.LIST_ITEM]:
 		reward.icons.append(ItemDB.find(id).icon)
 	return reward
 

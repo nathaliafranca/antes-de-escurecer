@@ -14,6 +14,10 @@ const TITLE: Texture2D = preload("res://assets/ui/manha/ui_titulo_ferias.png")
 const VARAL: Texture2D = preload("res://assets/fx/bairro/fx_bairro_varal.png")
 const BIKE: Texture2D = preload("res://assets/sprites/props/rua/prop_bicicleta.png")
 const APPEARANCE: PlayerAppearance = preload("res://data/character/player_default.tres")
+const TEX_NOTICE: Texture2D = preload("res://assets/ui/confirmacao/ui_aviso_menu.png")
+const TEX_BUTTON: Texture2D = preload("res://assets/ui/confirmacao/ui_botao_menu_normal.png")
+const TEX_BUTTON_FOCUS: Texture2D = preload("res://assets/ui/confirmacao/ui_botao_menu_foco.png")
+const OUTLINE := Color("38212B")
 const HOLD := &"title"
 const MODAL := &"title"
 const MELODY := [330, 392, 494, 440, 392, 330, 294, 262]
@@ -93,7 +97,7 @@ func _rebuild() -> void:
 			_items.append({"label": "Continuar", "enabled": has_save, "action": func(): close(ACTION_CONTINUE)})
 			_items.append({"label": "Configurações", "enabled": true, "action": func(): _go(&"settings")})
 		&"confirm":
-			_items.append({"label": "Apagar e começar de novo", "enabled": true, "action": func(): close(ACTION_NEW)})
+			_items.append({"label": "Apagar e recomeçar", "enabled": true, "action": func(): close(ACTION_NEW)})
 			_items.append({"label": "Cancelar", "enabled": true, "action": func(): _go(&"menu")})
 		&"settings":
 			_items.append({"label": "Som: %s" % ("ligado" if GameSettings.sound_enabled else "desligado"), "enabled": true, "action": _toggle_sound})
@@ -220,22 +224,36 @@ func _draw_menu() -> void:
 	match screen:
 		&"confirm":
 			heading = "Começar de novo apaga o progresso salvo."
+			_canvas.draw_texture(TEX_NOTICE, Vector2(118, 200))      # fundo escuro do aviso (244×20)
 		&"settings":
 			heading = "Configurações"
 	if heading != "":
-		_text(heading, Vector2(240.0, 204.0), COLOR_GOLD, true)
+		_text(heading, Vector2(240.0, 204.0), COLOR_GOLD, true, true)
 	for i in _items.size():
 		var r := _item_rect(i)
 		var enabled: bool = _items[i]["enabled"]
-		_canvas.draw_rect(r, COLOR_PANEL)
-		_canvas.draw_rect(r, COLOR_GOLD if i == cursor else Color("38212B"), false, 1.0)
 		var label: String = _items[i]["label"]
-		if i == cursor:
-			label = "> " + label
+		if screen == &"confirm":
+			# botões do Codex: a seta já vem na arte de foco, então o texto não leva "> "
+			_canvas.draw_texture(TEX_BUTTON_FOCUS if i == cursor else TEX_BUTTON, r.position)
+		else:
+			_canvas.draw_rect(r, COLOR_PANEL)
+			_canvas.draw_rect(r, COLOR_GOLD if i == cursor else Color("38212B"), false, 1.0)
+			if i == cursor:
+				label = "> " + label
 		_text(label, Vector2(r.position.x + r.size.x / 2.0, r.position.y + 4.0), COLOR_TEXT if enabled else COLOR_DIM, true)
-	_text("Dezembro de 2005  •  Setas e Enter", Vector2(240.0, 254.0), Color("FFF9EA"), true)
+	_text("Dezembro de 2005  •  Setas e Enter", Vector2(240.0, 254.0), Color("FFF9EA"), true, true)
 
-func _text(t: String, at: Vector2, color: Color, centered: bool = false) -> void:
+## Texto com contorno #38212B nos oito deslocamentos de 1 px (legível sobre qualquer fundo).
+func _text(t: String, at: Vector2, color: Color, centered: bool = false, outlined: bool = false) -> void:
+	if outlined:
+		for dx in [-1, 0, 1]:
+			for dy in [-1, 0, 1]:
+				if dx != 0 or dy != 0:
+					_draw_text(t, at + Vector2(dx, dy), OUTLINE, centered)
+	_draw_text(t, at, color, centered)
+
+func _draw_text(t: String, at: Vector2, color: Color, centered: bool) -> void:
 	if centered:
 		_canvas.draw_string(FONT, at + Vector2(-200, 10), t, HORIZONTAL_ALIGNMENT_CENTER, 400.0, 12, color)
 	else:

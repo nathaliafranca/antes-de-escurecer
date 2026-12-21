@@ -5,6 +5,7 @@ extends RefCounted
 
 const ALL: Array[CarryItem] = [
 	preload("res://data/character/carry_saco_lixo.tres"),
+	preload("res://data/character/carry_sacola.tres"),
 ]
 
 static func find(item_id: StringName) -> CarryItem:
