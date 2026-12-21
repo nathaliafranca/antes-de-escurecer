@@ -60,6 +60,8 @@ var _inside := false
 var _bubble: SpeechBubble
 var _next_zzz := 0.0
 var _clock := 0.0
+const POT_SOUND_EVERY := 3.4        # segundos entre as mexidas na panela ouvidas
+var _next_pot := 0.0
 var _fx: Array[Sprite2D] = []          # fogo e vapor da panela (só enquanto a mãe cozinha)
 var _applied: Dictionary = {}          # quem → situação aplicada agora
 var _defaults: Dictionary = {}         # quem → {position, pools}
@@ -151,6 +153,7 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 	if slot == SOAP and not GameState.house.tv_is_on():
 		GameState.house.tv_channel = 1
 		GameState.house.changed.emit()
+		EventBus.sfx_requested.emit(&"sfx_tv_canal")
 	elif slot == NAP and GameState.house.tv_is_on():
 		GameState.house.turn_tv_off()
 	if _bubble != null and _bubble.get_parent() != null:
@@ -185,6 +188,9 @@ func _exit_tree() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	if _inside and _applied.get(&"mae", &"") == COOKING and _clock >= _next_pot:
+		_next_pot = _clock + POT_SOUND_EVERY
+		EventBus.sfx_requested.emit(&"sfx_panela")
 	if _fx.size() == 2 and is_instance_valid(_fx[0]) and is_instance_valid(_fx[1]):
 		_fx[0].frame = int(_clock * 4.0) % 4
 		_fx[1].frame = int(_clock * 5.0) % 4

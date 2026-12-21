@@ -68,6 +68,9 @@ var _sweeper: Sprite2D
 var neighbor_talking := false
 ## Rotina da vizinha com a chuva: "varrendo" → "recolhendo" (a roupa do varal) → "dentro" → volta a varrer.
 var neighbor_state: StringName = &"varrendo"
+const SWEEP_SOUND_EVERY := 2.6      # segundos entre as vassouradas ouvidas
+const SWEEP_HEARING := 240.0        # até onde dá para ouvir (px)
+var _next_sweep := 0.0
 var _neighbor_timer := 0.0
 var _sweeper_talk: Interactable
 var _sweeper_body: StaticBody2D
@@ -421,12 +424,22 @@ func _neighbor_talk() -> void:
 
 ## A vizinha e a chuva: ao começar a chover ela para de varrer, recolhe a roupa do varal e entra em
 ## casa; quando a chuva passa e o chão seca um pouco, volta a varrer (e as roupas voltam ao varal).
+## O som da vassoura enquanto a vizinha varre e a criança está na rua, por perto.
+func _sweep_sound() -> void:
+	if neighbor_talking or _t < _next_sweep:
+		return
+	_next_sweep = _t + SWEEP_SOUND_EVERY
+	var player := _street.player
+	if player.get_parent() == _street and player.global_position.distance_to(SWEEPER_FEET) < SWEEP_HEARING:
+		EventBus.sfx_requested.emit(&"sfx_vassoura")
+
 func _update_neighbor(delta: float) -> void:
 	if GameClock.is_stopped() or _sweeper == null:
 		return
 	var rain := GameState.weather.is_active()
 	match neighbor_state:
 		&"varrendo":
+			_sweep_sound()
 			if rain:
 				neighbor_state = &"recolhendo"
 				_neighbor_timer = 3.0

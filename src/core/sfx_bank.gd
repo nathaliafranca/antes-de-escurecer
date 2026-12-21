@@ -16,17 +16,39 @@ const EFFECTS := {
 	&"sfx_manga": [[700, 0.1, 0.0, 0.3, &"sin"], [900, 0.1, 0.1, 0.3, &"sin"]],
 	&"sfx_vem_pra_casa": [[440, 0.12, 0.0, 0.4, &"sin"], [550, 0.16, 0.14, 0.4, &"sin"]],
 }
+## Os efeitos de verdade do Codex (PR #70): o mesmo id troca o som provisório por um arquivo WAV.
+const FOLDER := "res://assets/audio/bairro/"
+const FILES: Array[StringName] = [&"sfx_latido", &"sfx_galinha", &"sfx_vassoura", &"sfx_tv_canal", &"sfx_poca", &"sfx_chuva",
+		&"sfx_panela", &"sfx_armario", &"sfx_gol", &"sfx_bolha", &"sfx_figurinha", &"sfx_missao"]
 static var _cache: Dictionary = {}
 
 static func has(sfx_id: StringName) -> bool:
-	return EFFECTS.has(sfx_id)
+	return sfx_id in FILES or EFFECTS.has(sfx_id)
+
+## O arquivo de som do id (WAV do Codex) ou null se esse efeito ainda é provisório.
+static func file(sfx_id: StringName) -> AudioStreamWAV:
+	if sfx_id not in FILES:
+		return null
+	var path := "%s%s.wav" % [FOLDER, sfx_id]
+	return load(path) as AudioStreamWAV if ResourceLoader.exists(path) else null
 
 static func stream(sfx_id: StringName) -> AudioStreamWAV:
+	var recorded := file(sfx_id)
+	if recorded != null:
+		return recorded
 	if not EFFECTS.has(sfx_id):
 		return null
 	if not _cache.has(sfx_id):
 		_cache[sfx_id] = _build(EFFECTS[sfx_id])
 	return _cache[sfx_id]
+
+## Uma cópia que repete sem parar (músicas e chuva): o laço vai do começo ao fim do arquivo.
+static func looped(stream_in: AudioStreamWAV) -> AudioStreamWAV:
+	var s := stream_in.duplicate() as AudioStreamWAV
+	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	s.loop_begin = 0
+	s.loop_end = int(s.get_length() * s.mix_rate)       # em amostras (vale para WAV comprimido, QOA)
+	return s
 
 static func _build(notes: Array) -> AudioStreamWAV:
 	var total := 0.0

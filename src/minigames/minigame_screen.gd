@@ -67,11 +67,14 @@ func _ready() -> void:
 	add_child(_canvas)
 	model.finished.connect(_on_finished)
 	chinelo.finished.connect(_on_chinelo_finished)
+	chinelo.kicked.connect(func(): EventBus.sfx_requested.emit(&"sfx_gol"))
 	hop.finished.connect(_on_hop_finished)
 	race.finished.connect(_on_race_finished)
 	balance.finished.connect(_on_balance_finished)
 	bubbles.finished.connect(_on_bubbles_finished)
-	bubbles.popped.connect(func(at: Vector2, golden: bool): _pops.append({"pos": at, "t": 0.0, "golden": golden}))
+	bubbles.popped.connect(func(at: Vector2, golden: bool):
+		_pops.append({"pos": at, "t": 0.0, "golden": golden})
+		EventBus.sfx_requested.emit(&"sfx_bolha"))
 	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
