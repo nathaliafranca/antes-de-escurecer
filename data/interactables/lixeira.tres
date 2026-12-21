@@ -8,5 +8,5 @@ map_symbol = "l"
 id = &"lixeira"
 prompt = "Jogar o lixo fora"
 lines = PackedStringArray()
-visual_rect = Rect2(-5, -10, 10, 12)
+visual_rect = Rect2(0, 0, 0, 0)
 color = Color(0.2, 0.45, 0.3, 1)

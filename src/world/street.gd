@@ -22,6 +22,10 @@ const OBJECT_DATA: Array[InteractableData] = [
 @onready var player: Player = $Player
 
 var _spawn_position := Vector2.ZERO
+## Interagíveis da rua por símbolo do mapa (c, m, v, o, e, l, 1).
+var interactables: Dictionary = {}
+## Nós do cenário (decalques, aéreos e entidades) criados por StreetScenery.
+var scenery_nodes: Array[Node] = []
 ## Limites da câmera na rua (as salas usam a tela inteira).
 var camera_limits := Rect2i()
 
@@ -31,6 +35,7 @@ func _ready() -> void:
 		push_error(e)
 	_paint_terrain(layout)
 	_spawn_objects(layout)
+	_build_scenery()
 	player.position = layout.spawn_position()
 	camera_limits = Rect2i(Vector2i.ZERO, layout.pixel_size())
 	apply_camera_limits(camera_limits)
@@ -49,6 +54,30 @@ func apply_camera_limits(limits: Rect2i) -> void:
 	camera.limit_top = limits.position.y
 	camera.limit_right = limits.end.x
 	camera.limit_bottom = limits.end.y
+
+## Tudo o que sai da árvore quando o jogador entra numa sala (e volta ao sair).
+func detachable_nodes() -> Array[Node]:
+	var out: Array[Node] = [ground, structures, objects]
+	for n in scenery_nodes:
+		if is_instance_valid(n):
+			out.append(n)
+	return out
+
+## Fachadas, postes, fios, árvores e objetos (data/street/scenery.json). A rua é y-sort e o jogador
+## é irmão destes nós: dá para passar atrás das construções e das árvores.
+func _build_scenery() -> void:
+	var data := StreetScenery.load_data()
+	if data.is_empty():
+		return
+	var built := StreetScenery.populate(data, self)
+	scenery_nodes = built.nodes
+	move_child(built.decals, ground.get_index() + 1)
+	# o prego some do mapa junto com a coleta (e só volta com a missão)
+	for obj in data.objects:
+		if obj.hide_on_pickup and interactables.has(obj.symbol):
+			var sprite: Sprite2D = built.sprites.get(obj.id)
+			if sprite != null:
+				interactables[obj.symbol].picked_up.connect(sprite.queue_free)
 
 ## Pinta o chão (calçada, asfalto, grama com transições) e as peças sólidas por cima.
 func _paint_terrain(layout: MapLayout) -> void:
@@ -79,3 +108,4 @@ func _spawn_objects(layout: MapLayout) -> void:
 		node.position = MapLayout.cell_center(obj.cell)
 		objects.add_child(node)
 		node.setup(data)
+		interactables[obj.symbol] = node

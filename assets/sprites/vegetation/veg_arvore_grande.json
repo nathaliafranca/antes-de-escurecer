@@ -1,0 +1,15 @@
+{
+  "canvas": [
+    32,
+    48
+  ],
+  "origin": "bottom_center",
+  "interaction": [],
+  "overhead": "veg_arvore_grande_overhead.png",
+  "footprint": {
+    "x": 12,
+    "y": 42,
+    "w": 8,
+    "h": 6
+  }
+}

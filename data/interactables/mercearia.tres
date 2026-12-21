@@ -8,5 +8,5 @@ map_symbol = "m"
 id = &"mercearia"
 prompt = "Entrar na mercearia"
 lines = PackedStringArray()
-visual_rect = Rect2(-6, -24, 12, 16)
+visual_rect = Rect2(0, 0, 0, 0)
 color = Color(0.9, 0.75, 0.2, 1)
