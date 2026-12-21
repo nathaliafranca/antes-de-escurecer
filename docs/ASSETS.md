@@ -54,6 +54,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Campinho | terra, traves de madeira, alambrado | P2 |
 | Praça | coreto/banco, canteiros | P2 |
 
+**Registro de licenças · recreio** — Bichos, dez minigames e protótipo do primeiro dia. `art_source/recreio`, `assets/fx/recreio`, `assets/ui/recreio`, `assets/items/item_chinelo_gol.png`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
+
 ### 3.3 Props de rua (o que dá cara de Brasil)
 | Asset | Prio |
 |---|---|
