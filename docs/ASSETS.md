@@ -41,6 +41,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Piso interno | taco, cerâmica, cimento queimado | P1 |
 
 ### 3.2 Construções (fachadas, vistas de cima/frente)
+
+**Registro de licenças · casa** — Geladeira, congelador, pote de feijão, ventilador e interações da casa. `art_source/casa`, `assets/fx/casa`, `assets/ui/casa`, `assets/sprites/props/casa`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 | Asset | Detalhe | Prio |
 |---|---|---|
 | Casa da família | telhado de cerâmica, portão, grade, garagem simples | P0 |
