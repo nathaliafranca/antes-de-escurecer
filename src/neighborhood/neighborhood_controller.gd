@@ -9,7 +9,7 @@ extends Node
 const TEX_VARAL: Texture2D = preload("res://assets/fx/bairro/fx_bairro_varal.png")
 const TEX_DOG: Texture2D = preload("res://assets/fx/bairro/fx_bairro_cao.png")
 const TEX_CHICKEN: Texture2D = preload("res://assets/fx/bairro/fx_bairro_galinha.png")
-const TEX_CART: Texture2D = preload("res://assets/fx/bairro/fx_bairro_picole.png")
+const TEX_CART: Texture2D = preload("res://assets/fx/sorveteiro/fx_sorveteiro_carrinho.png")   # 4 quadros 68×40 (já com o sorveteiro)
 const TEX_LIGHTS: Texture2D = preload("res://assets/fx/bairro/fx_bairro_luzes.png")
 const TEX_SWEEPER: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_varrer.png")
 const TEX_TALKING: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_conversa.png")
@@ -28,6 +28,7 @@ const CHICKEN_BOTTOM := 238.0
 const CHICKEN_SPEED := 18.0
 const CART_Y := 205.0                             # pés do carrinho (a pista)
 const CART_SPEED := 31.0
+const CART_FRAME_W := 68.0                        # largura de um quadro da folha do sorveteiro
 const STREET_W := 768.0
 const LIGHTS_AT := Vector2(0, 48)
 ## Os amigos no portão da casa (pés) e quando aparecem (minutos do jogo).
@@ -55,6 +56,8 @@ var _sweeper: Sprite2D
 var neighbor_talking := false
 var _chickens: Array[Dictionary] = []
 var _cart: Sprite2D
+var _cart_talk: Interactable
+var _vendor: VendorScreen
 var _next_cart := 40.0
 var _cart_bell := 0.0
 var _lights: Sprite2D
@@ -142,6 +145,18 @@ func _populate() -> void:
 	_cart = _sprite(TEX_CART, 4, Vector2.ZERO, CART_Y)
 	_cart.visible = false
 	_add(_cart)
+	# o sorveteiro vem junto com o carrinho: falar/comprar quando ele está perto
+	_cart_talk = Street.INTERACTABLE_SCENE.instantiate()
+	var cart_data := InteractableData.new()
+	cart_data.id = &"sorveteiro"
+	cart_data.prompt = "Falar com o sorveteiro"
+	cart_data.visual_rect = Rect2()
+	cart_data.area_size = Vector2(64, 36)
+	_cart_talk.position = Vector2(34, -18)
+	_cart.add_child(_cart_talk)
+	_cart_talk.setup(cart_data)
+	_cart_talk.monitorable = false
+	_vendor = _street.get_node("VendorScreen") as VendorScreen
 	# luzes das casas e dos postes
 	_lights = _sprite(TEX_LIGHTS, 4, LIGHTS_AT, 400.0)
 	_lights.z_index = 3
@@ -244,7 +259,8 @@ func _update_cart(delta: float, frame: int) -> void:
 		if _t >= _next_cart and not GameState.weather.is_active():
 			cart_active = true
 			_cart.visible = true
-			_cart.position.x = -48.0
+			_cart.position.x = -CART_FRAME_W
+			_cart_talk.monitorable = true
 			_cart_bell = 0.0
 		return
 	_cart.position.x += CART_SPEED * delta
@@ -254,9 +270,10 @@ func _update_cart(delta: float, frame: int) -> void:
 	if _cart_bell <= 0.0:
 		_cart_bell = 6.0
 		EventBus.sfx_requested.emit(&"sfx_sininho_picole")
-	if _cart.position.x > STREET_W + 48.0:
+	if _cart.position.x > STREET_W + CART_FRAME_W:
 		cart_active = false
 		_cart.visible = false
+		_cart_talk.monitorable = false
 		_next_cart = _t + _rng.randf_range(60.0, 120.0)
 
 func _update_dusk(frame: int) -> void:
@@ -300,6 +317,8 @@ func _on_interaction(id: StringName) -> void:
 			bark()
 		&"vizinha":
 			_neighbor_talk()
+		&"sorveteiro":
+			_vendor.open()
 		&"amigos":
 			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\"", "(Brincar com os amigos: em breve.)"]))
 

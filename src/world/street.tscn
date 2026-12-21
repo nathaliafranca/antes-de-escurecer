@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -34,6 +34,9 @@
 [ext_resource type="Script" path="res://src/ui/title/title_screen.gd" id="27"]
 [ext_resource type="Script" path="res://src/ui/title/intro_screen.gd" id="28"]
 [ext_resource type="Script" path="res://src/ui/title/start_flow.gd" id="29"]
+[ext_resource type="Script" path="res://src/ui/pockets/pocket_screens.gd" id="30"]
+[ext_resource type="Script" path="res://src/phone/coins_controller.gd" id="31"]
+[ext_resource type="Script" path="res://src/ui/shop/vendor_screen.gd" id="32"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -122,3 +125,12 @@ script = ExtResource("28")
 
 [node name="StartFlow" type="Node" parent="."]
 script = ExtResource("29")
+
+[node name="PocketScreens" type="CanvasLayer" parent="."]
+script = ExtResource("30")
+
+[node name="CoinsController" type="Node" parent="."]
+script = ExtResource("31")
+
+[node name="VendorScreen" type="CanvasLayer" parent="."]
+script = ExtResource("32")
