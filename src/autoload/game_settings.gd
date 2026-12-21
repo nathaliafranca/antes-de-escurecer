@@ -20,6 +20,8 @@ var title_enabled := true
 var choose_character := true
 ## Mastigar chiclete abre o pacote de figurinha na hora, no álbum (os testes desligam).
 var album_auto_open := true
+## Comer, beber e achar moeda tocam o gesto da criança (os testes desligam e testam à parte).
+var snack_animations := true
 ## Cada novo dia começa em casa (no quarto) e a primeira conversa com a mãe e a vó é um cumprimento.
 var start_day_at_home := true
 var daily_greetings := true

@@ -198,6 +198,8 @@ func _on_interaction(id: StringName) -> void:
 			if _clock >= _next_water:           # beber água devolve energia (com espera, para não virar truque)
 				GameState.energy.recover(BALANCE.energy_water)
 				_next_water = _clock + BALANCE.energy_water_cooldown_seconds
+				if GameSettings.snack_animations:
+					(_street.get_node("SnackAnimator") as SnackAnimator).play(&"agua")      # só a bebida que valeu
 			_water_until = _clock + WATER_SECONDS
 			EventBus.sfx_requested.emit(&"sfx_agua_filtro")
 			_refresh()

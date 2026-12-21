@@ -252,6 +252,12 @@ func _have_breakfast(token: int) -> void:
 	if token != _token:
 		return
 	_stand_up()
+	if GameSettings.snack_animations:
+		# o último gole, em pé: pão com manteiga, pão com mortadela ou achocolatado
+		var gesture: StringName = {&"manteiga": &"pao", &"mortadela": &"lanche", &"achocolatado": &"achocolatado"}.get(GameState.morning.meal, &"")
+		await (_street.get_node("SnackAnimator") as SnackAnimator).play(gesture)
+		if token != _token:
+			return
 	_narrate(["Posso ir brincar?"])
 	await EventBus.dialog_finished
 	if token != _token:

@@ -120,6 +120,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		open(&"caderno")
 
+var _eating := false
+
+## Já gastou o item (energia, bônus e lembrança estão feitos). Fecha a mochila para dar para ver o gesto,
+## toca o gesto e volta à mochila no mesmo item (ou ao álbum, se o chiclete trouxe um pacote).
+func _eat_then_return(id: StringName, album_pack: bool) -> void:
+	var animator := get_parent().get_node_or_null("SnackAnimator") as SnackAnimator
+	var keep_message := message
+	var keep_cursor := cursor
+	_eating = true
+	close()
+	if animator != null:
+		await animator.play(id)
+	_eating = false
+	if album_pack:
+		_open_album(true)
+		return
+	if can_open():
+		open(&"mochila")
+		cursor = clampi(keep_cursor, 0, maxi(entries().size() - 1, 0))
+		message = keep_message
+		_canvas.queue_redraw()
+
 ## Fecha o caderno/mochila e abre o álbum (capa, ou direto abrindo o pacote que acabou de vir).
 func _open_album(with_pack: bool = false) -> void:
 	var album := get_parent().get_node_or_null("AlbumScreen") as AlbumScreen
@@ -147,6 +169,8 @@ func move(step: int) -> void:
 
 ## Usa o item selecionado (se for de comer): energia, bônus e lembrança.
 func use_selected() -> void:
+	if _eating:
+		return                       # o gesto de comer está tocando: nada de gastar outro item
 	_page_clock = 0.0
 	var list := entries()
 	if cursor < 0 or cursor >= list.size():
@@ -160,12 +184,17 @@ func use_selected() -> void:
 	var res := Consumables.use(id, GameState.inventory, GameState.energy, BALANCE)
 	if res["ok"]:
 		message = "%s: +%d de energia." % [data.display_name, int(round(res["energy"]))]
+		var album_pack := false
 		if res["bonus"] != &"":
 			message += " Ganhou: %s!" % ItemDB.find(res["bonus"]).display_name
-			if res["bonus"] == &"figurinha" and GameSettings.album_auto_open:
-				_open_album(true)      # o pacote abre na hora, com a animação do álbum
-				return
+			album_pack = res["bonus"] == &"figurinha" and GameSettings.album_auto_open
 		cursor = clampi(cursor, 0, maxi(entries().size() - 1, 0))
+		if GameSettings.snack_animations and SnackAnimator.gesture_for(id) != &"":
+			_eat_then_return(id, album_pack)           # a criança come na tela (a mochila espera fechada)
+			return
+		if album_pack:
+			_open_album(true)          # o pacote abre na hora, com a animação do álbum
+			return
 	else:
 		message = "Não deu: %s." % res["reason"]
 	_canvas.queue_redraw()
