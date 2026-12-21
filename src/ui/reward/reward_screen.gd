@@ -193,16 +193,20 @@ func _build() -> void:
 	card_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card_root.add_child(card_bg)
 	card_title = _card_label(Vector2(CARD_AT.x, CARD_AT.y + 13), Vector2(200, 14), Color("FFDA7B"), HORIZONTAL_ALIGNMENT_CENTER)
-	card_body = _card_label(Vector2(CARD_AT.x + 12, CARD_AT.y + 38), Vector2(176, 28), Color("38212B"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_body = _card_label(Vector2(CARD_AT.x + 10, CARD_AT.y + 36), Vector2(180, 28), Color("38212B"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_body.add_theme_constant_override("line_spacing", -2)
+	card_body.max_lines_visible = 2
 	card_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card_icons = HBoxContainer.new()
-	card_icons.position = Vector2(CARD_AT.x, CARD_AT.y + 60)
+	card_icons.position = Vector2(CARD_AT.x, CARD_AT.y + 66)
 	card_icons.size = Vector2(200, 32)
 	card_icons.alignment = BoxContainer.ALIGNMENT_CENTER
 	card_icons.add_theme_constant_override("separation", 6)
 	card_icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card_root.add_child(card_icons)
-	card_confirm = _card_label(Vector2(CARD_AT.x, CARD_AT.y + 86), Vector2(200, 12), Color("236D80"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_confirm = _card_label(Vector2(CARD_AT.x, CARD_AT.y + 104), Vector2(200, 12), Color("FFF9EA"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_confirm.add_theme_color_override("font_outline_color", Color("38212B"))
+	card_confirm.add_theme_constant_override("outline_size", 4)       # a dica fica fora do cartão, legível
 	panel = NinePatchRect.new()
 	panel.name = "Panel"
 	panel.texture = TEX_PANEL

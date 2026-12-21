@@ -76,10 +76,11 @@ func test_cartao_mostra_titulo_proximo_passo_e_as_outras_missoes():
 	GameState.chore.ask(GameState.inventory)
 	GameState.shopping.ask(GameState.inventory)
 	var label: Label = street.get_node("HUD/QuestLabel")
-	var more: Label = street.get_node("HUD/MoreLabel")
+	var hud0: Hud = street.get_node("HUD")
 	assert_true(street.get_node("HUD/MissionCard").visible)
 	assert_string_contains(label.text, "Compras da Vó")           # a mais importante primeiro
-	assert_string_contains(more.text, "Levar o lixo")
+	assert_true("Levar o lixo" in hud0.other_titles)
+	assert_string_contains(street.get_node("HUD/MoreLabel").text, "+1")
 	var hud: Hud = street.get_node("HUD")
 	hud.mission_index += 1
 	hud._update_quest()
