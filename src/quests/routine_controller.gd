@@ -22,6 +22,10 @@ const STOVE := Vector2(292, 84)
 const SOFA_SEAT := Vector2(92, 67)
 const TABLE_SEAT := Vector2(241, 131)
 const TEX_SEATED: Texture2D = preload("res://assets/sprites/npcs/cafe/npc_avo_cafe_sentada.png")
+## Soneca: a vó deitada no sofá (a pose sentada girada 90°; o Codex refina depois).
+const TEX_LYING: Texture2D = preload("res://assets/sprites/npcs/cafe/npc_avo_deitada.png")
+const SOFA_LYING := Vector2(86, 62)
+const TV_SIDE := Vector2(64, 84)      # de pé ao lado do sofá, virada para a TV de tubo (à esquerda)
 const LINES := {
 	COOKING: ["\"Tô no meio do almoço, meu bem. Daqui a pouco chamo!\"", "\"Cuidado, que a panela tá quente!\""],
 	SOAP: ["\"Shhh, é a hora da novela!\"", "\"Ai, esse vilão... nem pra falar agora.\""],
@@ -100,8 +104,10 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 	match slot:
 		COOKING:
 			where = STOVE
-		SOAP, NAP:
-			where = SOFA_SEAT
+		SOAP:
+			where = TV_SIDE
+		NAP:
+			where = SOFA_LYING
 		TEA:
 			where = TABLE_SEAT
 	actor.position = where
@@ -113,6 +119,11 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 	elif slot == COOKING:
 		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))
 		actor.face_toward(where + Vector2(0, -40))         # de costas, mexendo na panela
+	elif slot == SOAP:
+		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))
+		actor.face_toward(where + Vector2(-40, 0))        # virada para a TV (à esquerda)
+	elif slot == NAP:
+		actor.set_static_pose(TEX_LYING, true)            # deitada no sofá, não sentada
 	else:
 		actor.set_static_pose(TEX_SEATED)
 	# as falas da situação trocam o rodízio normal

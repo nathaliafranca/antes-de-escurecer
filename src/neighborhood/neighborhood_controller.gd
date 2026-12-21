@@ -40,7 +40,8 @@ const CART_FRAME_W := 68.0                        # largura de um quadro da folh
 const STREET_W := 768.0
 const LIGHTS_AT := Vector2(0, 48)
 ## Os amigos no portão da casa (pés) e quando aparecem (minutos do jogo).
-const KIDS_FEET := [Vector2(136, 157), Vector2(152, 158)]
+## Longe da porta de casa (x 136) e do cachorro (x 206), para a interação não competir com elas.
+const KIDS_FEET := [Vector2(40, 157), Vector2(56, 158)]
 const KIDS_FROM := 14 * 60 + 30
 const KIDS_UNTIL := 16 * 60 + 30
 const KIDS_STAY := 30.0
@@ -208,7 +209,7 @@ func _populate() -> void:
 		kid.add_child(bubble)
 		_kids.append(kid)
 		_kid_bubbles.append(bubble)
-	_kids_talk = _add_talk(&"amigos", Vector2(144, 150), Vector2(44, 16), "Falar com os amigos", PackedStringArray())
+	_kids_talk = _add_talk(&"amigos", Vector2(48, 152), Vector2(44, 18), "Falar com os amigos", PackedStringArray())
 	_kids_talk.monitorable = false
 
 func _kid_texture(index: int) -> Texture2D:
@@ -371,13 +372,13 @@ func _on_interaction(id: StringName) -> void:
 		&"sorveteiro":
 			_vendor.counter_title = ""
 			_vendor.open()
-		_:
-			if String(id).begins_with("galinha_"):
-				_chicken_react(int(String(id).substr(8)))
 		&"amigos":
 			EventBus.dialog_requested.emit(PackedStringArray(["\"Ô de casa! Bora brincar antes de escurecer?\""]))
 			await EventBus.dialog_finished
 			(_street.get_node("MinigameScreen") as MinigameScreen).open()
+		_:
+			if String(id).begins_with("galinha_"):
+				_chicken_react(int(String(id).substr(8)))
 
 var _neighbor_turn := 0
 

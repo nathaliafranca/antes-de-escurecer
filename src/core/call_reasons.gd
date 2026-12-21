@@ -10,7 +10,7 @@ const GARDEN := &"vo_plantas"
 const CHAT := &"conversa"
 
 const TEXTS := {
-	&"lanche": "Vem lavar as mãos e comer um lanche, meu bem!",
+	&"lanche": "Vem lavar as mãos e comer um pão com mortadela, meu bem!",
 	&"lixo": "Vem cá, tem lixo pra levar pra rua!",
 	&"compras": "Vem cá, a vó quer pedir um favorzinho!",
 	&"vo_plantas": "Vem cá, a vó pediu ajuda com a plantinha!",
