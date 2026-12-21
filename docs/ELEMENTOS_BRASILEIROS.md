@@ -12,6 +12,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Legenda de status:** ⬜ só ideia · 🟨 arte pedida/em produção · 🟦 arte pronta · ✅ no jogo
 
+🟦 [Sorveteiro empurrando o carrinho](../art_source/sorveteiro/previa.png) · Venda de picolé com moedas da criança e entrega na mochila. Integração no Godot pendente.
+
 **Tipo:** `prop` = objeto de cenário · `item` = vai pro inventário · `roupa` = camada do personagem · `animal` · `comida` · `brinquedo`
 
 🟦 [Café em família](../art_source/cafe/cafe.html) · Quarto jogável, lavar o rosto, café de mesa com três opções e primeiro mandado. Integração no Godot pendente.

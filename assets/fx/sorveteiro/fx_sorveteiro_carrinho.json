@@ -1,0 +1,21 @@
+{
+  "canvas": [
+    272,
+    40
+  ],
+  "origin": "bottom_center",
+  "frame": [
+    68,
+    40
+  ],
+  "frames": 4,
+  "fps": 6,
+  "cart_offset": [
+    20,
+    0
+  ],
+  "feet": [
+    34,
+    40
+  ]
+}
