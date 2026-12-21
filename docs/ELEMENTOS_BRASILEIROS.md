@@ -61,6 +61,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
+- [x] Saco de lixo, inventário, arremesso e lixeira vazia ou cheia. [Arte e estudo interativo](../art_source/lixo/lixo.html) para avaliação. Integração no Godot pendente.
+
 ## 4. Quintal e rua
 
 | Status | Item | Tipo | Prio | Ideia no jogo |
