@@ -55,6 +55,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Rádio-relógio | prop | P1 | Toca música; marca a hora na casa; a mãe cantando junto (já está numa fala provisória) |
 | ⬜ | Telefone com fio | prop | P1 | Recado pra mãe, ligação pra amigo, trote? |
 | ⬜ | Lista telefônica | prop/item | P2 | Achar o número de alguém fictício para o trote no orelhão |
+| 🟦 | [Turma de férias](../art_source/turma/previa.png) | arte | P1 | Escolha de personagem, quarto, foto, soneca, Bia e Dudu. |
 | ⬜ | Espelho laranja | prop | P2 | Detalhe de decoração (espelho com moldura laranja/âmbar) ? Confirmar o que você imaginou |
 | ⬜ | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |

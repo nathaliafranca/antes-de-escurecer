@@ -1,0 +1,22 @@
+{
+  "canvas": [
+    96,
+    128
+  ],
+  "origin": "bottom_center",
+  "frame": [
+    24,
+    32
+  ],
+  "order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "loop": [
+    2,
+    3
+  ],
+  "fps": 2
+}
