@@ -1,7 +1,7 @@
 class_name MotherController
 extends Node
 ## A mãe no jogo: entrar em casa (chamado, água no fim da tarde, tarefa do lixo). A lixeira é do TrashSequence.
-## As regras estão em ChoreQuest, MotherSummons e HomeEntry; aqui só há narração. Textos provisórios.
+## As regras estão em ChoreQuest, MotherSummons e CallReasons; aqui só há narração. Textos provisórios.
 
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 
@@ -64,29 +64,47 @@ func _enter_house() -> void:
 	if GameState.morning.is_active():
 		return        # a mãe da primeira manhã é do MorningController (o lixo só vem depois do café)
 	var lines: Array[String] = []
-	# 1) A mãe estava chamando e o jogador veio.
+	# 0) Fim do dia: depois do primeiro chamado das 18h, voltar para casa encerra o dia.
+	if GameState.evening_called:
+		if GameState.summons.answer():
+			EventBus.summons_ended.emit(true)
+		GameState.summons_reason = {}
+		_mood = &"alegre"
+		lines.append("\"Que bom que você veio! O jantar já tá na mesa.\"")
+		lines.append("\"Lava as mãos antes de sentar, meu bem.\"")
+		_pending_end = &"home"
+		_say(lines)
+		return
+	# 1) A mãe estava chamando (sempre por um motivo) e o jogador veio.
 	if GameState.summons.answer():
 		GameState.patience.change(BALANCE.summons_obeyed_reward, &"obedeceu")
 		EventBus.summons_ended.emit(true)
 		lines.append("\"Demorou, hein? Mas veio quando eu chamei.\"")
-	# 2) No fim da tarde, entrar é beber água, e a mãe pode não deixar sair.
-	var chance := HomeEntry.lockout_chance(GameClock.model.whole_minutes(), GameState.patience.ratio(), BALANCE)
-	if chance > 0.0:
-		if HomeEntry.locked_out(chance, roll_provider.call()):
-			lines.append("Você entrou pra beber água. A mãe olhou pro relógio.")
-			lines.append("\"Já tá tarde. Agora você fica em casa.\"")
-			_pending_end = &"home"
-			_say(lines)
-			return
-		lines.append("Você bebeu água e a mãe deixou sair: \"Vai, mas volta antes de escurecer!\"")
-	# 3) A roupa molhada de chuva.
+		lines.append_array(_reason_lines(GameState.summons_reason.get("id", &"")))
+		GameState.summons_reason = {}
+	# 2) A roupa molhada de chuva.
 	if GameState.condition.wet and not _noticed_wet:
 		_noticed_wet = true
 		_mood = &"serio"
 		lines.append("\"Olha essa roupa molhada, meu bem! Vai pegar um resfriado.\"")
-	# 4) A tarefa do lixo.
+	# 3) A tarefa do lixo (não repete o que já foi resolvido).
 	lines.append_array(_chore_lines())
 	_say(lines)
+
+## O que a mãe quer, conforme o motivo do chamado (uma vez; o lixo é do _chore_lines).
+func _reason_lines(reason: StringName) -> Array[String]:
+	match reason:
+		CallReasons.LUNCH:
+			GameState.energy.recover(BALANCE.energy_food)
+			return ["\"Toma o lanche, meu bem. Lavou as mãos?\"", "Você comeu o lanche. (a energia voltou)"]
+		CallReasons.CHAT:
+			return ["\"Só queria saber se você tava inteiro. Vai brincar!\""]
+		CallReasons.ERRAND:
+			return ["\"A vó quer falar contigo. Vai lá, ela te explica.\""]
+		CallReasons.GARDEN:
+			GameState.garden.offer_pending = true
+			return ["\"A vó pediu ajuda com a plantinha da sala!\""]
+	return []
 
 func _chore_lines() -> Array[String]:
 	var chore := GameState.chore

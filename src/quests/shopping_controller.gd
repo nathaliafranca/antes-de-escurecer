@@ -15,6 +15,8 @@ var _token := 0
 
 ## A vó e o Seu Zé "falam" por aqui (em vez de só girar as falas) enquanto a missão pede.
 static func takes_over(id: StringName) -> bool:
+	if GardenController.takes_over(id):
+		return false        # a vó está tratando da plantinha: a conversa é do GardenController
 	var state := GameState.shopping.state
 	match id:
 		&"casa:avo":

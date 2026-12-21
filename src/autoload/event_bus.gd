@@ -46,6 +46,9 @@ signal sfx_requested(sfx_id: StringName)
 signal modal_opened(modal_id: StringName)
 signal modal_closed(modal_id: StringName)
 
+## A mãe chamou e disse o motivo (id do motivo, texto).
+signal mother_call_reason(reason_id: StringName, text: String)
+
 ## A criança tentou sair de casa antes de terminar a primeira manhã.
 signal exit_blocked
 

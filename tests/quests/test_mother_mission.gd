@@ -142,35 +142,34 @@ func test_ignorar_demais_zera_a_paciencia_e_acaba_o_dia():
 	GameState.tick_summons(1000.0)
 	assert_true(GameClock.day_over)
 
-# --- Passo 3: beber água no fim da tarde ---
+# --- Passo 3: fim do dia ao voltar para casa depois do chamado das 18h ---
 
-func test_antes_da_hora_da_agua_nao_ha_risco_mesmo_com_azar():
-	mother.roll_provider = func() -> float: return 0.0
+func test_antes_do_chamado_entrar_em_casa_nao_encerra_o_dia():
 	await _enter_house()
 	await _close_dialog()
 	assert_false(GameClock.day_over)
 
-func test_fim_da_tarde_mae_pode_segurar_em_casa():
-	GameClock.tick(370.0)                         # ~17:41
-	mother.roll_provider = func() -> float: return 0.0    # azar: a mãe segura
+func test_depois_do_chamado_das_18h_voltar_para_casa_encerra_o_dia_sem_falar_de_agua():
+	GameState.evening_called = true
 	await _enter_house()
-	assert_string_contains(_dialog_text(), "beber água")
+	assert_string_contains(_dialog_text(), "jantar")
+	assert_false(_dialog_text().contains("água"), "sem a mensagem de beber água")
 	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
 	await _close_dialog()
 	await wait_physics_frames(2)
 	assert_true(GameClock.day_over)
 	var screen: DayEndScreen = street.get_node("DayEndScreen")
 	assert_true(screen.visible)
-	assert_string_contains(screen.body.text, "segurou em casa")
+	assert_string_contains(screen.body.text, "quando a mãe chamou")
 
-func test_fim_da_tarde_com_sorte_a_mae_deixa_sair():
-	GameClock.tick(370.0)
-	mother.roll_provider = func() -> float: return 0.99
-	await _enter_house()
-	assert_string_contains(_dialog_text(), "bebeu água")
-	await _close_dialog()
-	assert_false(GameClock.day_over)
-	var pos := player.position
-	Input.action_press("move_right")
-	await wait_physics_frames(5)
-	assert_gt(player.position.x, pos.x, "o jogador pode sair de novo")
+func test_o_dia_seguinte_preserva_moedas_colecionaveis_e_progresso():
+	GameState.inventory.add(&"moeda_100")
+	GameState.inventory.add(&"figurinha", 2)
+	GameState.phone.collect(0)
+	GameState.collectibles.take(&"moeda_cadeira")
+	GameState.start_new_day()
+	assert_eq(Money.wallet_value(GameState.inventory), 100)
+	assert_eq(GameState.inventory.count(&"figurinha"), 2)
+	assert_true(GameState.phone.discovered[0])
+	assert_true(GameState.collectibles.is_taken(&"moeda_cadeira"))
+	assert_false(GameState.evening_called, "o novo dia recomeça sem o chamado")

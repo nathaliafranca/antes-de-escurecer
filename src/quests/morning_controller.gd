@@ -187,6 +187,8 @@ func _say_mother(lines: Array, mood: StringName = &"normal") -> void:
 	EventBus.dialog_requested.emit(DialogLine.speech_lines(typed, &"mae", mood))
 
 func _wash() -> void:
+	if GameState.garden.stage in [GardenMission.HAS_CAN, GardenMission.FILLED]:
+		return        # a pia é do regador agora (GardenController)
 	if GameState.morning.wash_face():
 		EventBus.sfx_requested.emit(&"sfx_agua_pia")
 		_narrate(["Você lavou o rosto. Água geladinha, sono nenhum!"])

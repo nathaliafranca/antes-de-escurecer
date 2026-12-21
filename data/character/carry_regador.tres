@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CarryItem" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/core/carry_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/accessory/rega/char_regador_vo_walk.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/player/accessory/rega/char_regador_vo_verter.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+item_id = &"regador_vo"
+sheet = ExtResource("2")
+arm_sheet = ExtResource("3")

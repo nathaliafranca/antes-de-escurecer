@@ -12,6 +12,13 @@ var day := 1
 var chore: ChoreQuest
 ## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
 var phone: PhoneCards
+## A plantinha da vó.
+var garden: GardenMission
+## O primeiro chamado das 18h já aconteceu: voltar para casa agora encerra o dia.
+var evening_called := false
+## Motivo do chamado atual da mãe ({id, text}) e os já usados hoje.
+var summons_reason: Dictionary = {}
+var used_call_reasons: Array[StringName] = []
 ## Locais já coletados no mapa (moedas), uma vez por save.
 var collectibles: Collectibles
 ## Energia da criança (separada da paciência da mãe).
@@ -54,6 +61,8 @@ func _ready() -> void:
 	EventBus.player_walked.connect(energy.drain_walk)
 	collectibles = Collectibles.new()
 	collectibles.changed.connect(save_progress)
+	garden = GardenMission.new()
+	garden.changed.connect(save_progress)
 	phone = PhoneCards.new()
 	phone.changed.connect(save_progress)
 	morning = MorningState.new()
@@ -84,6 +93,7 @@ func start_new_game() -> void:
 	shopping.reset()
 	house.reset()
 	phone.reset()
+	garden.reset()
 	collectibles.reset()
 	notebook_events.clear()
 	morning.reset(GameSettings.run_intro)
@@ -104,6 +114,9 @@ func _begin_day() -> void:
 	energy.reset()
 	weather.reset()
 	mother_calls_today = 0
+	evening_called = false
+	summons_reason = {}
+	used_call_reasons.clear()
 	ContextLines.reset()
 	condition.reset()
 	rain_start_minute = WeatherModel.plan_day(rng.randf(), rng.randf(), BALANCE.rain_chance_per_day,
@@ -132,8 +145,20 @@ func tick_summons(real_seconds: float) -> void:
 		return
 	summons.tick(real_seconds * GameClock.speed_scale)
 
-func start_summons() -> void:
+## A mãe chama no portão. Todo chamado tem motivo; sem motivo que faça sentido hoje, não chama.
+func start_summons(forced_reason: StringName = &"") -> void:
+	var minutes := int(GameClock.model.minutes)
+	var reason: Dictionary
+	if forced_reason != &"":
+		reason = {"id": forced_reason, "text": CallReasons.TEXTS[forced_reason]}
+	else:
+		reason = CallReasons.pick(rng, chore, shopping, garden, morning, used_call_reasons, minutes)
+	if reason.is_empty():
+		return
+	summons_reason = reason
+	used_call_reasons.append(reason["id"])
 	summons.start(BALANCE.summons_window_seconds)
+	EventBus.mother_call_reason.emit(reason["id"], reason["text"])
 	EventBus.summons_started.emit(BALANCE.summons_window_seconds)
 
 func _on_summons_expired() -> void:
@@ -144,6 +169,10 @@ func _on_time_changed(minutes: int) -> void:
 	if _last_minute >= 0 and minutes > _last_minute:
 		patience.decay(minutes - _last_minute, BALANCE.patience_decay_per_game_hour)
 	_last_minute = minutes
+	# o chamado da tarde (15h): a vó pediu ajuda com a plantinha (usa o mesmo contador de chamados)
+	if minutes >= GardenMission.CALL_FROM_MINUTES and garden.can_offer() and not summons.active \
+			and not morning.is_active() and &"vo_plantas" not in used_call_reasons:
+		start_summons(&"vo_plantas")
 	if rain_start_minute >= 0 and minutes >= rain_start_minute:
 		rain_start_minute = -1
 		weather.start(BALANCE.rain_duration_seconds)
@@ -185,7 +214,7 @@ func export_progress() -> Dictionary:
 			"chore": String(chore.state), "inventory": items,
 			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
 			"beans": house.beans_discovered, "energy": energy.value,
-			"collected": collectibles.to_array()}
+			"collected": collectibles.to_array(), "garden": garden.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -209,6 +238,7 @@ func import_progress(data: Dictionary) -> void:
 	energy.value = clampf(float(data.get("energy", energy.max_value)), 0.0, energy.max_value)
 	energy.changed.emit()
 	collectibles.from_array(data.get("collected", []))
+	garden.from_dict(data.get("garden", {}))
 	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):
