@@ -15,6 +15,7 @@ const TEX_FILTER: Texture2D = preload("res://assets/fx/casa/fx_filtro_casa.png")
 const TEX_DOORS: Texture2D = preload("res://assets/sprites/props/casa/prop_geladeira_portas.png")
 const TEX_FAN: Texture2D = preload("res://assets/sprites/props/casa/prop_ventilador.png")
 
+const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 const ROOM := &"casa"
 const FAN_FPS := 18.0
 const CURTAIN_FPS := 5.0
@@ -63,6 +64,7 @@ func _ready() -> void:
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.day_started.connect(func(_d): _cancel())
 	GameState.house.changed.connect(_refresh)
+	EventBus.player_walked.connect(func(seconds: float): if not _inside: GameState.condition.walk_outdoors(seconds, BALANCE.dirty_feet_after_seconds))
 
 func _make_player(stream: AudioStream) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
@@ -374,6 +376,13 @@ func _sit() -> void:
 		player.visual.play_clip_frame(&"sentar", int(column), CLIPS.row)
 		await get_tree().create_timer(CLIPS.frame_seconds(&"sentar") / maxf(GameSettings.cutscene_time_scale, 0.001)).timeout
 	GameState.house.changed.emit()
+	if GameState.condition.feet_dirty and token == _token and _sitting:
+		# só reclama se os pés realmente sujaram (andou na rua); depois a criança tira o pé do sofá
+		GameState.condition.clean_feet()
+		EventBus.dialog_requested.emit(DialogLine.speech_lines(["\"%s\"" % ContextLines.MAE_SOFA], &"mae", &"serio"))
+		await EventBus.dialog_finished
+		if token == _token:
+			_stand()
 
 func _stand() -> void:
 	if not _sitting:

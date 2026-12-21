@@ -28,3 +28,6 @@ Ao refazer a arte, manter nomes e medidas, para entrar sem mudança de código:
 - **Luzes** (`fx_bairro_luzes`, 4 quadros): hoje só cobrem x 0 a 480; a rua tem 768 px. Faltam as janelas e os postes da parte direita (vizinho, postes em x 512 e 720).
 - **Retrato da vizinha** (48×48 + expressões) e **sprite dos amigos** (hoje montados por código a partir da criança).
 - **Pose da mãe no portão** (ver PR do chamado da mãe).
+
+## Chamado da mãe no portão
+- **Pose da mãe chamando** (mão em concha na boca ou na cintura), 4 quadros 24×40 voltada para a rua; hoje ela usa o quadro parado olhando para baixo.

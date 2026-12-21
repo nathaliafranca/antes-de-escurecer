@@ -17,6 +17,11 @@ func _on_interaction(id: StringName) -> void:
 	var key := StringName(parts[1])
 	if area == &"casa" and key == &"mae":
 		return   # MotherController
+	if id == &"casa:avo" and not ShoppingController.takes_over(id):
+		var shoe := ContextLines.take_avo_shoe(GameState.chinelo)
+		if shoe != "":
+			EventBus.dialog_requested.emit(DialogLine.speech_lines(["\"%s\"" % shoe], &"avo", &"serio"))
+			return
 	if HouseController.takes_over(id) or ShoppingController.takes_over(id):
 		return   # ShoppingController (compras da vó)
 	if InteriorTexts.is_dynamic(area, key):

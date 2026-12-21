@@ -36,3 +36,7 @@ puddle_dry_seconds = 40.0
 wet_after_rain_seconds = 6.0
 boats_max = 3
 boat_speed = 22.0
+evening_first_call_minute = 1080
+evening_gate_minute = 1110
+evening_call_interval_minutes = 10
+dirty_feet_after_seconds = 15.0

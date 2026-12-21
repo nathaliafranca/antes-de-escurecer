@@ -72,6 +72,7 @@ func _begin_day() -> void:
 	chore.reset()
 	weather.reset()
 	mother_calls_today = 0
+	ContextLines.reset()
 	condition.reset()
 	rain_start_minute = WeatherModel.plan_day(rng.randf(), rng.randf(), BALANCE.rain_chance_per_day,
 			BALANCE.rain_from_hour * 60, BALANCE.rain_until_hour * 60)

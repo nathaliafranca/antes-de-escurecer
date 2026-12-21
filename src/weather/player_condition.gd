@@ -6,6 +6,9 @@ extends RefCounted
 signal changed
 
 var wet := false
+## Pé sujo de andar na rua (a mãe reclama no sofá).
+var feet_dirty := false
+var _walked := 0.0
 var _exposure := 0.0
 
 ## Tempo na chuva (segundos) até a roupa ficar molhada. Devolve true se acabou de molhar.
@@ -26,5 +29,21 @@ func dry() -> void:
 		wet = false
 		changed.emit()
 
+## Andou `seconds` na rua; depois de `needed` segundos os pés ficam sujos.
+func walk_outdoors(seconds: float, needed: float) -> void:
+	if feet_dirty:
+		return
+	_walked += seconds
+	if _walked >= needed:
+		feet_dirty = true
+		changed.emit()
+
+func clean_feet() -> void:
+	_walked = 0.0
+	if feet_dirty:
+		feet_dirty = false
+		changed.emit()
+
 func reset() -> void:
+	clean_feet()
 	dry()
