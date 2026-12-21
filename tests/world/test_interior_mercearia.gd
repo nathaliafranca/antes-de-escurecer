@@ -155,14 +155,14 @@ func test_vendedor_conserva_o_dialogo_antigo_e_gira_as_falas():
 	await _enter()
 	await _stand_below("mercearia")
 	await _press_interact()
-	var first: String = _box().label.text
+	var first: String = _box().text_flat
 	assert_string_contains(first, "troco", "o diálogo que já existia na venda")
 	await _press_interact()
-	assert_string_contains(_box().label.text, "Compras: em breve")
+	assert_string_contains(_box().text_flat, "Compras: em breve")
 	await _close_dialog()
 	await _press_interact()
-	assert_ne(_box().label.text, first, "a segunda conversa usa outra fala")
-	assert_string_contains(_box().label.text, "caderneta")
+	assert_ne(_box().text_flat, first, "a segunda conversa usa outra fala")
+	assert_string_contains(_box().text_flat, "caderneta")
 
 func test_vendedor_vira_para_quem_fala_e_volta_a_olhar_para_baixo():
 	await _enter()
@@ -187,7 +187,7 @@ func test_objetos_mostram_prompt_e_falas():
 		assert_eq(_target(), _object(key), key)
 		assert_eq(street.get_node("HUD/Prompt").text, "E: %s" % expected[key][0])
 		await _press_interact()
-		assert_string_contains(_box().label.text, expected[key][1])
+		assert_string_contains(_box().text_flat, expected[key][1])
 		await _close_dialog()
 
 func test_so_tem_interacao_o_que_tem_texto_engradado_e_cenario():
