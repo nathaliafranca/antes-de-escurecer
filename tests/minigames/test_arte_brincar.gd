@@ -152,3 +152,14 @@ func test_placas_novas_e_posicoes_da_revisao():
 	assert_eq(load(MinigameScreen.CONTROLS_PLATE).get_size(), Vector2(360, 18))
 	assert_eq(MinigameScreen.RESULT_AT, Vector2(100, 104))
 	assert_gt(MinigameScreen.BALL_START.x, 240.0, "a bola começa ao lado do pé")
+
+func test_pintar_o_gesto_de_um_personagem_nao_estraga_o_proximo():
+	GameState.look = PlayerLook.starter()
+	var girl := MinigameArt.gesture(&"festa").get_image().get_data()
+	MinigameArt.clear_cache()
+	GameState.look = PlayerLook.legacy()
+	var boy := MinigameArt.gesture(&"festa").get_image().get_data()
+	MinigameArt.clear_cache()
+	GameState.look = PlayerLook.starter()
+	assert_eq(MinigameArt.gesture(&"festa").get_image().get_data(), girl, "o mesmo personagem dá o mesmo gesto, na ordem que for")
+	assert_ne(boy, girl)

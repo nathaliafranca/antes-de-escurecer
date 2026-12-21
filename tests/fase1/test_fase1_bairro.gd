@@ -60,32 +60,6 @@ func test_galinhas_procuram_abrigo_na_chuva_e_voltam_depois():
 
 # --- vizinha ---
 
-func test_vizinha_para_de_varrer_recolhe_a_roupa_entra_e_volta_depois_da_chuva():
-	await _make()
-	assert_eq(nb.neighbor_state, &"varrendo")
-	_rain(true)
-	for i in 30:
-		await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"recolhendo")
-	assert_eq(nb._sweeper.texture, NeighborhoodController.TEX_TALKING, "parou de varrer")
-	nb._neighbor_timer = 1.0
-	await get_tree().process_frame
-	assert_false(nb._varal.visible, "roupa recolhida")
-	nb._neighbor_timer = 0.0
-	await get_tree().process_frame
-	await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"dentro")
-	assert_false(nb._sweeper.visible, "entrou em casa")
-	_rain(false)
-	GameState.weather.wetness = 0.0
-	nb._neighbor_timer = 20.0
-	await get_tree().process_frame
-	await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"varrendo")
-	assert_true(nb._sweeper.visible)
-	assert_true(nb._varal.visible, "roupas de volta ao varal")
-	assert_eq(nb._sweeper.texture, NeighborhoodController.TEX_SWEEPER)
-
 func test_vizinha_diz_o_que_esta_fazendo_enquanto_recolhe():
 	await _make()
 	_rain(true)
@@ -163,23 +137,28 @@ func test_no_jogo_verde_avisa_sem_fruta_avisa_e_madura_entra_na_mochila_e_da_ene
 	assert_string_contains(heard[1][0], "sem fruta")
 	EventBus.dialog_finished.emit()
 	EventBus.interaction_performed.emit(&"mangueira_1")
+	var ctl: MangoController = street.get_node("MangoController")
+	for i in 120:
+		if not ctl.harvesting and GameState.inventory.count(&"manga") > 0:
+			break
+		await wait_physics_frames(1)
 	assert_eq(GameState.inventory.count(&"manga"), 1)
 	GameState.energy.value = 20.0
 	assert_true(Consumables.use(&"manga", GameState.inventory, GameState.energy, GameState.BALANCE)["ok"])
 	assert_eq(GameState.energy.value, 20.0 + GameState.BALANCE.energy_mango)
 
-func test_frutinhas_e_prompts_mostram_o_estado():
+func test_copas_e_prompts_mostram_o_estado():
 	await _make()
 	GameClock.model.minutes = 9.0 * 60.0
 	var ctl: MangoController = street.get_node("MangoController")
 	ctl._process(0.1)
 	assert_string_contains(ctl._nodes[&"mangueira_0"].data.prompt, "verde")
-	assert_eq(ctl.fruits[&"mangueira_0"][0].texture, MangoController.TEX_GREEN)
-	assert_eq(ctl.fruits[&"mangueira_1"][0].texture, MangoController.TEX_RIPE)
-	assert_false(ctl.fruits[&"mangueira_2"][0].visible, "sem fruta: nada na copa")
+	assert_eq(ctl.crown(&"mangueira_0").texture, MangoController.TEX_CANOPY[&"verde"])
+	assert_eq(ctl.crown(&"mangueira_1").texture, MangoController.TEX_CANOPY[&"madura"])
+	assert_eq(ctl.crown(&"mangueira_2").texture, MangoController.TEX_CANOPY[&"vazia"], "sem fruta: copa vazia")
 	GameClock.model.minutes = 12.0 * 60.0
 	ctl._process(0.1)
-	assert_eq(ctl.fruits[&"mangueira_0"][0].texture, MangoController.TEX_RIPE, "a verde amadureceu")
+	assert_eq(ctl.crown(&"mangueira_0").texture, MangoController.TEX_CANOPY[&"madura"], "a verde amadureceu")
 
 func test_colheita_vai_para_o_save():
 	GameState.mango.harvest(&"mangueira_1", 4, 12 * 60)

@@ -44,7 +44,7 @@ static func gesture(name: StringName) -> Texture2D:
 	var key := "%s|%s" % [name, _look_key()]
 	if _strips.has(key):
 		return _strips[key]
-	var src: Image = fx("fx_gesto_%s" % name).get_image()
+	var src: Image = fx("fx_gesto_%s" % name).get_image().duplicate()      # cópia: não pintar a imagem em cache
 	src.convert(Image.FORMAT_RGBA8)
 	var look := GameState.look
 	var skin: Color = look.skin_ramp()[1]

@@ -99,3 +99,8 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 1. **Teclas desenhadas** (Setas, E, Esc) como cartões de arte: hoje as teclas do caderno, da abertura e do fim do dia são retângulos dourados desenhados por código com texto da fonte.
 2. **Estrela de lembrança** do caderno: hoje uma estrela de pixels por código (a do PR #82 aparece só na capa dos títulos).
 3. **Selo e setas de página do bolso** no fim do dia (usam os ícones do PR #70).
+
+## Sobras da rodada do varal (PR #84)
+1. **Braço da colheita:** a faixa é um retângulo de braço sobreposto à criança; conferir com os três cabelos e as três camisetas (hoje só o tom de pele é remapeado).
+2. **Vizinha recolhendo:** a faixa tem o corpo inteiro; a troca do corpo andando para a faixa acontece num único quadro (sem quadro de transição). Um quadro de "parar e olhar o varal" suavizaria.
+3. **Volta do varal:** quando ela volta, as roupas aparecem de uma vez; uma animação de pendurar as quatro peças fecharia o ciclo.

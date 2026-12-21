@@ -13,10 +13,18 @@ const TEX_CART: Texture2D = preload("res://assets/fx/sorveteiro/fx_sorveteiro_ca
 const TEX_LIGHTS: Texture2D = preload("res://assets/fx/bairro/fx_bairro_luzes.png")
 const TEX_SWEEPER: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_varrer.png")
 const TEX_TALKING: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_conversa.png")
+const TEX_WALK: Texture2D = preload("res://assets/sprites/npcs/vizinha/npc_vizinha_walk.png")            # 4 quadros × 4 direções, sem vassoura
+const TEX_GATHER: Texture2D = preload("res://assets/sprites/npcs/varal/npc_vizinha_recolher.png")       # 32 quadros de 24×40: 4 peças × 8
+const TEX_VARAL_RAIN: Texture2D = preload("res://assets/fx/varal/fx_varal_recolher.png")                # 5 estados de 72×34
+const TEX_SNEAKERS: Texture2D = preload("res://assets/fx/varal/fx_tenis_no_fio.png")                    # 8 quadros de 32×32
+const SNEAKERS_AT := Vector2(261, 64)                       # canto do tênis, no fio entre a casa e a Venda Sol
+const SNEAKERS_FPS_BREEZE := 4.0
+const SNEAKERS_FPS_WIND := 10.0
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 
 const FPS := 5.0
-const VARAL_AT := Vector2(76, 12)
+## O varal da vizinha, ao lado da casa dela (o varal estático do quintal fica como está).
+const VARAL_AT := Vector2(503, 110)
 const DOG_AT := Vector2(186, 123)                 # canto de cima à esquerda do cachorro
 const GATE_BARS := [188, 193, 198, 203, 208]      # grades do portão (1 px), por cima do cachorro
 const GATE_COLOR := Color("24516A")
@@ -66,12 +74,17 @@ var _dog_calm_at := 0.0
 var _sweeper: Sprite2D
 ## A vizinha parou de varrer para conversar (pose de conversa com a vassoura).
 var neighbor_talking := false
-## Rotina da vizinha com a chuva: "varrendo" → "recolhendo" (a roupa do varal) → "dentro" → volta a varrer.
-var neighbor_state: StringName = &"varrendo"
+## A rotina da vizinha com a chuva (NeighborRoutine): varrendo → indo_varal → recolhendo (4 peças) →
+## indo_casa → dentro → saindo → varrendo.
+var routine := NeighborRoutine.new()
+var neighbor_state: StringName:
+	get:
+		return routine.state
+var _varal_rain: Sprite2D
+var _sneakers: Sprite2D
 const SWEEP_SOUND_EVERY := 2.6      # segundos entre as vassouradas ouvidas
 const SWEEP_HEARING := 240.0        # até onde dá para ouvir (px)
 var _next_sweep := 0.0
-var _neighbor_timer := 0.0
 var _sweeper_talk: Interactable
 var _sweeper_body: StaticBody2D
 var _chickens: Array[Dictionary] = []
@@ -127,6 +140,21 @@ func _populate() -> void:
 	_kids_at = _rng.randi_range(KIDS_FROM, KIDS_UNTIL)
 	_varal = _sprite(TEX_VARAL, 4, VARAL_AT, VARAL_AT.y + 34.0)
 	_add(_varal)
+	# o varal da chuva: cinco estados (cheio → vazio) escolhidos à mão conforme ela recolhe as peças
+	_varal_rain = _sprite(TEX_VARAL_RAIN, 5, VARAL_AT, VARAL_AT.y + 34.0)
+	_varal_rain.visible = false
+	_add(_varal_rain)
+	routine.piece_taken.connect(func(i: int): _varal_rain.frame = i + 1)
+	routine.came_out.connect(_on_neighbor_out)
+	# o tênis pendurado no fio entre a casa e a Venda Sol: só balança, sem colisão
+	_sneakers = Sprite2D.new()
+	_sneakers.texture = TEX_SNEAKERS
+	_sneakers.hframes = 8
+	_sneakers.centered = false
+	_sneakers.position = SNEAKERS_AT
+	_sneakers.z_index = 10
+	_sneakers.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_add(_sneakers)
 	# cachorro atrás do portão: as grades ficam por cima dele
 	_dog = Node2D.new()
 	_dog.name = "Cachorro"
@@ -243,9 +271,8 @@ func _process(delta: float) -> void:
 		_t += delta
 	var frame := int(_t * FPS)
 	_varal.frame = frame % 4
+	_sneakers.frame = int(_t * _sneakers_fps()) % 8
 	_update_neighbor(delta)
-	if not neighbor_talking and neighbor_state == &"varrendo":
-		_sweeper.frame = frame % 4
 	_update_dog(frame)
 	_update_chickens(delta, frame)
 	_update_cart(delta, frame)
@@ -407,7 +434,7 @@ func _invite_to_play() -> void:
 func _neighbor_talk() -> void:
 	var lines: Array[String] = []
 	var mood: StringName = &"normal"
-	if neighbor_state == &"recolhendo":
+	if neighbor_state in [NeighborRoutine.TO_LINE, NeighborRoutine.GATHERING, NeighborRoutine.TO_HOME]:
 		lines = ["\"Chuva! Vou recolher a roupa do varal!\""]
 		mood = &"serio"
 	elif GameState.condition.wet and GameState.weather.ground_wet():
@@ -438,46 +465,75 @@ func _sweep_sound() -> void:
 	if player.get_parent() == _street and player.global_position.distance_to(SWEEPER_FEET) < SWEEP_HEARING:
 		EventBus.sfx_requested.emit(&"sfx_vassoura")
 
+## Os tênis balançam devagar na brisa e mais depressa com chuva ou vento.
+func _sneakers_fps() -> float:
+	var level := GameState.weather.intensity if GameState.weather != null else 0.0
+	return lerpf(SNEAKERS_FPS_BREEZE, SNEAKERS_FPS_WIND, clampf(level, 0.0, 1.0))
+
 func _update_neighbor(delta: float) -> void:
 	if GameClock.is_stopped() or _sweeper == null:
 		return
 	var rain := GameState.weather.is_active()
-	match neighbor_state:
-		&"varrendo":
-			_sweep_sound()
-			if rain:
-				neighbor_state = &"recolhendo"
-				_neighbor_timer = 3.0
-				_sweeper.texture = TEX_TALKING        # parada, com a vassoura, a caminho do varal
-				_sweeper.hframes = 1
-				_sweeper.frame = 0
-		&"recolhendo":
-			_neighbor_timer -= delta
-			if _neighbor_timer <= 1.5:
-				_varal.visible = false                # recolheu as roupas
-			if _neighbor_timer <= 0.0:
-				neighbor_state = &"dentro"
-				_set_neighbor_inside(true)
-		&"dentro":
-			if not rain and GameState.weather.wetness < 0.15:
-				_neighbor_timer += delta
-				if _neighbor_timer >= 6.0 + 3.0:
-					neighbor_state = &"varrendo"
-					_neighbor_timer = 0.0
-					_set_neighbor_inside(false)
-			else:
-				_neighbor_timer = 3.0
+	var dry := not rain and GameState.weather.wetness < 0.15
+	var before := routine.state
+	if routine.state == NeighborRoutine.SWEEPING:
+		_sweep_sound()
+	routine.tick(delta, rain, dry, neighbor_talking)
+	if routine.state != before:
+		_on_neighbor_state(before)
+	_draw_neighbor()
 
-func _set_neighbor_inside(inside: bool) -> void:
-	_sweeper.visible = not inside
-	_varal.visible = not inside
-	if _sweeper_talk != null:
-		_sweeper_talk.set_deferred("monitorable", not inside)
+## A mudança de estado da vizinha: o varal da chuva entra quando ela vai recolher; ela some ao entrar.
+func _on_neighbor_state(before: StringName) -> void:
+	var state := routine.state
+	if before == NeighborRoutine.SWEEPING:
+		_varal.visible = false
+		_varal_rain.visible = true
+		_varal_rain.frame = 0             # cheio, molhando
+	_set_neighbor_solid(state == NeighborRoutine.SWEEPING)
+	if state == NeighborRoutine.INSIDE:
+		_sweeper.visible = false
+		_sweeper_talk.set_deferred("monitorable", false)
+	elif before == NeighborRoutine.INSIDE:
+		_sweeper.visible = true
+
+## Ela voltou para a calçada: o varal retoma o balanço, com as roupas, e a rotina normal recomeça.
+func _on_neighbor_out() -> void:
+	_varal_rain.visible = false
+	_varal.visible = true
+
+## Só varrendo ela tem os pés sólidos e dá para conversar; andando, ela passa sem obstáculo invisível.
+func _set_neighbor_solid(solid: bool) -> void:
 	if _sweeper_body != null:
-		(_sweeper_body.get_child(0) as CollisionShape2D).set_deferred("disabled", inside)
-	if not inside:
-		_sweeper.texture = TEX_SWEEPER
+		(_sweeper_body.get_child(0) as CollisionShape2D).set_deferred("disabled", not solid)
+	if _sweeper_talk != null:
+		_sweeper_talk.set_deferred("monitorable", solid)
+
+## Pose e posição da vizinha conforme a rotina: varrer, andar sem vassoura ou recolher a peça.
+func _draw_neighbor() -> void:
+	if routine.state == NeighborRoutine.INSIDE:
+		return
+	if routine.state == NeighborRoutine.SWEEPING:
+		if not neighbor_talking:
+			_sweeper.texture = TEX_SWEEPER
+			_sweeper.hframes = 4
+			_sweeper.vframes = 1
+			_sweeper.frame = int(_t * FPS) % 4
+		_sweeper.position = Vector2(routine.pos.x - 12.0, routine.pos.y)
+		_sweeper.offset = Vector2(0, -40)
+		return
+	_sweeper.position = Vector2(routine.pos.x - 12.0, routine.pos.y)
+	_sweeper.offset = Vector2(0, -40)
+	if routine.state == NeighborRoutine.GATHERING:
+		_sweeper.texture = TEX_GATHER
+		_sweeper.hframes = 32
+		_sweeper.vframes = 1
+		_sweeper.frame = routine.strip_frame()
+	else:
+		_sweeper.texture = TEX_WALK
 		_sweeper.hframes = 4
+		_sweeper.vframes = 4
+		_sweeper.frame = routine.facing * 4 + int(routine.t * 8.0) % 4
 
 ## Para de varrer e usa a pose de conversa (vassoura na mão); ao fechar o diálogo volta a varrer.
 func _set_talking(on: bool) -> void:
