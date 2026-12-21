@@ -28,6 +28,7 @@ var _sprites: Array[Sprite2D] = []
 var _walking := false
 var _facing := Vector2.DOWN
 var _variant: StringName = ChineloQuest.IDLE
+var _wet := false
 var _baked: Dictionary = {}     # instance_id da textura original → textura com as cores trocadas
 
 func _ready() -> void:
@@ -35,6 +36,9 @@ func _ready() -> void:
 	if GameState.chinelo != null:
 		_variant = GameState.chinelo.state
 		GameState.chinelo.state_changed.connect(set_variant)
+	if GameState.condition != null:
+		_wet = GameState.condition.wet
+		GameState.condition.changed.connect(func(): set_wet(GameState.condition.wet))
 	_refresh()
 
 func _build() -> void:
@@ -77,6 +81,17 @@ func set_variant(state: StringName) -> void:
 	_variant = state
 	if not clip_active:
 		_refresh()
+
+## Roupa molhada (de chuva) ou seca. A camada de roupa troca de arte; o resto não muda.
+func set_wet(wet: bool) -> void:
+	if wet == _wet:
+		return
+	_wet = wet
+	if not clip_active:
+		_refresh()
+
+func is_wet() -> bool:
+	return _wet
 
 func variant() -> StringName:
 	return _variant
@@ -153,10 +168,16 @@ func _refresh() -> void:
 	for i in _sprites.size():
 		var layer := appearance.layers[i]
 		var sprite := _sprites[i]
-		var texture := _pose_texture(layer, &"walk" if _walking else &"idle")
+		var wet_sheet := _wet and layer.wet_walk != null
+		var texture := _bake(layer.wet_walk, layer.ramp) if wet_sheet else _pose_texture(layer, &"walk" if _walking else &"idle")
 		sprite.texture = texture
 		sprite.visible = texture != null
-		if _walking:
+		if wet_sheet:
+			# a roupa molhada só tem a folha de andar: parada usa o quadro 0
+			sprite.hframes = WalkAnimator.FRAMES
+			sprite.vframes = DIRECTIONS
+			sprite.frame = row * WalkAnimator.FRAMES + (animator.frame if _walking else 0)
+		elif _walking:
 			sprite.hframes = WalkAnimator.FRAMES
 			sprite.vframes = DIRECTIONS
 			sprite.frame = row * WalkAnimator.FRAMES + animator.frame

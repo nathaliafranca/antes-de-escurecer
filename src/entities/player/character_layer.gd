@@ -10,6 +10,9 @@ extends Resource
 ## Rampa de cores que esta camada troca: "skin", "hair", "eyes" ou "" (nenhuma, cores fixas).
 @export var ramp: StringName = &""
 
+## Folha andando 96×128 da versão MOLHADA desta camada (roupa de chuva). Parada usa o quadro 0.
+@export var wet_walk: Texture2D
+
 ## Folhas das animações de cena: nome do clipe (sentar, consertar, comemorar) → Texture2D.
 @export var clips: Dictionary = {}
 ## Variantes por estado da missão do chinelo (idle, broken, fixed) → {idle, walk, sentar} → Texture2D.
