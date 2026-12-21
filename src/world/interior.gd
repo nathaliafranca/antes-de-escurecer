@@ -120,6 +120,8 @@ func _add_npc(item: Dictionary) -> void:
 	actor.position = item.base
 	entities.add_child(actor)
 	actor.setup(load(item.asset), item.frame)
+	if NpcCatalog.has(item.id):      # arte nova (PR #26): respirar e andar; o resto usa o PNG do layout
+		actor.set_animation(NpcCatalog.breathe(item.id), NpcCatalog.walk(item.id))
 	npcs[item.id] = actor
 	if InteriorTexts.is_talk(data.id, item.id):
 		var node := _make_interactable(item.id, item.base + Vector2(0, -NPC_AREA_LIFT), NPC_AREA_SIZE,

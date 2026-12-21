@@ -76,9 +76,9 @@ func _deliver() -> void:
 		return
 	_busy = false
 	if with_bala:
-		_say([AVO, ["\"Ah, então a bala custou dez centavos…\"", "\"Da próxima vez, pede pra vó primeiro, tá?\""]])
+		_say([AVO, ["\"Ah, então a bala custou dez centavos…\"", "\"Da próxima vez, pede pra vó primeiro, tá?\""], &"serio"])
 	else:
-		_say([AVO, ["\"Olha só, até o troco veio certinho!\"", "\"Obrigada, meu bem. Agora vai brincar!\""]])
+		_say([AVO, ["\"Olha só, até o troco veio certinho!\"", "\"Obrigada, meu bem. Agora vai brincar!\""], &"alegre"])
 
 func _reward(change: int) -> RewardData:
 	var reward := RewardData.new()
@@ -119,10 +119,11 @@ func _talk_to_seu_ze() -> void:
 			"Você recebeu a sacola, o troco e uma bala."]])
 	else:
 		_say([SEU_ZE, ["\"Prontinho! Aqui está a sacola.\"", "\"E sessenta centavos de troco. Confere aí!\"",
-			"Você recebeu a sacola e o troco."]])
+			"Você recebeu a sacola e o troco."], &"alegre"])
 
+## args = [quem fala, [falas], (humor opcional)].
 func _say(args: Array) -> void:
 	var lines: Array[String] = []
 	for line in args[1]:
 		lines.append(line)
-	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, args[0]))
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, args[0], args[2] if args.size() > 2 else &"normal"))

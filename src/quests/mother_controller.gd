@@ -9,6 +9,8 @@ const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 var roll_provider: Callable = func() -> float: return GameState.rng.randf()
 
 var _pending_end: StringName = &""
+## Expressão do retrato da próxima fala da mãe (volta a normal depois de usada).
+var _mood: StringName = &"normal"
 var _talks := 0
 
 func _ready() -> void:
@@ -79,6 +81,7 @@ func _chore_lines() -> Array[String]:
 			return ["\"Já levou o lixo? A lixeira fica do outro lado da rua.\""]
 		ChoreQuest.DONE:
 			chore.report()
+			_mood = &"alegre"
 			GameState.patience.change(BALANCE.chore_patience_reward, &"ajudou")
 			return ["\"Já jogou? Obrigada, meu bem.\"", "A mãe sorriu. (a paciência dela subiu)",
 				"\"Agora vai brincar. Mas volta antes de escurecer, hein!\""]
@@ -93,7 +96,8 @@ func _on_dialog_finished() -> void:
 
 ## A mãe fala: o que está entre aspas vira fala dela (com retrato); o resto é narração.
 func _say(lines: Array[String]) -> void:
-	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"mae"))
+	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"mae", _mood))
+	_mood = &"normal"
 
 ## Mensagem sem personagem (sem retrato).
 func _narrate(lines: Array[String]) -> void:

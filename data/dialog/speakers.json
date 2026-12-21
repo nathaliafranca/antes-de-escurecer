@@ -1,5 +1,5 @@
 {
- "mae": {"name": "Mãe", "tag": "Em casa", "portrait": "res://assets/ui/portraits/portrait_mae.png"},
- "avo": {"name": "Vó", "tag": "Em casa", "portrait": "res://assets/ui/portraits/portrait_avo.png"},
- "vendeiro": {"name": "Seu Zé", "tag": "Venda Sol", "portrait": "res://assets/ui/portraits/portrait_vendeiro.png"}
+ "mae": {"name": "Mãe", "tag": "Em casa", "portrait": "res://assets/ui/portraits/familia/portrait_mae.png", "expressions": "res://assets/ui/portraits/familia/portrait_mae_expressoes.png"},
+ "avo": {"name": "Vó", "tag": "Em casa", "portrait": "res://assets/ui/portraits/familia/portrait_avo.png", "expressions": "res://assets/ui/portraits/familia/portrait_avo_expressoes.png"},
+ "vendeiro": {"name": "Seu Zé", "tag": "Venda Sol", "portrait": "res://assets/ui/portraits/familia/portrait_vendeiro.png", "expressions": "res://assets/ui/portraits/familia/portrait_vendeiro_expressoes.png"}
 }

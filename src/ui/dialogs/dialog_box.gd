@@ -140,7 +140,7 @@ func _show_line() -> void:
 	var info := DialogSpeakers.lookup(line.speaker)
 	var with_portrait := not info.is_empty()
 	current_speaker = line.speaker if with_portrait else &""
-	_apply_layout(with_portrait, info)
+	_apply_layout(with_portrait, info, line.mood)
 	var width := TEXT_WIDTH_PORTRAIT if with_portrait else TEXT_WIDTH_NOTICE
 	_pages = DialogPaginator.paginate(line.text, DialogPaginator.font_measure(FONT, TEXT_SIZE), width, MAX_LINES)
 	_page = 0
@@ -160,7 +160,7 @@ func _sync_text() -> void:
 	label.visible_characters = -1 if _typewriter.is_done() else _typewriter.visible
 	arrow.visible = _typewriter.is_done()
 
-func _apply_layout(with_portrait: bool, info: Dictionary) -> void:
+func _apply_layout(with_portrait: bool, info: Dictionary, mood: StringName = &"normal") -> void:
 	var rect := PORTRAIT_PANEL if with_portrait else NOTICE_PANEL
 	panel.position = rect.position
 	panel.size = rect.size
@@ -169,7 +169,7 @@ func _apply_layout(with_portrait: bool, info: Dictionary) -> void:
 	var text_pos := TEXT_POS_PORTRAIT if with_portrait else TEXT_POS_NOTICE
 	label.position = text_pos
 	if with_portrait:
-		portrait.texture = DialogSpeakers.portrait(current_speaker)
+		portrait.texture = DialogSpeakers.portrait(current_speaker, mood)
 		name_label.text = info.get("name", "")
 		tag_label.text = info.get("tag", "")
 		var name_width := FONT.get_string_size(name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE).x
