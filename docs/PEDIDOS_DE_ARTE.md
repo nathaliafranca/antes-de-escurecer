@@ -94,3 +94,8 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 4. **Roupa molhada** do cabelo novo (maria-chiquinha e franja) e a **cena de sentar/consertar** de cada camiseta: conferir no jogo, estão ligadas mas sem revisão de arte.
 5. **Estrela do hub** (a lista de brincadeiras usa estrelas pequenas desenhadas por código) e selo "Novo recorde!".
 6. **Reações** de "brilho" para conquistas (hoje só carinho, música e sono estão ligadas).
+
+## Sobras da rodada de recados (PR #82)
+1. **Teclas desenhadas** (Setas, E, Esc) como cartões de arte: hoje as teclas do caderno, da abertura e do fim do dia são retângulos dourados desenhados por código com texto da fonte.
+2. **Estrela de lembrança** do caderno: hoje uma estrela de pixels por código (a do PR #82 aparece só na capa dos títulos).
+3. **Selo e setas de página do bolso** no fim do dia (usam os ícones do PR #70).

@@ -111,9 +111,10 @@ func test_depois_de_recompensada_a_mae_so_manda_brincar():
 func test_chamado_aparece_no_hud_com_contagem():
 	GameState.start_summons()
 	await wait_physics_frames(2)
-	var label: Label = street.get_node("HUD/SummonsLabel")
-	assert_true(label.visible)
-	assert_string_contains(label.text, "chamando")
+	var card: CallCard = street.get_node("HUD/CallCard")
+	assert_true(card.visible)
+	assert_gt(card.seconds, 0, "o selo mostra os segundos")
+	assert_false(street.get_node("HUD/InventoryBar").visible, "a fileira de itens fica escondida")
 
 func test_atender_o_chamado_sobe_a_paciencia():
 	GameState.patience.change(-30.0, &"teste")
@@ -123,7 +124,8 @@ func test_atender_o_chamado_sobe_a_paciencia():
 	assert_false(GameState.summons.active)
 	assert_almost_eq(GameState.patience.value, antes + 10.0, 1.0)
 	assert_string_contains(_dialog_text(), "Demorou")
-	assert_false(street.get_node("HUD/SummonsLabel").visible)
+	assert_false(street.get_node("HUD/CallCard").visible)
+	assert_true(street.get_node("HUD/InventoryBar").visible, "os itens voltam")
 
 func test_ignorar_o_chamado_desce_a_paciencia_e_mostra_aviso():
 	var antes := GameState.patience.value
@@ -131,10 +133,10 @@ func test_ignorar_o_chamado_desce_a_paciencia_e_mostra_aviso():
 	GameState.tick_summons(1000.0)
 	await wait_physics_frames(2)
 	assert_almost_eq(GameState.patience.value, antes - 15.0, 0.5)
-	assert_false(street.get_node("HUD/SummonsLabel").visible)
-	var banner: Label = street.get_node("HUD/CallBanner")
-	assert_true(banner.visible)
-	assert_string_contains(banner.text, "chamei")
+	var card: CallCard = street.get_node("HUD/CallCard")
+	assert_true(card.visible)
+	assert_eq(card.seconds, -1, "aviso sem prazo, sem selo")
+	assert_string_contains(card.message, "chamei")
 
 func test_ignorar_demais_zera_a_paciencia_e_acaba_o_dia():
 	GameState.patience.change(-90.0, &"teste")
@@ -160,7 +162,7 @@ func test_depois_do_chamado_das_18h_voltar_para_casa_encerra_o_dia_sem_falar_de_
 	assert_true(GameClock.day_over)
 	var screen: DayEndScreen = street.get_node("DayEndScreen")
 	assert_true(screen.visible)
-	assert_string_contains(screen.body.text, "quando a mãe chamou")
+	assert_string_contains(screen.body_text, "quando a mãe chamou")
 
 func test_o_dia_seguinte_preserva_moedas_colecionaveis_e_progresso():
 	GameState.inventory.add(&"moeda_100")

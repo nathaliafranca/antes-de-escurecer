@@ -65,8 +65,9 @@ func test_todo_chamado_tem_motivo_e_o_texto_vai_para_o_banner():
 	GameState.start_summons()
 	assert_false(GameState.summons_reason.is_empty())
 	assert_true(GameState.summons.active)
-	var banner: Label = street.get_node("HUD/CallBanner")
-	assert_string_contains(banner.text, GameState.summons_reason["text"])
+	var card: CallCard = street.get_node("HUD/CallCard")
+	assert_true(card.visible)
+	assert_eq(card.message, GameState.summons_reason["text"])
 
 func test_motivos_nao_repetem_no_dia_e_sem_motivo_nao_chama():
 	await _make()

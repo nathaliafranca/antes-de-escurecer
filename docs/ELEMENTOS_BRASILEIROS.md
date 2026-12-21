@@ -99,6 +99,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |
 | 🟦 | [Sons e rotinas](../art_source/rotinas/rotinas.html) | áudio e cena | P1 | Almoço, novela, soneca, café da tarde e chuva nas janelas. |
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
+| 🟦 | [Vó no sofá e recado da mãe](../art_source/telas/telas.html) | interface | P1 | Liberar a área da sala e manter o chamado legível. |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
 - [x] Saco de lixo, inventário, arremesso e lixeira vazia ou cheia. [Arte e estudo interativo](../art_source/lixo/lixo.html) para avaliação. Integração no Godot pendente.

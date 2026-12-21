@@ -9,11 +9,11 @@ signal finished(ok: bool)
 
 const NAMES: Array[String] = ["Gol de chinelo", "Amarelinha", "Corrida até o poste", "Equilíbrio no meio-fio",
 		"Chutar pedrinha", "Avião de papel", "Pular poças", "Plástico-bolha", "Bater perna no sofá", "Bolhas de sabão"]
-const HINTS: Array[String] = ["Mire entre os chinelos e chute!", "Pule nas casas de 1 a 8 em ordem.",
-		"Alterne os pés antes que o amigo chegue!", "Corrija a inclinação por cinco segundos.",
+const HINTS: Array[String] = ["Mire, trave a força e chute! Força demais estoura o dedão.", "Ache de 1 a 8, na ordem. Errar custa uma tentativa.",
+		"Alterne os pés! Melhor de três contra o amigo.", "Empurre contra o vento e não caia do meio-fio.",
 		"Acerte o quadrado três vezes.", "Dobre duas vezes. Lance com força na faixa verde.",
 		"Pule no centro de três poças.", "Estoure as 12 bolhas.", "Alterne os pés seis vezes.",
-		"Sopre cinco bolhas e estoure todas!"]
+		"Estoure as bolhas em combo. As douradas valem mais!"]
 const MEMORY_IDS: Array[StringName] = [&"brincadeira_gol", &"brincadeira_amarelinha", &"brincadeira_corrida",
 		&"brincadeira_equilibrio", &"brincadeira_pedrinha", &"brincadeira_aviao", &"brincadeira_pocas",
 		&"brincadeira_bolha", &"brincadeira_sofa", &"brincadeira_sabao"]

@@ -71,13 +71,20 @@ func test_vo_novela_soneca_e_cafe_usam_as_poses_novas_nos_mesmos_lugares():
 	rc._apply()
 	assert_eq(avo._sprite.texture, RoutineController.TEX_LYING)
 	assert_eq(avo._sprite.hframes, 4)
-	assert_eq(avo.position, RoutineController.SOFA_LYING)
-	assert_eq(avo._sprite.offset, Vector2(-20, -24), "a soneca ancora no centro-base de 40×24")
+	assert_eq(avo.position, RoutineController.SOFA_LYING_ANCHOR, "âncora em y 68, na frente do sofá (y 67)")
+	assert_eq(avo._sprite.offset, RoutineController.NAP_VISUAL_OFFSET, "o desenho sobe 6 px: topo em (66,38)")
+	assert_eq(avo.position + avo._sprite.offset, Vector2(66, 38))
+	var talk := manager.interior.objects.get_node("casa_avo") as Node2D
+	assert_eq(talk.position, RoutineController.SOFA_LYING + Vector2(0, -14), "a conversa fica no ponto de sempre")
+	var body := avo.get_children().filter(func(c): return c is StaticBody2D)[0] as StaticBody2D
+	assert_eq(avo.position + body.position, RoutineController.SOFA_LYING, "a colisão fica onde sempre esteve")
 	GameClock.model.minutes = 16.0 * 60.0
 	rc._apply()
 	assert_eq(avo._sprite.texture, RoutineController.TEX_TEA)
 	assert_eq(avo.position, RoutineController.TABLE_SEAT)
 	assert_eq(avo._sprite.offset, Vector2(-12, -40), "volta à âncora de 24×40")
+	var body_back := avo.get_children().filter(func(c): return c is StaticBody2D)[0] as StaticBody2D
+	assert_eq(body_back.position, Vector2.ZERO, "o corpo de colisão volta ao lugar")
 
 func test_os_quadros_andam_na_velocidade_da_arte():
 	await _enter(11.0 * 60.0)

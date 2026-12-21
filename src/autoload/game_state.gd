@@ -38,6 +38,8 @@ var records := MinigameRecords.new()
 var look := PlayerLook.new()
 ## O álbum de figurinhas (24 em 3 páginas), repetidas, selos. Vai para o save.
 var album := StickerAlbum.new()
+## A criança está dormindo na cama (a cena de dormir): some a dica de deitar. Não vai para o save.
+var sleeping := false
 ## Bia e Dudu estão no portão agora (dá para trocar figurinhas). Não vai para o save.
 var friends_nearby := false
 ## Minuto do dia em que a chuva começa (-1 = hoje não chove).
@@ -113,6 +115,7 @@ func start_new_game() -> void:
 	look = PlayerLook.legacy()
 	album.reset()
 	friends_nearby = false
+	sleeping = false
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false

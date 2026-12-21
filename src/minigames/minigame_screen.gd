@@ -15,7 +15,12 @@ const BACKDROPS := ["res://assets/ui/brincar/ui_fundo_gol.png", "res://assets/ui
 		"res://assets/ui/recreio/ui_sofa.png", "res://assets/ui/brincar/ui_fundo_bolhas.png"]
 const SCOREBOARD := "res://assets/ui/brincar/ui_placar.png"
 const RESULT_PANEL := "res://assets/ui/brincar/ui_resultado_ferias.png"
-const RESULT_AT := Vector2(100, 134)
+const RESULT_AT := Vector2(100, 104)
+const TITLE_PLATE := "res://assets/ui/telas/ui_titulo_brincadeira.png"     # 342×46 em (69,4)
+const CONTROLS_PLATE := "res://assets/ui/telas/ui_controles.png"           # 360×18 em (60,250)
+const MESSAGE_WIDTH := 310.0
+## A bola começa ao lado do pé da criança (e o arco parte do mesmo ponto).
+const BALL_START := Vector2(258.0, 240.0)
 const CHALK := "res://assets/ui/brincar/ui_casa_giz.png"
 const PEBBLE := "res://assets/items/item_pedrinha_giz.png"
 const SYMBOLS := "res://assets/ui/rotinas/ui_simbolos_brincar.png"
@@ -321,13 +326,25 @@ func _symbol(index: int, at: Vector2) -> void:
 func _hint_arrows(label: String) -> void:
 	var w := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 	var x := (480.0 - (w + 32.0)) / 2.0
-	_symbol(1, Vector2(x, 249))
-	_symbol(2, Vector2(x + 14.0, 249))
-	_text(label, Vector2(x + 32.0, 250), Color("97DDD1"))
+	_canvas.draw_texture(MinigameArt.tex(CONTROLS_PLATE), Vector2(60, 250))
+	_symbol(1, Vector2(x, 251))
+	_symbol(2, Vector2(x + 14.0, 251))
+	_canvas.draw_string(FONT, Vector2(x + 32.0, 263), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("97DDD1"))
+
+## A faixa de controles (60,250): o texto fica centralizado na linha de base y 263.
+func _controls(label: String) -> void:
+	_canvas.draw_texture(MinigameArt.tex(CONTROLS_PLATE), Vector2(60, 250))
+	_canvas.draw_string(FONT, Vector2(60, 263), label, HORIZONTAL_ALIGNMENT_CENTER, 360.0, 12, Color("97DDD1"))
+
+## Mensagem do jogo em até duas linhas de 310 px, centrada na altura `y`.
+func _message(text: String, y: float) -> void:
+	var lines := PocketScreens.wrap_text(text, MESSAGE_WIDTH)
+	for i in mini(lines.size(), 2):
+		_text(lines[i], Vector2(0, y + i * 13.0), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## A barra do placar (464×22) com texto à esquerda, recorde à direita e as estrelas do recorde.
 func _scoreboard(left: String, game: int) -> void:
-	_canvas.draw_texture(MinigameArt.tex(SCOREBOARD), Vector2(8, 50))
+	_canvas.draw_texture(MinigameArt.tex(SCOREBOARD), Vector2(8, 51))
 	_text(left, Vector2(20, 54), Color("FFDA7B"))
 	_text("Recorde %d" % GameState.records.best_score(game), Vector2(0, 54), Color("97DDD1"), 12, 408.0, HORIZONTAL_ALIGNMENT_RIGHT)
 	_stars(Vector2(437, 61), GameState.records.best_stars(game))
@@ -350,8 +367,10 @@ func _draw_screen() -> void:
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	_canvas.draw_texture(_backdrop(current), Vector2.ZERO)
-	_panel(Rect2(81, 8, 318, 42))
-	_text(MinigameModel.NAMES[current], Vector2(0, 12), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	# o título na placa nova (69,4): nome na linha de base y 26 e a dica de como jogar na y 42
+	_canvas.draw_texture(MinigameArt.tex(TITLE_PLATE), Vector2(69, 4))
+	_text(MinigameModel.NAMES[current], Vector2(69, 16), Color("FFDA7B"), 12, 342.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(MinigameModel.HINTS[current], Vector2(69, 32), Color("FFF9EA"), 12, 342.0, HORIZONTAL_ALIGNMENT_CENTER)
 	if current == 0:
 		_draw_chinelo()
 		return
@@ -391,7 +410,7 @@ func _stars(c: Vector2, n: int, total: int = 3) -> void:
 ## faixa, estrelas de verdade (apagada ou acesa com brilho), pontos e a linha do recorde.
 func _result_panel(title: String, line: String, star_count: int, extra: String) -> void:
 	_canvas.draw_texture(MinigameArt.tex(RESULT_PANEL), RESULT_AT)
-	_text(title, Vector2(RESULT_AT.x, RESULT_AT.y + 10), Color("FFDA7B"), 12, 280.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(title, Vector2(RESULT_AT.x, RESULT_AT.y + 12), Color("FFDA7B"), 12, 280.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var glow := 1 + int(Time.get_ticks_msec() / 125.0) % 4
 	for i in 3:
 		var frame := glow if i < star_count else 0
@@ -399,7 +418,7 @@ func _result_panel(title: String, line: String, star_count: int, extra: String) 
 				Rect2(frame * 20, 0, 20, 20))
 	_ink(line, Vector2(RESULT_AT.x, RESULT_AT.y + 54), Color("38212B"), 280.0)
 	_ink(extra, Vector2(RESULT_AT.x, RESULT_AT.y + 67), Color("822F44"), 280.0)
-	_text("[E] Outra vez   [Esc] Voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_controls("E  Outra vez     Esc  Voltar")
 
 # --- gol de chinelo ---
 
@@ -460,13 +479,13 @@ func _draw_chinelo() -> void:
 	else:
 		_gesture(&"chutar", kick_frame, cx, feet.y)
 	# a bola (12×12, gira em 4 quadros), voa em arco até o alvo
-	var ball := Vector2(cx, 232.0)
+	var ball := BALL_START
 	var spin := _tick_frame(12.0)
 	if in_air:
 		var t: float = c.flight_t if c.phase == &"flight" else 1.0
 		ball = ball.lerp(_ball_target(c), t) + Vector2(0, -sin(t * PI) * 46.0)
 	elif c.phase == &"flight" and c.outcome == &"dedao":
-		ball = Vector2(cx, 232.0)
+		ball = BALL_START
 	_canvas.draw_texture_rect_region(MinigameArt.fx("fx_bola_giro"), Rect2(ball.x - 6, ball.y - 6, 12, 12), Rect2(spin * 12, 0, 12, 12))
 	if mode == &"result":
 		var title := "Estourou o dedão!" if c.hurt else "Fim de jogo"
@@ -475,8 +494,8 @@ func _draw_chinelo() -> void:
 			extra = "Passe mertiolate com a vó!"
 		_result_panel(title, "%d pontos" % c.points, c.stars, extra)
 		return
-	_text(c.message, Vector2(0, 172), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_text("[E] travar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_message(c.message, 172.0)
+	_controls("E  travar     Esc  voltar")
 
 ## O dedão machucado (fx_dedao quadro 0, a dor) ao lado da criança, com o grito.
 func _draw_toe(c: ChineloGame) -> void:
@@ -512,7 +531,7 @@ func _draw_hopscotch() -> void:
 	var chalk := MinigameArt.tex(CHALK)
 	for i in HopscotchGame.CELLS:
 		var x := 96.0 + (i % HopscotchGame.COLUMNS) * 70.0
-		var y := 112.0 + (i / HopscotchGame.COLUMNS) * 56.0
+		var y := 97.0 + (i / HopscotchGame.COLUMNS) * 56.0
 		var done := h.is_done(i)
 		var state := 0            # livre
 		if i == h.cursor:
@@ -526,14 +545,14 @@ func _draw_hopscotch() -> void:
 		elif h.layout[i] == h.next_number - 1:
 			_canvas.draw_texture(MinigameArt.tex(PEBBLE), Vector2(x + 25, y + 18))      # a pedrinha na última casa
 	var hop_frame := mini(int((0.35 - _flash) / 0.35 * 4.0), 3) if _flash > 0.0 and _flash_ok else 0
-	_gesture(&"pular", hop_frame, 240.0, 247.0, 1)
+	_gesture(&"pular", hop_frame, 240.0, 243.0, 1)
 	if mode == &"result":
 		var title := "Chegou no céu!" if hop.won else "Não deu dessa vez"
 		var line := "%d pontos  (%.1f s)" % [hop.points, hop.elapsed] if hop.won else "Errou %d vezes" % hop.mistakes
 		_result_panel(title, line, hop.stars, "Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(1))
 		return
-	_text(h.message, Vector2(0, 92), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_text("[Setas] mover   [E] pular   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_message(h.message, 203.0)
+	_controls("Setas mover     E pular     Esc voltar")
 
 # --- corrida ---
 
@@ -576,8 +595,8 @@ func _draw_race() -> void:
 				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(2))
 		return
 	_text("%s: corrida %d de %d" % [rival_name.capitalize(), r.race_index + 1, RaceGame.RACES], Vector2(0, 92), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_text(r.message, Vector2(0, 232), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_hint_arrows("alternar os pés (ou [E])   [Esc] voltar")
+	_message(r.message, 218.0)
+	_hint_arrows("alternar os pés (ou E)     Esc voltar")
 
 # --- equilíbrio ---
 
@@ -610,8 +629,8 @@ func _draw_balance() -> void:
 		_result_panel("Equilibrista!" if b.stars >= 1 else "Caiu cedo", line, b.stars,
 				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(3))
 		return
-	_text(b.message, Vector2(0, 232), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_hint_arrows("empurrar   [Esc] voltar")
+	_message(b.message, 226.0)
+	_hint_arrows("empurrar     Esc voltar")
 
 # --- bolhas de sabão ---
 
@@ -643,7 +662,7 @@ func _draw_bubbles() -> void:
 				"Novo recorde!" if new_record else "Recorde: %d" % GameState.records.best_score(9))
 		return
 	_text(g.message, Vector2(0, 54), Color("FFF9EA"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_text("[Setas] mover a mira   [E] estourar   [Esc] voltar", Vector2(0, 250), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
+	_controls("Setas mover a mira     E estourar     Esc voltar")
 
 func _draw_game() -> void:
 	var g := model.game

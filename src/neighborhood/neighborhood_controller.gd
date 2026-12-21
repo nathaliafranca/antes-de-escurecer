@@ -341,6 +341,10 @@ func _update_dusk(frame: int) -> void:
 		EventBus.sfx_requested.emit(&"sfx_poste_acende")
 
 func _update_kids() -> void:
+	if kids_present and GameState.summons.active:
+		for b in _kid_bubbles:
+			if b.is_showing():
+				b.hide_now()          # o recado da mãe tem prioridade: o convite flutuante espera
 	var minutes := int(GameClock.model.minutes)
 	if not kids_present and _kids_day != GameState.day and _kids_at >= 0 and minutes >= _kids_at \
 			and minutes < KIDS_UNTIL + 30 and not GameState.weather.is_active():
@@ -348,8 +352,9 @@ func _update_kids() -> void:
 		kids_present = true
 		_kids_until = _t + KIDS_STAY
 		_set_kids(true)
-		_kid_bubbles[0].say("Ô de casa!", 3.5)
-		_kid_bubbles[1].say("Bora brincar?", 3.5)
+		if not GameState.summons.active:
+			_kid_bubbles[0].say("Ô de casa!", 3.5)
+			_kid_bubbles[1].say("Bora brincar?", 3.5)
 	elif kids_present and _t >= _kids_until:
 		kids_present = false
 		_set_kids(false)

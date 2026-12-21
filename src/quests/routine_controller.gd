@@ -32,7 +32,11 @@ const FIRE_AT := Vector2(269, 28)
 const STEAM_AT := Vector2(276, 20)
 const POSE_FRAME := Vector2i(24, 40)
 const NAP_FRAME := Vector2i(40, 24)
-const SOFA_LYING := Vector2(86, 62)
+const SOFA_LYING := Vector2(86, 62)             # onde ficam a conversa e a colisão da soneca
+## Na soneca a âncora vai para y 68 (na frente do sofá, que está em y 67) e o desenho sobe 6 px
+## (deslocamento (-20,-30)): a imagem fica no mesmo lugar (topo em (66,38)) mas aparece SOBRE o sofá.
+const SOFA_LYING_ANCHOR := Vector2(86, 68)
+const NAP_VISUAL_OFFSET := Vector2(-20, -30)
 const TV_SIDE := Vector2(64, 84)      # de pé ao lado do sofá, virada para a TV de tubo (à esquerda)
 ## Reação junto ao retrato (fx_reacoes), pela revisão do Codex: sono só no cochilo, música com o
 ## rádio ligado, carinho nos agradecimentos e nos cumprimentos (DialogLine/DailyGreetings).
@@ -128,12 +132,13 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 		SOAP:
 			where = TV_SIDE
 		NAP:
-			where = SOFA_LYING
+			where = SOFA_LYING_ANCHOR
 		TEA:
 			where = TABLE_SEAT
 	actor.position = where
+	actor.reset_body()
 	if talk != null:
-		talk.position = where + Vector2(0, -14)
+		talk.position = (SOFA_LYING if slot == NAP else where) + Vector2(0, -14)
 	if slot == &"":
 		actor.set_animation(NpcCatalog.breathe(who), NpcCatalog.walk(who))      # volta a respirar no lugar de sempre
 		actor.reset_facing()
@@ -143,6 +148,7 @@ func _set_slot(who: StringName, slot: StringName) -> void:
 		actor.set_one_row(TEX_SOAP, 2.0, POSE_FRAME)       # de pé, virada para a TV
 	elif slot == NAP:
 		actor.set_one_row(TEX_LYING, 2.0, NAP_FRAME)       # deitada no sofá, respirando
+		actor.set_visual_offset(NAP_VISUAL_OFFSET, SOFA_LYING - SOFA_LYING_ANCHOR)      # colisão no ponto de sempre
 	else:
 		actor.set_one_row(TEX_TEA, 2.0, POSE_FRAME)        # tomando café, de xícara na mão
 	if who == &"mae":

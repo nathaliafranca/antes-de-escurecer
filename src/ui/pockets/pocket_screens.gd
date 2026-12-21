@@ -7,7 +7,8 @@ extends CanvasLayer
 
 const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
 const TEX_BACKPACK: Texture2D = preload("res://assets/ui/bolso/ui_mochila_sol.png")
-const TEX_NOTEBOOK: Texture2D = preload("res://assets/ui/bolso/ui_caderno_ferias.png")
+const TEX_NOTEBOOK_OPEN: Texture2D = preload("res://assets/ui/recados/ui_caderno_aberto.png")
+const TEX_NOTEBOOK_FOOTER: Texture2D = preload("res://assets/ui/recados/ui_rodape_caderno.png")
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 const HOLD := &"pockets"
 const MODAL := &"pockets"
@@ -21,8 +22,14 @@ const ROW_STEP := 13.0
 const FOOTER_Y := 234.0
 const FOOTER_WIDTH := 286.0
 const PAGE_SECONDS := 1.6
-const MEMORIES_PER_PAGE := 10
-const COLLECTION_X := 267.0
+const NOTE_X := 50.0                # texto das lembranças (a estrela fica em x 33)
+const NOTE_WIDTH := 168.0
+const NOTE_TOP := 59.0              # primeira linha do caderno; uma linha a cada 15 px
+const NOTE_STEP := 15.0
+const NOTE_LINES := 10              # linhas por página
+const COLLECTION_X := 270.0
+const INK := Color("20334B")
+const WINE := Color("822F44")
 const COLLECTION := [[&"figurinha", "Pacotes de figurinha"], [&"disco", "Discos"], [&"gude", "Gudes"], [&"pedra", "Pedras"]]
 
 ## "mochila" ou "caderno".
@@ -198,9 +205,26 @@ func current_message() -> String:
 	var pages := message_pages()
 	return "" if pages.is_empty() else pages[int(_page_clock / PAGE_SECONDS) % pages.size()]
 
-## As lembranças do caderno em páginas de MEMORIES_PER_PAGE.
+## As lembranças em páginas: cada registro quebra pela largura real (`width` px) e vai inteiro para a
+## página seguinte quando faltam linhas. Devolve páginas de registros; registro = lista de linhas.
+static func paginate_memories(titles: Array[String], width: float = NOTE_WIDTH, max_lines: int = NOTE_LINES) -> Array:
+	var pages: Array = []
+	var page: Array = []
+	var used := 0
+	for title in titles:
+		var lines := wrap_text(title, width)
+		if used > 0 and used + lines.size() > max_lines:
+			pages.append(page)
+			page = []
+			used = 0
+		page.append(lines)
+		used += lines.size()
+	if not page.is_empty():
+		pages.append(page)
+	return pages
+
 func memory_pages() -> int:
-	return maxi(1, ceili(Memories.unlocked(GameState.notebook_events).size() / float(MEMORIES_PER_PAGE)))
+	return maxi(1, paginate_memories(Memories.unlocked(GameState.notebook_events)).size())
 
 func _process(delta: float) -> void:
 	if _open and message != "":
@@ -242,32 +266,57 @@ func _draw_backpack() -> void:
 	else:
 		_text("[E] Usar   [Esc] Fechar", Vector2(162, FOOTER_Y), COLOR_SOFT)
 
+func _keycap(label: String, at: Vector2) -> float:
+	var w := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 8.0
+	_canvas.draw_rect(Rect2(at, Vector2(w, 15)), COLOR_GOLD)
+	_canvas.draw_rect(Rect2(at, Vector2(w, 15)), COLOR_DARK, false, 1.0)
+	_canvas.draw_string(FONT, at + Vector2(4, 11), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_DARK)
+	return w
+
 func _draw_notebook() -> void:
-	_canvas.draw_texture(TEX_NOTEBOOK, Vector2(23, 20))
-	_text("Minhas férias", Vector2(50, 34), COLOR_DARK, 24)
+	_canvas.draw_texture(TEX_NOTEBOOK_OPEN, Vector2(16, 9))
+	_canvas.draw_texture(TEX_NOTEBOOK_FOOTER, Vector2(16, 232))
+	_text("Minhas férias", Vector2(42, 26), COLOR_TEXT)
+	_text("Minha coleção", Vector2(262, 26), COLOR_TEXT)
 	var memories := Memories.unlocked(GameState.notebook_events)
-	if memories.is_empty():
-		_text("Nada aqui ainda.", Vector2(50, 72), COLOR_DARK)
-		_text("As férias estão só começando.", Vector2(50, 86), COLOR_DARK)
-	var first := memory_page * MEMORIES_PER_PAGE
-	for k in MEMORIES_PER_PAGE:
-		var i := first + k
-		if i >= memories.size():
-			break
-		_text("• " + memories[i], Vector2(50, 68.0 + k * 14.0), COLOR_DARK)
-	_text("Coleção", Vector2(COLLECTION_X, 34), COLOR_DARK, 24)
-	var y := 72.0
-	_text("Álbum: %d de %d coladas" % [GameState.album.total_pasted(), StickerAlbum.COUNT], Vector2(COLLECTION_X, y), COLOR_DARK)
-	y += 14.0
+	var pages := paginate_memories(memories)
+	if pages.is_empty():
+		_text("Nada aqui ainda.", Vector2(NOTE_X, NOTE_TOP), INK)
+		_text("As férias estão só começando.", Vector2(NOTE_X, NOTE_TOP + NOTE_STEP), INK)
+	else:
+		memory_page = clampi(memory_page, 0, pages.size() - 1)
+		var line := 0
+		for entry in pages[memory_page]:
+			_star(Vector2(33.0 + 5.0, NOTE_TOP + line * NOTE_STEP + 6.0))
+			for part in entry:
+				_text(part, Vector2(NOTE_X, NOTE_TOP + line * NOTE_STEP), INK)
+				line += 1
+	# a coleção, na página da direita: rótulo à esquerda (x 270) e valor à direita (x 446), em vinho
+	var rows: Array = [["Álbum", "%d de %d" % [GameState.album.total_pasted(), StickerAlbum.COUNT]]]
 	for pair in COLLECTION:
-		var n := GameState.inventory.count(pair[0])
-		_text("%s: %d" % [pair[1], n], Vector2(COLLECTION_X, y), COLOR_DARK)
-		y += 14.0
-	_text("Cartões: %d de %d" % [GameState.phone.count_discovered(), PhoneCards.COUNT], Vector2(COLLECTION_X, y), COLOR_DARK)
-	var pages := memory_pages()
-	if pages > 1:
-		_text("Página %d de %d  [Setas]" % [memory_page + 1, pages], Vector2(50, 232), COLOR_DARK)
-	_text("[E] Álbum   [Esc] Fechar", Vector2(0, 232), COLOR_DARK, 12, 440.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		rows.append([pair[1], str(GameState.inventory.count(pair[0]))])
+	rows.append(["Cartões", "%d de %d" % [GameState.phone.count_discovered(), PhoneCards.COUNT]])
+	for k in rows.size():
+		var y := NOTE_TOP + k * NOTE_STEP
+		_text(rows[k][0], Vector2(COLLECTION_X, y), INK)
+		_text(rows[k][1], Vector2(0, y), WINE, 12, 446.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	# o rodapé: Setas e página (se houver mais de uma), E Álbum e Esc Fechar
+	var count := maxi(1, pages.size())
+	if count > 1:
+		var w := _keycap("Setas", Vector2(30, 237))
+		_text("Página %d de %d" % [memory_page + 1, count], Vector2(30 + w + 8, 237), COLOR_TEXT)
+	var e_w := _keycap("E", Vector2(296, 237))
+	_text("Álbum", Vector2(296 + e_w + 5, 237), COLOR_TEXT)
+	var esc_w := _keycap("Esc", Vector2(373, 237))
+	_text("Fechar", Vector2(373 + esc_w + 5, 237), COLOR_TEXT)
+
+## A estrela de pixels do começo de cada lembrança.
+func _star(c: Vector2) -> void:
+	_canvas.draw_rect(Rect2(c.x - 1, c.y - 5, 3, 11), COLOR_DARK)
+	_canvas.draw_rect(Rect2(c.x - 5, c.y - 1, 11, 3), COLOR_DARK)
+	_canvas.draw_rect(Rect2(c.x, c.y - 4, 1, 9), Color("F6B94F"))
+	_canvas.draw_rect(Rect2(c.x - 4, c.y, 9, 1), Color("F6B94F"))
+	_canvas.draw_rect(Rect2(c.x - 1, c.y - 1, 3, 3), Color("F6B94F"))
 
 func _exit_tree() -> void:
 	GameClock.release_hold(HOLD)

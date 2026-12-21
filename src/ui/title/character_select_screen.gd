@@ -8,7 +8,10 @@ extends CanvasLayer
 signal finished(action: StringName)
 
 const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
-const BG: Texture2D = preload("res://assets/ui/turma/ui_escolha_ferias.png")
+const BG: Texture2D = preload("res://assets/ui/telas/ui_escolha_sem_legenda.png")     # sem o "Girar" desenhado
+const TEX_FOCUS: Texture2D = preload("res://assets/ui/telas/ui_foco_escolha.png")     # 148×28 em (282, 63 + linha × 30)
+const FOCUS_AT := Vector2(282, 63)
+const TURN_RECT := Rect2(86, 216, 96, 22)               # a área do "[R] Girar" (clique)
 const LABEL_COLOR := Color("38212B")
 const GOLD := Color("FFDA7B")
 const START_ROW := 5
@@ -127,7 +130,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	if Rect2(ROW_X, 217, ROW_W, 23).has_point(p):
 		row = START_ROW
 		close(ACTION_START)
-	elif PREVIEW.grow(8).has_point(p):
+	elif PREVIEW.grow(8).has_point(p) or TURN_RECT.has_point(p):
 		rotate_preview()
 
 func _text(t: String, at: Vector2, width: float, color: Color) -> void:
@@ -142,7 +145,6 @@ func _draw_screen() -> void:
 	for r in PlayerLook.ROWS:
 		var y := ROW_Y + r * ROW_STEP
 		_text(look.option_name(r), Vector2(ROW_X, y + 6), ROW_W, LABEL_COLOR)
-		if r == row:
-			_canvas.draw_rect(Rect2(ROW_X - 1, y - 1, ROW_W + 2, ROW_H + 2), GOLD, false, 2.0)
-	if row == START_ROW:
-		_canvas.draw_rect(Rect2(ROW_X - 1, 216, ROW_W + 2, 25), GOLD, false, 2.0)
+	# a faixa de foco da linha escolhida (inclusive "Começar as férias", linha 5)
+	_canvas.draw_texture(TEX_FOCUS, FOCUS_AT + Vector2(0, row * ROW_STEP))
+	_canvas.draw_string(FONT, Vector2(TURN_RECT.position.x, TURN_RECT.position.y + 11), "[R] Girar", HORIZONTAL_ALIGNMENT_CENTER, TURN_RECT.size.x, 12, Color("822F44"))
