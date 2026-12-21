@@ -97,7 +97,7 @@ func _reason_lines(reason: StringName) -> Array[String]:
 	match reason:
 		CallReasons.LUNCH:
 			GameState.energy.recover(BALANCE.energy_food)
-			return ["\"Toma o lanche, meu bem. Lavou as mãos?\"", "Você comeu o lanche. (a energia voltou)"]
+			return ["\"Toma o lanche, meu bem: um pão com mortadela. Lavou as mãos?\"", "Você comeu o pão com mortadela. (a energia voltou)"]
 		CallReasons.CHAT:
 			return ["\"Só queria saber se você tava inteiro. Vai brincar!\""]
 		CallReasons.ERRAND:

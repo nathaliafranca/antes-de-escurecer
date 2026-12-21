@@ -189,7 +189,7 @@ func test_na_hora_da_soneca_a_vo_dorme_no_sofa_com_zzz_e_depois_volta_ao_lugar()
 	await _wait_until(func(): return manager.current == &"casa" and not manager.busy)
 	await wait_physics_frames(4)
 	var avo := manager.interior.npc(&"avo")
-	assert_eq(avo.position, RoutineController.SOFA_SEAT)
+	assert_eq(avo.position, RoutineController.SOFA_LYING)
 	var rc: RoutineController = street.get_node("RoutineController")
 	assert_true(rc._bubble.is_showing())
 	var pools := InteriorTexts.pools(&"casa", &"avo")
@@ -197,7 +197,7 @@ func test_na_hora_da_soneca_a_vo_dorme_no_sofa_com_zzz_e_depois_volta_ao_lugar()
 	EventBus.time_changed.emit(1260)
 	GameClock.model.minutes = 21.0 * 60.0
 	rc._apply()
-	assert_ne(avo.position, RoutineController.SOFA_SEAT, "acordou e voltou ao lugar de sempre")
+	assert_ne(avo.position, RoutineController.SOFA_LYING, "acordou e voltou ao lugar de sempre")
 	manager.return_to_street()
 	await _wait_until(func(): return manager.current == &"rua" and not manager.busy)
 	await wait_physics_frames(3)
@@ -257,3 +257,65 @@ func test_janelas_ganham_chuva_e_a_luz_esfria_dentro_de_casa():
 	var view: WeatherView = street.get_node("WeatherView")
 	assert_not_null(view._window_glass, "vidro da janela com chuva")
 	assert_lt(view._tint.color.r, 1.0)
+
+# --- correções da Nath (rodada 4) ---
+
+func test_radio_cumprimenta_pela_hora_bom_dia_boa_tarde_boa_noite():
+	assert_string_contains(ClockModel.radio_greeting(8 * 60), "Bom dia")
+	assert_string_contains(ClockModel.radio_greeting(11 * 60 + 59), "Bom dia")
+	assert_string_contains(ClockModel.radio_greeting(12 * 60), "Boa tarde")
+	assert_string_contains(ClockModel.radio_greeting(17 * 60 + 59), "Boa tarde")
+	assert_string_contains(ClockModel.radio_greeting(18 * 60), "Boa noite")
+
+func test_radio_do_quarto_de_manha_diz_bom_dia():
+	await _make()
+	manager.go_to(&"quarto")
+	await _wait_until(func(): return manager.current == &"quarto" and not manager.busy)
+	await wait_physics_frames(3)
+	GameClock.model.minutes = 8.0 * 60.0
+	EventBus.interaction_performed.emit(&"quarto:radio")
+	await _press_interact()
+	assert_string_contains(_box().text_flat, "Bom dia")
+	assert_false(_box().text_flat.contains("Boa tarde"))
+	await _close_dialog()
+
+func test_lanche_da_tarde_e_pao_com_mortadela_nao_sorvete():
+	var item := ItemDB.find(&"lanche")
+	assert_eq(item.display_name, "Pão com mortadela")
+	assert_eq(item.icon.resource_path, "res://assets/items/item_cafe_mortadela.png")
+	assert_string_contains(CallReasons.TEXTS[CallReasons.LUNCH], "mortadela")
+
+func test_vo_dorme_deitada_no_sofa_e_ve_novela_virada_para_a_tv():
+	await _make()
+	GameClock.model.minutes = 13.0 * 60.0
+	manager.go_to(&"casa")
+	await _wait_until(func(): return manager.current == &"casa" and not manager.busy)
+	await wait_physics_frames(4)
+	var avo := manager.interior.npc(&"avo")
+	assert_eq(avo.position, RoutineController.TV_SIDE)
+	assert_eq(avo.current_row(), SpriteDirection.LEFT, "virada para a TV, à esquerda")
+	var rc: RoutineController = street.get_node("RoutineController")
+	GameClock.model.minutes = 14.5 * 60.0
+	rc._apply()
+	assert_eq(avo._sprite.texture, RoutineController.TEX_LYING, "deitada, não sentada")
+	assert_eq(avo.position, RoutineController.SOFA_LYING)
+
+func test_amigos_no_portao_dao_para_interagir_longe_da_porta_de_casa():
+	await _make()
+	var nb: NeighborhoodController = street.get_node("NeighborhoodController")
+	nb._kids_at = 15 * 60
+	GameClock.model.minutes = 15.0 * 60.0
+	await wait_physics_frames(8)
+	assert_true(nb.kids_present)
+	street.player.position = Vector2(48, 156)
+	await wait_physics_frames(5)
+	var detector: InteractionDetector = street.player.get_node("InteractionDetector")
+	assert_not_null(detector.target)
+	assert_eq(detector.target.data.id, &"amigos", "o alvo é os amigos, não a porta de casa")
+	assert_eq(street.get_node("HUD/Prompt").text, "E: Falar com os amigos")
+	EventBus.interaction_performed.emit(&"amigos")
+	await _wait_until(func(): return _box().visible)
+	await _close_dialog()
+	await _wait_until(func(): return street.get_node("MinigameScreen").is_open())
+	assert_true(street.get_node("MinigameScreen").is_open(), "abre a lista de brincadeiras")
+	street.get_node("MinigameScreen").close()

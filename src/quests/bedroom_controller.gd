@@ -62,7 +62,7 @@ func _on_interaction(id: StringName) -> void:
 			_refresh()
 			if GameState.house.radio_on:
 				var hora := ClockModel.format_minutes(GameClock.model.whole_minutes())
-				EventBus.dialog_requested.emit(PackedStringArray(["O rádio-relógio marca %s." % hora, "Rádio • Boa tarde, pessoal de casa!"]))
+				EventBus.dialog_requested.emit(PackedStringArray(["O rádio-relógio marca %s." % hora, "Rádio • " + ClockModel.radio_greeting(GameClock.model.whole_minutes())]))
 			else:
 				EventBus.dialog_requested.emit(PackedStringArray(["Silêncio de novo."]))
 

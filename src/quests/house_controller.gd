@@ -252,7 +252,7 @@ func _radio_toggle() -> void:
 	EventBus.sfx_requested.emit(&"sfx_radio")
 	if h.radio_on:
 		var hora := ClockModel.format_minutes(GameClock.model.whole_minutes())
-		_narrate(["O rádio-relógio marca %s." % hora, "Rádio • Boa tarde, pessoal de casa!"])
+		_narrate(["O rádio-relógio marca %s." % hora, "Rádio • " + ClockModel.radio_greeting(GameClock.model.whole_minutes())])
 	else:
 		_narrate(["Silêncio de novo."])
 

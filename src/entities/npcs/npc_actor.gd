@@ -40,7 +40,7 @@ func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN)
 	add_child(body)
 
 ## Troca por uma pose única (ex.: a vó sentada à mesa): sem respirar nem andar, um só quadro.
-func set_static_pose(texture: Texture2D) -> void:
+func set_static_pose(texture: Texture2D, anchor_to_texture: bool = false) -> void:
 	_animated = false
 	_walking = false
 	_one_row = null
@@ -48,6 +48,8 @@ func set_static_pose(texture: Texture2D) -> void:
 	_sprite.hframes = 1
 	_sprite.vframes = 1
 	_sprite.frame = 0
+	if anchor_to_texture:        # pose com tamanho próprio (ex.: deitada): âncora no centro-base da imagem
+		_sprite.offset = Vector2(-texture.get_width() / 2.0, -texture.get_height())
 
 ## Animação de uma linha só (4 quadros a 5/s), sem direções: a mãe chamando no portão.
 ## `null` volta a respirar/andar.

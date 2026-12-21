@@ -78,14 +78,14 @@ func _offer() -> void:
 		return
 	_busy = true
 	var token := _token
-	var snack := await _menu.ask(["Comer o lanche agora", "Guardar o lanche"] as Array[String])
+	var snack := await _menu.ask(["Comer o pão com mortadela agora", "Guardar o pão na mochila"] as Array[String])
 	if token != _token:
 		return
 	if snack == 1 and GameState.inventory.add(GardenMission.SNACK_ITEM):
-		_narrate(["Você guardou o lanche na mochila. (B)"])
+		_narrate(["Você guardou o pão com mortadela na mochila. (B)"])
 	else:
 		GameState.energy.recover(BALANCE.energy_food)
-		_narrate(["Você comeu o lanche. (a energia voltou)"])
+		_narrate(["Você comeu o pão com mortadela. (a energia voltou)"])
 	await EventBus.dialog_finished
 	if token != _token:
 		return

@@ -32,5 +32,13 @@ func whole_minutes() -> int:
 func progress() -> float:
 	return (minutes - start_minute) / (end_minute - start_minute)
 
+## Saudação do rádio pela hora: bom dia até as 12h, boa tarde até as 18h e boa noite depois.
+static func radio_greeting(minutes: int) -> String:
+	if minutes < 12 * 60:
+		return "Bom dia, pessoal de casa!"
+	if minutes < 18 * 60:
+		return "Boa tarde, pessoal de casa!"
+	return "Boa noite, pessoal de casa!"
+
 static func format_minutes(total_minutes: int) -> String:
 	return "%02d:%02d" % [total_minutes / 60, total_minutes % 60]
