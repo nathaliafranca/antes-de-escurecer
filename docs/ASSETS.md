@@ -115,6 +115,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 ### 3.8 Áudio
 | Asset | Prio |
 |---|---|
+| [Sons e rotinas da casa](../art_source/rotinas/rotinas.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Trilha: tarde calma (violão, melancólica) | P1 |
 | Ambiente: cigarras, rua, rádio distante | P1 |
 | SFX: passos, interação, moeda, orelhão, chamado da mãe | P1 |

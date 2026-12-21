@@ -58,6 +58,7 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | ⬜ | Espelho laranja | prop | P2 | Detalhe de decoração (espelho com moldura laranja/âmbar) ? Confirmar o que você imaginou |
 | ⬜ | Tapete de crochê | prop | P1 | Sala/avó; fofo e colorido |
 | ⬜ | Máquina de costura | prop | P2 | Casa da avó; evento de roupa para consertar? |
+| 🟦 | [Sons e rotinas](../art_source/rotinas/rotinas.html) | áudio e cena | P1 | Almoço, novela, soneca, café da tarde e chuva nas janelas. |
 | ⬜ | Rede | prop | P1 | Descansar (recupera energia) no quintal ou na varanda |
 | ⬜ | Cadeira de área | prop | P1 | Cadeira de alumínio/fio de varanda; a avó na porta de casa |
 
