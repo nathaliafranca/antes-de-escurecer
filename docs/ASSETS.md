@@ -93,6 +93,12 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Vaso de planta (samambaia, espada-de-são-jorge) | P1 |
 | Mato alto | P1 |
 
+### Mobiliário da cozinha · registro de licenças
+
+| Arquivo | Autor | Licença | Fonte | Desenho | Data |
+|---|---|---|---|---|---|
+| `assets/sprites/props/cadeiras/prop_cadeira_cafe_{esquerda,direita}.png` | Codex (IA por código) | do projeto | [Original editável](../art_source/cadeiras/cadeiras.ora) | Perfis em 18×27 para a mesa de café | 2026-12-21 |
+
 ### 3.5 Personagens
 
 **Registro de licenças · familia** — Mãe, vó e Seu Zé em duas roupas, com caminhada, repouso e retratos. `art_source/familia`, `assets/sprites/npcs/familia`, `assets/ui/portraits/familia`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
