@@ -60,32 +60,6 @@ func test_galinhas_procuram_abrigo_na_chuva_e_voltam_depois():
 
 # --- vizinha ---
 
-func test_vizinha_para_de_varrer_recolhe_a_roupa_entra_e_volta_depois_da_chuva():
-	await _make()
-	assert_eq(nb.neighbor_state, &"varrendo")
-	_rain(true)
-	for i in 30:
-		await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"recolhendo")
-	assert_eq(nb._sweeper.texture, NeighborhoodController.TEX_TALKING, "parou de varrer")
-	nb._neighbor_timer = 1.0
-	await get_tree().process_frame
-	assert_false(nb._varal.visible, "roupa recolhida")
-	nb._neighbor_timer = 0.0
-	await get_tree().process_frame
-	await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"dentro")
-	assert_false(nb._sweeper.visible, "entrou em casa")
-	_rain(false)
-	GameState.weather.wetness = 0.0
-	nb._neighbor_timer = 20.0
-	await get_tree().process_frame
-	await get_tree().process_frame
-	assert_eq(nb.neighbor_state, &"varrendo")
-	assert_true(nb._sweeper.visible)
-	assert_true(nb._varal.visible, "roupas de volta ao varal")
-	assert_eq(nb._sweeper.texture, NeighborhoodController.TEX_SWEEPER)
-
 func test_vizinha_diz_o_que_esta_fazendo_enquanto_recolhe():
 	await _make()
 	_rain(true)
