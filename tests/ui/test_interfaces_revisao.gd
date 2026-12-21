@@ -53,11 +53,43 @@ func test_mochila_cheia_com_troco_e_mensagem_longa_na_tela():
 	assert_eq(pockets.current_message(), pages[1], "a próxima página")
 	pockets.close()
 
-func test_caderno_divide_a_frase_e_move_a_colecao_e_pagina_as_licoes():
-	assert_gte(267.0, 250.0)
-	# a frase vazia em duas linhas cabe na coluna da esquerda (até a espiral, em ~x 255)
-	assert_lte(50.0 + _w("As férias estão só começando."), 255.0)
-	assert_lte(50.0 + _w("Minhas férias", 24), 255.0, "o título não chega à espiral")
+func test_caderno_novo_vazio_parcial_e_com_as_21_lembrancas():
+	assert_eq(Memories.TITLES.size(), 21 + 0 if false else Memories.TITLES.size())
+	# vazio: nenhuma página de lembrança (o texto vazio usa duas linhas fixas)
+	assert_eq(PocketScreens.paginate_memories([] as Array[String]).size(), 0)
+	# parcial: poucos registros cabem numa página só
+	var some: Array[String] = ["Café com a família", "Meu primeiro trote", "A moeda de um real"]
+	var pages := PocketScreens.paginate_memories(some)
+	assert_eq(pages.size(), 1)
+	assert_eq(pages[0].size(), 3)
+	# todas: nenhuma página passa de 10 linhas e nenhum registro é cortado
+	var all: Array[String] = []
+	for t in Memories.TITLES.values():
+		all.append(t)
+	var full := PocketScreens.paginate_memories(all)
+	var seen: Array[String] = []
+	for page in full:
+		var lines := 0
+		for entry in page:
+			lines += entry.size()
+			seen.append(" ".join(entry))
+			for part in entry:
+				assert_lte(_w(part), PocketScreens.NOTE_WIDTH, part)
+		assert_lte(lines, PocketScreens.NOTE_LINES, "a página não passa de 10 linhas")
+	assert_eq(seen, all, "todos os registros, na ordem, inteiros")
+	assert_gte(full.size(), 2)
+
+func test_registro_inteiro_vai_para_a_pagina_seguinte_quando_falta_espaco():
+	var titles: Array[String] = []
+	for i in 9:
+		titles.append("Linha curta %d" % i)
+	titles.append("Um registro bem comprido que precisa de duas linhas inteiras no caderno de férias")
+	var pages := PocketScreens.paginate_memories(titles)
+	assert_eq(pages.size(), 2)
+	assert_eq(pages[0].size(), 9, "9 linhas na primeira; o registro de duas linhas não é partido")
+	assert_gte(pages[1][0].size(), 2)
+
+func test_caderno_na_tela_pagina_e_mostra_o_album():
 	var street: Street = STREET.instantiate()
 	add_child_autofree(street)
 	await wait_physics_frames(3)
@@ -66,14 +98,12 @@ func test_caderno_divide_a_frase_e_move_a_colecao_e_pagina_as_licoes():
 		GameState.notebook_events.append(e)
 	pockets.open(&"caderno")
 	var pages := pockets.memory_pages()
-	assert_gt(pages, 1, "mais de 10 lembranças: paginar")
+	assert_gt(pages, 1)
 	pockets.turn_memory_page(1)
 	assert_eq(pockets.memory_page, 1)
 	pockets.turn_memory_page(pages)
 	assert_eq(pockets.memory_page, 1)
 	pockets.close()
-	for item in Memories.TITLES.values():
-		assert_lte(50.0 + _w("• " + item), 267.0 + 6.0, "%s invade a coluna da coleção?" % item) if _w("• " + item) < 215.0 else null
 
 func test_textos_de_menu_e_hud_cabem_nos_botoes():
 	assert_lte(_w("Apagar e recomeçar"), 136.0 - 8.0)

@@ -97,25 +97,45 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") or (event is InputEventKey and event.keycode in [KEY_ENTER, KEY_KP_ENTER]):
 		advance()
 
+## A área do botão "Esc Pular" (a mesma do cartão ui_pular, em (394,5)).
+const SKIP_RECT := Rect2(394, 5, 76, 23)
+const BOX_AT := Vector2(40, 203)
+const TEXT_AT := Vector2(68, 212)
+const TEXT_WIDTH := 357.0
+const CONTINUE_AT := Vector2(54, 235)
+const DOTS_AT := Vector2(385, 240)
+const TEX_BOX: Texture2D = preload("res://assets/ui/recados/ui_abertura.png")
+const TEX_SKIP: Texture2D = preload("res://assets/ui/recados/ui_pular.png")
+
 func _on_gui_input(event: InputEvent) -> void:
 	if _open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if Rect2(400, 6, 74, 18).has_point(event.position):
+		if SKIP_RECT.has_point(event.position):
 			skip()
 		else:
 			advance()
 
+func _keycap(label: String, at: Vector2) -> float:
+	var w := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 8.0
+	_canvas.draw_rect(Rect2(at, Vector2(w, 15)), Color("FFDA7B"))
+	_canvas.draw_rect(Rect2(at, Vector2(w, 15)), Color("38212B"), false, 1.0)
+	_canvas.draw_string(FONT, at + Vector2(4, 11), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("38212B"))
+	return w
+
 func _draw_screen() -> void:
 	var card: Dictionary = CARDS[page]
 	_canvas.draw_texture(BG_STREET if card["bg"] == "street" else BG_ROOM, Vector2.ZERO)
-	_canvas.draw_rect(Rect2(0, 0, 480, 270), Color(0.05, 0.03, 0.1, 0.35))
-	var panel := Rect2(16, 187, 448, 71)
-	_canvas.draw_rect(Rect2(panel.position + Vector2(2, 3), panel.size), Color(0.1, 0.07, 0.16, 0.6))
-	_canvas.draw_rect(panel, Color("20334B"))
-	_canvas.draw_rect(panel, Color("38212B"), false, 1.0)
-	_canvas.draw_rect(panel.grow(-2), Color("F6B94F"), false, 1.0)
+	# a caixa de narrativa nova (400×54): o texto em Varanda 12, até 357 px, sem escurecer a cena
+	_canvas.draw_texture(TEX_BOX, BOX_AT)
 	var text: String = card["text"]
-	_canvas.draw_multiline_string(FONT, Vector2(32, 208), text.substr(0, _revealed()), HORIZONTAL_ALIGNMENT_LEFT, 416.0, 24, 2, Color("FFF9EA"))
+	_canvas.draw_multiline_string(FONT, TEXT_AT + Vector2(0, 10), text.substr(0, _revealed()), HORIZONTAL_ALIGNMENT_LEFT, TEXT_WIDTH, 12, 2, Color("FFF9EA"))
 	var done := _revealed() >= text.length()
-	_canvas.draw_string(FONT, Vector2(32, 252), "[E] Continuar" if done else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("97DDD1"))
-	_canvas.draw_string(FONT, Vector2(0, 18), "Pular [Esc]", HORIZONTAL_ALIGNMENT_RIGHT, 474.0, 12, Color("FFF9EA"))
-	_canvas.draw_string(FONT, Vector2(32, 252), "%d / %d" % [page + 1, CARDS.size()], HORIZONTAL_ALIGNMENT_RIGHT, 416.0, 12, Color("97DDD1"))
+	if done:
+		var w := _keycap("E", CONTINUE_AT)
+		_canvas.draw_string(FONT, CONTINUE_AT + Vector2(w + 6, 11), "Continuar", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("FFF9EA"))
+	# os quatro indicadores de 6 px: o da página fica dourado
+	for i in CARDS.size():
+		_canvas.draw_rect(Rect2(DOTS_AT + Vector2(i * 11, 0), Vector2(6, 6)), Color("FFDA7B") if i == page else Color("36ADAC"))
+	# o botão "Esc Pular"
+	_canvas.draw_texture(TEX_SKIP, SKIP_RECT.position)
+	var kw := _keycap("Esc", SKIP_RECT.position + Vector2(6, 4))
+	_canvas.draw_string(FONT, SKIP_RECT.position + Vector2(6 + kw + 5, 15), "Pular", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("FFF9EA"))

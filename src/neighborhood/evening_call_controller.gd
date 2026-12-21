@@ -37,7 +37,6 @@ func _ready() -> void:
 	EventBus.area_entered.connect(_on_area_entered)
 	EventBus.day_started.connect(func(_d): _reset())
 	EventBus.interaction_performed.connect(_on_interaction)
-	EventBus.mother_call_reason.connect(func(_id, text): if _outside and bubble != null: bubble.say(text, 4.0))
 	_populate.call_deferred()
 
 func _apply_config() -> void:
@@ -101,7 +100,7 @@ func _call_out(text: String) -> void:
 	EventBus.sfx_requested.emit(&"sfx_vem_pra_casa")
 	var dx := _street.player.global_position.x - BUBBLE_AT.x
 	if absf(dx) > FAR_PIXELS and indicator != null:
-		indicator.text = "< Mãe: \"%s\"" % text if dx > 0.0 else "Mãe: \"%s\" >" % text
+		indicator.text = "< Mãe" if dx > 0.0 else "Mãe >"      # só a direção: a fala vem no cartão do recado
 		indicator.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if dx > 0.0 else HORIZONTAL_ALIGNMENT_RIGHT
 		indicator.visible = true
 		get_tree().create_timer(4.0).timeout.connect(func(): if indicator != null: indicator.visible = false)
