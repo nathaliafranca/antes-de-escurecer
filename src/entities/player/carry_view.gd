@@ -13,6 +13,7 @@ const ARM_SKIN_LIGHT := Color("FFCCA0")
 
 var visual: PlayerVisual
 var _sprite: Sprite2D
+var _hand_sprite: Sprite2D      # item pequeno na mão (sacolinha)
 var _arm: Sprite2D
 var _held: CarryItem
 var _suppressed := false
@@ -21,6 +22,10 @@ var _arm_baked: Dictionary = {}
 
 func _ready() -> void:
 	_sprite = _make_sprite(4)
+	_hand_sprite = Sprite2D.new()
+	_hand_sprite.centered = false
+	_hand_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(_hand_sprite)
 	_arm = _make_sprite(4)
 	visual = get_parent().get_node("Visual") as PlayerVisual
 	GameState.inventory.changed.connect(refresh)
@@ -51,7 +56,7 @@ func held() -> CarryItem:
 	return _held
 
 func is_shown() -> bool:
-	return _sprite != null and _sprite.visible
+	return (_sprite != null and _sprite.visible) or (_hand_sprite != null and _hand_sprite.visible)
 
 func arm_visible() -> bool:
 	return _arm != null and _arm.visible
@@ -62,7 +67,14 @@ func refresh() -> void:
 	_held = CarryRegistry.held(GameState.inventory)
 	var row := SpriteDirection.row_for(visual.facing())
 	position = visual.position
-	_sprite.visible = _held != null and _held.sheet != null and not _suppressed and not visual.clip_active
+	var show := _held != null and not _suppressed and not visual.clip_active
+	_sprite.visible = show and _held.sheet != null
+	_hand_sprite.visible = show and _held.sheet == null and _held.sprite != null
+	if _hand_sprite.visible:
+		var bob := -1.0 if visual.is_walking() and visual.animator.frame % 2 == 1 else 0.0
+		_hand_sprite.texture = _held.sprite
+		_hand_sprite.offset = Vector2(-_held.sprite.get_width() / 2.0, 0)
+		_hand_sprite.position = _held.hands[row] + Vector2(0, bob)
 	if _sprite.visible:
 		_sprite.texture = _held.sheet
 		var column: int = visual.animator.frame if visual.is_walking() else 0

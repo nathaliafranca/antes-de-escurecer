@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmdjl8bric357"
-path="res://.godot/imported/item_nota_cinco.png-dc1c5e08f9e9c690d8383118f09b7f3c.ctex"
+uid="uid://dufmjs0xt28kv"
+path="res://.godot/imported/item_nota_cinco.png-2dd9177766638e9de66c98bec9e74476.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/item_nota_cinco.png"
-dest_files=["res://.godot/imported/item_nota_cinco.png-dc1c5e08f9e9c690d8383118f09b7f3c.ctex"]
+source_file="res://assets/items/item_nota_cinco.png"
+dest_files=["res://.godot/imported/item_nota_cinco.png-2dd9177766638e9de66c98bec9e74476.ctex"]
 
 [params]
 
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

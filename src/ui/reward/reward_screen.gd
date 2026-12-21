@@ -11,6 +11,8 @@ extends CanvasLayer
 const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
 const TEX_PANEL: Texture2D = preload("res://assets/ui/ui_painel_recompensa.png")
 const TEX_SPARKLE: Texture2D = preload("res://assets/fx/fx_brilho_conserto.png")
+const TEX_CARD: Texture2D = preload("res://assets/ui/missoes/ui_conclusao.png")
+const CARD_AT := Vector2(140, 82)
 
 const SCREEN := Vector2(480, 270)
 const PANEL_SIZE := Vector2(268, 134)
@@ -46,6 +48,11 @@ var title_label: Label
 var message_label: Label
 var confirm_label: Label
 var current: RewardData
+var card_root: Control
+var card_title: Label
+var card_body: Label
+var card_icons: HBoxContainer
+var card_confirm: Label
 
 var _sparkles: Array[TextureRect] = []
 var _sparkle_atlases: Array[AtlasTexture] = []
@@ -92,6 +99,31 @@ func _try_show() -> void:
 
 func _show(reward: RewardData) -> void:
 	current = reward
+	card_root.visible = reward.card
+	panel.visible = not reward.card
+	if reward.card:
+		card_title.text = reward.title
+		card_body.text = reward.message
+		card_confirm.text = reward.confirm_text
+		for child in card_icons.get_children():
+			card_icons.remove_child(child)
+			child.queue_free()
+		var gains: Array[Texture2D] = reward.icons.duplicate()
+		if reward.icon != null and gains.is_empty():
+			gains.append(reward.icon)
+		for tex in gains:
+			var art := TextureRect.new()
+			art.texture = tex
+			art.custom_minimum_size = Vector2(32, 32)
+			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			art.stretch_mode = TextureRect.STRETCH_SCALE
+			art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			card_icons.add_child(art)
+		_shown_at = Time.get_ticks_msec()
+		_clock = 0.0
+		visible = true
+		GameClock.hold(HOLD)
+		return
 	icon.texture = reward.icon
 	icon.visible = reward.icons.is_empty()
 	for child in icon_strip.get_children():
@@ -149,6 +181,28 @@ func _build() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.size = SCREEN
 	add_child(dim)
+	card_root = Control.new()
+	card_root.name = "Card"
+	card_root.visible = false
+	card_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(card_root)
+	var card_bg := TextureRect.new()
+	card_bg.texture = TEX_CARD
+	card_bg.position = CARD_AT
+	card_bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	card_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card_root.add_child(card_bg)
+	card_title = _card_label(Vector2(CARD_AT.x, CARD_AT.y + 13), Vector2(200, 14), Color("FFDA7B"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_body = _card_label(Vector2(CARD_AT.x + 12, CARD_AT.y + 38), Vector2(176, 28), Color("38212B"), HORIZONTAL_ALIGNMENT_CENTER)
+	card_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_icons = HBoxContainer.new()
+	card_icons.position = Vector2(CARD_AT.x, CARD_AT.y + 60)
+	card_icons.size = Vector2(200, 32)
+	card_icons.alignment = BoxContainer.ALIGNMENT_CENTER
+	card_icons.add_theme_constant_override("separation", 6)
+	card_icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card_root.add_child(card_icons)
+	card_confirm = _card_label(Vector2(CARD_AT.x, CARD_AT.y + 86), Vector2(200, 12), Color("236D80"), HORIZONTAL_ALIGNMENT_CENTER)
 	panel = NinePatchRect.new()
 	panel.name = "Panel"
 	panel.texture = TEX_PANEL
@@ -205,4 +259,17 @@ func _make_label(node_name: String, size: int, color: Color, y: float) -> Label:
 	label.add_theme_color_override("font_color", color)
 	label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	panel.add_child(label)
+	return label
+
+func _card_label(pos: Vector2, size: Vector2, color: Color, align: HorizontalAlignment) -> Label:
+	var label := Label.new()
+	label.position = pos
+	label.size = size
+	label.horizontal_alignment = align
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", FONT)
+	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_color_override("font_color", color)
+	label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	card_root.add_child(label)
 	return label

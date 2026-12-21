@@ -18,7 +18,9 @@ func after_each():
 
 func _quest_text() -> String:
 	var label: Label = street.get_node("HUD/QuestLabel")
-	return label.text if label.visible else ""
+	if not label.visible:
+		return ""
+	return label.text + " " + street.get_node("HUD/MoreLabel").text      # a missão em foco e as outras
 
 func _prompt_at(pos: Vector2) -> String:
 	player.position = pos

@@ -10,6 +10,9 @@ const ALL: Array[ItemData] = [
 	preload("res://data/items/nota_cinco.tres"),
 	preload("res://data/items/moeda_50.tres"),
 	preload("res://data/items/moeda_10.tres"),
+	preload("res://data/items/moeda_100.tres"),
+	preload("res://data/items/troco_50.tres"),
+	preload("res://data/items/troco_10.tres"),
 	preload("res://data/items/sacola_compras.tres"),
 	preload("res://data/items/bala.tres"),
 ]

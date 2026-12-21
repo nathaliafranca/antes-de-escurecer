@@ -222,7 +222,7 @@ func test_save_corrompido_ou_ausente_nao_quebra():
 func test_unidades_de_cartao_nao_misturam_com_dinheiro():
 	cards.collect(0)
 	cards.spend()
-	assert_eq(Money.coins_value(GameState.inventory), 0)
+	assert_eq(Money.wallet_value(GameState.inventory), 0)
 	assert_eq(GameState.inventory.count(&"nota_cinco"), 0)
 
 # --- no jogo ---

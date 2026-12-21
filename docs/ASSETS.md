@@ -33,6 +33,8 @@ Resolução base **480×270**, tiles **16×16**, pixel art, visão top-down. Ref
 
 ## 3. Lista de assets
 
+**Registro de licenças · A plantinha da vó** — `assets/items/item_regador_vo.png`, `assets/sprites/characters/player/accessory/rega/`, `assets/fx/rega/`, `assets/ui/rega/` e [estudo e editável](../art_source/rega/). Codex (IA), pixel art por código e adaptação do acervo do jogo. Licença do projeto. 2026-12-21.
+
 Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 
 **Registro de licenças · manha** — Abertura, primeiro café das férias e descobertas em casa. `art_source/manha`, `assets/ui/manha`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
@@ -47,6 +49,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Paralelepípedo | rua secundária | P1 |
 | Poça / enxurrada | para o evento de chuva | P2 |
 | Piso interno | taco, cerâmica, cimento queimado | P1 |
+
+**Registro de licenças · Sorveteiro** — `assets/sprites/npcs/sorveteiro/`, `assets/fx/sorveteiro/`, `assets/ui/sorveteiro/` e [fontes](../art_source/sorveteiro/). Codex (IA), pixel art original por código e adaptação do carrinho, personagens e protótipo do projeto. Licença do projeto. 2026-12-21.
 
 ### 3.2 Construções (fachadas, vistas de cima/frente)
 
@@ -63,6 +67,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Escola | muro, portão, pátio | P2 |
 | Campinho | terra, traves de madeira, alambrado | P2 |
 | Praça | coreto/banco, canteiros | P2 |
+
+**Registro de licenças · recreio** — Bichos, dez minigames e protótipo do primeiro dia. `art_source/recreio`, `assets/fx/recreio`, `assets/ui/recreio`, `assets/items/item_chinelo_gol.png`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 
 ### 3.3 Props de rua (o que dá cara de Brasil)
 
@@ -82,6 +88,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Bicicleta encostada, bola, chinelo largado | P1 |
 | Placa "Vende-se", "Cuidado com o cão" | P1 |
 | Latas de lixo, sacolas, sacos de entulho | P1 |
+
+**Registro de licenças · bolso** — Mochila, moedas, guloseimas e caderno de férias. `art_source/bolso`, `assets/fx/bolso`, `assets/ui/bolso`, `assets/items/item_moeda_10.png`, `assets/items/item_moeda_50.png`, `assets/items/item_nota_cinco.png`, `assets/items/item_gude.png`, `assets/items/item_disco.png`, `assets/items/item_figurinha.png`, `assets/items/item_pedra.png`, `assets/items/item_chiclete.png`, `assets/items/item_pirulito.png`, `assets/items/item_geladinho.png`, `assets/items/item_pacoca.png`, `assets/items/item_salgadinho.png`, `assets/items/item_saquinho.png`, `assets/items/item_picole.png`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 
 ### 3.4 Vegetação
 | Asset | Prio |
@@ -134,10 +142,12 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Asset | Prio |
 |---|---|
 | Ícones: prego, cartão telefônico, moeda, chinelo | P0 |
+| [Missões, energia e sacolinha](../art_source/missoes/missoes.ora) · `assets/ui/missoes/` e `assets/items/item_sacola_plastica.png` · Codex (IA por código), arte original, licença do projeto, 21/12/2026 | P1 |
 | Relógio (HUD) | P0 |
 | Barra/indicador de paciência da mãe | P0 |
 | Caixa de diálogo, prompt "E: interagir" | P0 |
 | Ícones: tubaína de saquinho, figurinhas, bolinha de gude, pipa, doces | P2 |
+| [Confirmação de novo jogo](../art_source/confirmacao/confirmacao.ora) · `assets/ui/confirmacao/` · Codex (IA por código), arte original, licença do projeto, 21/12/2026 | P1 |
 | Menu, inventário (grade) | P1 |
 | Fonte pixel pt-BR (com acentos, licença OFL) | P0 |
 

@@ -124,7 +124,7 @@ func test_final_sem_bala():
 	await _start_mission()
 	await _shop_all(false)
 	assert_eq(GameState.shopping.state, ShoppingMission.PURCHASED)
-	assert_eq(Money.coins_value(GameState.inventory), 60)
+	assert_eq(Money.change_value(GameState.inventory), 60)
 	assert_eq(GameState.inventory.count(&"sacola_compras"), 1)
 	await _room(&"casa")
 	await _talk("casa_avo")
@@ -137,12 +137,12 @@ func test_final_sem_bala():
 	await _close_dialog()
 	assert_eq(GameState.shopping.state, ShoppingMission.DELIVERED)
 	assert_eq(GameState.inventory.count(&"sacola_compras"), 0)
-	assert_eq(Money.coins_value(GameState.inventory), 0)
+	assert_eq(Money.change_value(GameState.inventory), 0)
 
 func test_final_com_bala():
 	await _start_mission()
 	await _shop_all(true)
-	assert_eq(Money.coins_value(GameState.inventory), 50)
+	assert_eq(Money.change_value(GameState.inventory), 50)
 	assert_eq(GameState.inventory.count(&"bala"), 1)
 	await _room(&"casa")
 	await _talk("casa_avo")

@@ -14,3 +14,5 @@ extends Resource
 ## Várias ilustrações em fila (cada uma 16×16 ampliada 3×). Se houver, substitui `icon`.
 @export var icons: Array[Texture2D] = []
 @export var confirm_text: String = "[E] Continuar"
+## Cartão de missão concluída (ui_conclusao): título na faixa, `message` no corpo e só os ganhos reais.
+@export var card := false
