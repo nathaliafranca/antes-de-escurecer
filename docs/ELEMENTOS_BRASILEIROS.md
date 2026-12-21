@@ -118,6 +118,8 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 🟦 [Cartão telefônico usado](../art_source/orelhao/colecao.png) · Seis estampas e um ícone de inventário. A descoberta na rua, o saldo e as conversas ainda precisam entrar no jogo.
 
 ## 5. Brincadeiras
+🟦 **[Cinco brincadeiras](../art_source/brincar/previa.png)** · Cenários, gestos e resultados. Inclui a bola e o curativo do dedão.
+
 
 🟦 [Enxurrada de verão](../art_source/chuva/temporal.gif) · Estudo animado de chuva, poças e correnteza junto ao meio-fio. Evento ainda sem regras implementadas. Fora da contagem de itens.
 
