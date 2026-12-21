@@ -46,5 +46,8 @@ signal sfx_requested(sfx_id: StringName)
 signal modal_opened(modal_id: StringName)
 signal modal_closed(modal_id: StringName)
 
+## A criança tentou sair de casa antes de terminar a primeira manhã.
+signal exit_blocked
+
 ## O jogador confirmou e a tela de recompensa fechou. `reward_id` é o id do RewardData.
 signal reward_closed(reward_id: StringName)

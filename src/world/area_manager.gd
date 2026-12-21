@@ -60,6 +60,9 @@ func go_to(area_id: StringName) -> void:
 func return_to_street() -> void:
 	if busy or current == STREET:
 		return
+	if GameState.morning.is_active() and current == &"casa":
+		EventBus.exit_blocked.emit()      # primeiro o café da manhã
+		return
 	busy = true
 	_freeze(true)
 	await _fade(1.0)
@@ -68,6 +71,34 @@ func return_to_street() -> void:
 	_freeze(false)
 	busy = false
 	EventBus.area_entered.emit(STREET)
+
+## Passa de uma sala para outra (ex.: quarto ↔ casa), com fade, sem voltar à rua.
+func switch_room(area_id: StringName, spawn: Vector2) -> void:
+	if busy or current == STREET or _street.player.in_cutscene:
+		return
+	busy = true
+	_freeze(true)
+	await _fade(1.0)
+	_player.reparent(_street, false)
+	_street.remove_child(interior)
+	interior.queue_free()
+	var room := InteriorData.for_area(area_id)
+	interior = INTERIOR_SCENE.instantiate()
+	_street.add_child(interior)
+	_street.move_child(interior, 0)
+	interior.position = room.offset
+	interior.setup(room)
+	interior.exit_requested.connect(return_to_street)
+	interior.room_exit_requested.connect(switch_room)
+	_player.reparent(interior.entities, false)
+	_player.position = spawn
+	_player.reset_to_idle()
+	current = area_id
+	EventBus.area_changed.emit(area_id)
+	await _fade(0.0)
+	_freeze(false)
+	busy = false
+	EventBus.area_entered.emit(area_id)
 
 func _freeze(on: bool) -> void:
 	_player = _street.player
@@ -100,6 +131,7 @@ func _enter_interior(area_id: StringName) -> void:
 	interior.position = room.offset
 	interior.setup(room)
 	interior.exit_requested.connect(return_to_street)
+	interior.room_exit_requested.connect(switch_room)
 	_player.reparent(interior.entities, false)
 	_player.position = room.spawn
 	_player.facing = Vector2.UP

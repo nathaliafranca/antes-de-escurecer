@@ -38,6 +38,15 @@ func setup(texture: Texture2D, frame: Vector2i, row: int = SpriteDirection.DOWN)
 	body.add_child(shape)
 	add_child(body)
 
+## Troca por uma pose única (ex.: a vó sentada à mesa): sem respirar nem andar, um só quadro.
+func set_static_pose(texture: Texture2D) -> void:
+	_animated = false
+	_walking = false
+	_sprite.texture = texture
+	_sprite.hframes = 1
+	_sprite.vframes = 1
+	_sprite.frame = 0
+
 ## Liga a arte animada: `breathe` (parado) e `walk` (andando), folhas de 4 quadros × 4 direções.
 func set_animation(breathe: Texture2D, walk: Texture2D = null) -> void:
 	_breathe = breathe

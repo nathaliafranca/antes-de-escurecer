@@ -35,6 +35,15 @@ func _on_area_entered(area_id: StringName) -> void:
 ## Conversa com a mãe lá dentro: tarefa do lixo (pede, lembra ou reconhece) e, depois, papo.
 ## Não sorteia a água de novo: isso só acontece na entrada.
 func _talk_to_mother() -> void:
+	if GameState.morning.is_active():
+		match GameState.morning.stage:
+			MorningState.WOKE:
+				_say(["\"Bom dia, meu bem! Lava o rosto na pia e vem tomar café.\""])
+			MorningState.WASHED:
+				_say(["\"Senta aí que o café tá na mesa.\""])
+			_:
+				_say(["\"Come com calma, que ninguém vai te apressar.\""])
+		return
 	if GameState.chore.state == ChoreQuest.REWARDED:
 		_say(_small_talk())
 	else:
@@ -52,6 +61,8 @@ func _small_talk() -> Array[String]:
 	return lines
 
 func _enter_house() -> void:
+	if GameState.morning.is_active():
+		return        # a mãe da primeira manhã é do MorningController (o lixo só vem depois do café)
 	var lines: Array[String] = []
 	# 1) A mãe estava chamando e o jogador veio.
 	if GameState.summons.answer():
