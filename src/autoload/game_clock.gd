@@ -32,6 +32,13 @@ func start_day() -> void:
 	_last_minute = model.whole_minutes()
 	EventBus.time_changed.emit(_last_minute)
 
+## Volta o relógio para uma hora salva (continuar o jogo).
+func restore(minutes: float) -> void:
+	model.minutes = clampf(minutes, model.start_minute, model.end_minute)
+	day_over = false
+	_last_minute = model.whole_minutes()
+	EventBus.time_changed.emit(_last_minute)
+
 ## Avança o relógio (separado de _process para poder ser testado).
 func tick(real_seconds: float) -> void:
 	if is_stopped():

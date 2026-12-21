@@ -22,6 +22,8 @@ signal interaction_performed(id: StringName)
 
 ## Um novo dia começou (também no primeiro). `day` conta a partir de 1.
 signal day_started(day: int)
+## O dia salvo foi carregado (continuar o jogo): hora, chuva e chamados já estão restaurados.
+signal day_loaded(day: int)
 ## A mãe chamou (aviso, sem pausar). `reason`: &"time" (está escurecendo) ou &"patience".
 signal mother_called(reason: StringName)
 
