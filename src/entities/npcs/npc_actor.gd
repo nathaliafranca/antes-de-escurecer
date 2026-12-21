@@ -53,6 +53,20 @@ func set_static_pose(texture: Texture2D, anchor_to_texture: bool = false) -> voi
 	if anchor_to_texture:        # pose com tamanho próprio (ex.: deitada): âncora no centro-base da imagem
 		_sprite.offset = Vector2(-texture.get_width() / 2.0, -texture.get_height())
 
+## Desloca só o desenho (`visual_offset`, no lugar do deslocamento padrão) e, se preciso, o corpo de
+## colisão (`body_shift`): a vó da soneca fica com a âncora na frente do sofá sem mudar a colisão.
+func set_visual_offset(visual_offset: Vector2, body_shift: Vector2 = Vector2.ZERO) -> void:
+	_sprite.offset = visual_offset
+	for child in get_children():
+		if child is StaticBody2D:
+			child.position = body_shift
+
+## Volta o corpo de colisão ao lugar de sempre.
+func reset_body() -> void:
+	for child in get_children():
+		if child is StaticBody2D:
+			child.position = Vector2.ZERO
+
 ## Animação de uma linha só (4 quadros a 5/s), sem direções: a mãe chamando no portão.
 ## `null` volta a respirar/andar.
 func set_one_row(texture: Texture2D, fps: float = 5.0, frame: Vector2i = Vector2i.ZERO) -> void:

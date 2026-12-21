@@ -190,7 +190,7 @@ func test_na_hora_da_soneca_a_vo_dorme_no_sofa_com_zzz_e_depois_volta_ao_lugar()
 	await _wait_until(func(): return manager.current == &"casa" and not manager.busy)
 	await wait_physics_frames(4)
 	var avo := manager.interior.npc(&"avo")
-	assert_eq(avo.position, RoutineController.SOFA_LYING)
+	assert_eq(avo.position, RoutineController.SOFA_LYING_ANCHOR)
 	var rc: RoutineController = street.get_node("RoutineController")
 	assert_true(rc._bubble.is_showing())
 	var pools := InteriorTexts.pools(&"casa", &"avo")
@@ -299,7 +299,7 @@ func test_vo_dorme_deitada_no_sofa_e_ve_novela_virada_para_a_tv():
 	GameClock.model.minutes = 14.5 * 60.0
 	rc._apply()
 	assert_eq(avo._sprite.texture, RoutineController.TEX_LYING, "deitada, não sentada")
-	assert_eq(avo.position, RoutineController.SOFA_LYING)
+	assert_eq(avo.position, RoutineController.SOFA_LYING_ANCHOR)
 
 func test_amigos_no_portao_dao_para_interagir_longe_da_porta_de_casa():
 	await _make()
