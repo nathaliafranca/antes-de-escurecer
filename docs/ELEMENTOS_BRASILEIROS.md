@@ -12,6 +12,12 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 > Medidas, âncoras e nomes de arquivo das artes: [ART_GUIDELINES.md](ART_GUIDELINES.md). Cada item que ganhar arte entra também no registro de licenças do [ASSETS.md](ASSETS.md).
 
+## Quem mora na rua
+
+| Status | Item | Tipo | Prio | Ideia no jogo |
+|---|---|---|---|---|
+| 🟦 | Vizinha de lenço amarelo | NPC | P1 | Varre a calçada e para para conversar. [Arte e retratos](../art_source/vizinha/previa.png) |
+
 ---
 
 ## 1. Roupas (camisetas)
