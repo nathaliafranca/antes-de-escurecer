@@ -6,7 +6,10 @@ const STREET := preload("res://src/world/street.tscn")
 var street: Street
 var director: AudioDirector
 
+var _saved_speed := 0.0
+
 func before_each():
+	_saved_speed = GameSettings.dialog_chars_per_second      # SettingsStore.apply mexe na velocidade do texto
 	GameSettings.run_intro = false
 	GameState.start_new_game()
 	GameState.rain_start_minute = -1
@@ -23,6 +26,7 @@ func after_each():
 	var bus := AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_mute(bus, false)
 	GameSettings.sound_enabled = true
+	GameSettings.dialog_chars_per_second = _saved_speed
 
 func _wait_until(cond: Callable, max_frames: int = 300) -> void:
 	var n := 0

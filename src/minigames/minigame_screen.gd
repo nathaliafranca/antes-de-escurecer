@@ -317,7 +317,7 @@ func _tick_frame(fps: float = 8.0) -> int:
 func _symbol(index: int, at: Vector2) -> void:
 	_canvas.draw_texture_rect_region(MinigameArt.tex(SYMBOLS), Rect2(at, Vector2(12, 12)), Rect2(index * 12, 0, 12, 12))
 
-## "← →" (ícones) mais o texto, centrados na linha de baixo.
+## as setas (ícones) mais o texto, centrados na linha de baixo.
 func _hint_arrows(label: String) -> void:
 	var w := FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 	var x := (480.0 - (w + 32.0)) / 2.0
