@@ -3,6 +3,8 @@ extends Area2D
 ## Algo com que o jogador pode interagir. Fica na camada de física 2.
 
 signal interacted(by: Node)
+## Emitido quando o item deste objeto vai para o inventário (e o objeto some do mapa).
+signal picked_up
 
 var data: InteractableData
 
@@ -33,6 +35,7 @@ func interact(by: Node) -> void:
 	if data.give_item != &"":
 		if GameState.inventory.add(data.give_item):
 			_say(data.lines)
+			picked_up.emit()
 			queue_free()
 		else:
 			_say(PackedStringArray(["Seu bolso está cheio."]))

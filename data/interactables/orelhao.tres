@@ -8,5 +8,5 @@ map_symbol = "o"
 id = &"orelhao"
 prompt = "Usar o orelhão"
 lines = PackedStringArray("O orelhão. Sem cartão telefônico, não tem trote.", "(Ligações: em breve.)")
-visual_rect = Rect2(-4, -14, 8, 20)
+visual_rect = Rect2(0, 0, 0, 0)
 color = Color(0.2, 0.75, 0.8, 1)

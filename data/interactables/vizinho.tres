@@ -8,5 +8,5 @@ map_symbol = "v"
 id = &"vizinho"
 prompt = "Olhar a casa do vizinho"
 lines = PackedStringArray("Casa do vizinho. Dá pra ouvir o cachorro rosnando lá dentro.", "Melhor não pular esse muro.")
-visual_rect = Rect2(-6, -24, 12, 16)
+visual_rect = Rect2(0, 0, 0, 0)
 color = Color(0.35, 0.5, 0.7, 1)

@@ -81,27 +81,30 @@ func test_remendos_aparecem_com_moderacao():
 
 # --- Borda, estruturas e grama ---
 
-func test_borda_do_mapa_e_mata_solida_e_arvore_isolada_continua_provisoria():
+func test_so_a_borda_do_mapa_vira_mata_solida_predios_e_arvores_vem_do_cenario():
 	var border := 0
 	for cell in plan.structures:
 		var piece: Dictionary = plan.structures[cell]
 		var is_edge: bool = cell.x == 0 or cell.y == 0 or cell.x == layout.size.x - 1 or cell.y == layout.size.y - 1
-		if piece.name.begins_with("mata_"):
-			border += 1
-			assert_true(is_edge, "mata só na borda %s" % cell)
-			assert_eq(piece.source, TerrainPlan.SOURCE_STREET)
-		elif piece.name == "placeholder_arvore":
-			assert_false(is_edge, "árvore isolada não fica na borda %s" % cell)
+		assert_true(piece.name.begins_with("mata_"), "só mata: %s" % piece.name)
+		assert_true(is_edge, "mata só na borda %s" % cell)
+		assert_eq(piece.source, TerrainPlan.SOURCE_STREET)
+		border += 1
 	assert_eq(border, 2 * 48 + 2 * 22, "todo o perímetro 48×24")
 
-func test_predios_seguem_provisorios_e_tem_grama_por_baixo():
+func test_blocos_de_predio_e_arvores_isoladas_viram_so_grama():
 	var predios := 0
-	for cell in plan.structures:
-		if plan.structures[cell].name == "placeholder_predio":
+	var arvores := 0
+	for cell in layout.cells:
+		if layout.cells[cell] == 3:
 			predios += 1
 			assert_true(plan.grass.has(cell), "grama sob o prédio %s" % cell)
-			assert_eq(layout.cells[cell], 3)
+			assert_false(plan.structures.has(cell), "sem tile provisório de prédio")
+		elif layout.cells[cell] == 4 and not plan.structures.has(cell):
+			arvores += 1
+			assert_true(plan.grass.has(cell), "grama sob a árvore %s" % cell)
 	assert_eq(predios, 6 * (10 + 12 + 8))
+	assert_eq(arvores, 11, "as 11 árvores isoladas do mapa")
 
 func test_toda_celula_do_mapa_e_coberta_exatamente_uma_vez_no_chao():
 	for cell in layout.cells:
