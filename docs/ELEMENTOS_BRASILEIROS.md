@@ -1,5 +1,7 @@
 # Elementos brasileiros — lista de acompanhamento
 
+🟦 [Expressões em diálogo](../art_source/expressoes/expressoes.html) · Mãe, vó, Seu Zé e vizinha com expressões normal, séria e alegre revisadas. Integração pendente.
+
 Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **pedir arte** e **marcar o que já entrou**.
 
 🟦 Abertura, primeiro café das férias e descobertas em casa. [Prévia](../art_source/manha/previa.png) para avaliação. Integração no Godot pendente.
