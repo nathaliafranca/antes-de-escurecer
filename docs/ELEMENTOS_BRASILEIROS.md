@@ -55,6 +55,9 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 
 **Clubes (escolher quais entram):** ⬜ Flamengo · ⬜ Corinthians · ⬜ Palmeiras · ⬜ São Paulo · ⬜ Santos · ⬜ Vasco · ⬜ Grêmio · ⬜ Internacional · ⬜ Cruzeiro · ⬜ Atlético-MG · ⬜ Fluminense · ⬜ Botafogo · ⬜ (outros: ______)
 
+
+🟦 **[Álbum de férias](../art_source/album/previa.png)** · Três páginas com 24 figurinhas de chiclete e selos de conclusão.
+
 ---
 
 ### Calçados de férias
