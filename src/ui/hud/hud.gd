@@ -37,6 +37,7 @@ func _ready() -> void:
 	GameState.inventory.changed.connect(_update_quest)
 	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
 	GameState.shopping.state_changed.connect(func(_s): _update_quest())
+	GameState.morning.changed.connect(_update_quest)
 	GameState.chore.state_changed.connect(func(_s): _update_quest(); _update_prompt())
 	GameState.inventory.changed.connect(_update_prompt)
 	GameState.chinelo.state_changed.connect(func(_s): _update_prompt())
@@ -62,7 +63,7 @@ func _update_prompt() -> void:
 		prompt.text = "E: %s" % _target.get_prompt()
 
 func _update_quest() -> void:
-	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping)
+	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping, GameState.morning)
 	quest_label.visible = not objectives.is_empty()
 	quest_label.text = ObjectiveList.as_text(objectives)
 

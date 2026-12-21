@@ -10,3 +10,6 @@ var cutscene_time_scale := 1.0
 ## Grava e recarrega o progresso (cartões do orelhão e eventos do caderno) em user://save.json.
 ## Os testes desligam, para não misturar progresso entre eles.
 var persist_progress := true
+
+## O jogo começa pela primeira manhã (quarto e café). Os testes desligam, a não ser nos da manhã.
+var run_intro := true

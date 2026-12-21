@@ -5,6 +5,8 @@ extends Node2D
 ## y-sort pela base (o jogador entra aqui enquanto estiver dentro).
 
 signal exit_requested
+## A criança saiu por uma porta lateral para outra sala (id da sala, onde aparece lá).
+signal room_exit_requested(to: StringName, spawn: Vector2)
 
 const INTERACTABLE_SCENE := preload("res://src/components/interactable.tscn")
 const BACKDROP := Color("2A1F3A")
@@ -28,9 +30,13 @@ func setup(room: InteriorData) -> void:
 	background.position = -room.offset
 	background.size = SCREEN
 	background.color = BACKDROP
+	_build_backdrop()
 	_build_floor()
-	_build_walls()
-	_build_exit()
+	if data.exits.is_empty():
+		_build_walls()
+		_build_exit()
+	else:
+		_build_room_walls()
 	for item in room.props:
 		if item.kind == "npc":
 			_add_npc(item)
@@ -41,7 +47,47 @@ func setup(room: InteriorData) -> void:
 func npc(npc_id: StringName) -> NpcActor:
 	return npcs.get(npc_id)
 
+## Sala desenhada numa imagem só: o fundo cobre a tela (a sala fica em `offset`).
+func _build_backdrop() -> void:
+	if data.backdrop == "":
+		return
+	var sprite := Sprite2D.new()
+	sprite.name = "Backdrop"
+	sprite.texture = load(data.backdrop)
+	sprite.centered = false
+	sprite.position = -data.offset
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	move_child(sprite, background.get_index() + 1)
+
+## Paredes ao redor do piso, móveis sólidos e as portas laterais.
+func _build_room_walls() -> void:
+	var f := data.floor_rect
+	var t := WALL_THICKNESS
+	_add_wall(Rect2(f.position.x - t, f.position.y - t, f.size.x + 2 * t, t))
+	_add_wall(Rect2(f.position.x - t, f.end.y, f.size.x + 2 * t, t))
+	_add_wall(Rect2(f.position.x - t, f.position.y, t, f.size.y))
+	_add_wall(Rect2(f.end.x, f.position.y, t, f.size.y))
+	for block in data.blocks:
+		_add_wall(block)
+	for e in data.exits:
+		var area := Area2D.new()
+		area.collision_layer = 0
+		area.collision_mask = 1
+		var shape := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = e["rect"].size
+		shape.shape = box
+		shape.position = e["rect"].get_center()
+		area.add_child(shape)
+		add_child(area)
+		var to: StringName = e["to"]
+		var spawn: Vector2 = e["spawn"]
+		area.body_entered.connect(func(body: Node2D): if body is Player: room_exit_requested.emit(to, spawn))
+
 func _build_floor() -> void:
+	if data.tileset_path == "":
+		return
 	var tile_set := load(data.tileset_path) as TileSet
 	floor_layer.tile_set = tile_set
 	var names := TileNames.index(tile_set, 0)

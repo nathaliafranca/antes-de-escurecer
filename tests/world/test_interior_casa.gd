@@ -185,7 +185,7 @@ func test_sala_montada_chao_objetos_personagens_e_paredes():
 	var names: Array = []
 	for c in inter.entities.get_children():
 		names.append(String(c.name))
-	for n in ["sofa_florido", "tv_tubo", "mesa_cafe", "geladeira_imas", "mae", "avo", "Player"]:
+	for n in ["sofa_florido", "tv_tubo", "mesa_xadrez", "geladeira_imas", "mae", "avo", "Player"]:
 		assert_true(n in names, n)
 	assert_eq(inter.walls.get_child_count(), 6)
 	assert_eq(inter.npcs.size(), 2)
@@ -197,8 +197,9 @@ func test_os_objetos_com_texto_os_dois_personagens_e_os_dois_novos_tem_interacao
 	for c in manager.interior.objects.get_children():
 		ids.append(String(c.data.id))
 	ids.sort()
-	assert_eq(ids, ["casa:avo", "casa:filtro_barro", "casa:fogao", "casa:geladeira", "casa:mae",
-			"casa:mesa_cafe", "casa:radio_relogio", "casa:sofa", "casa:telefone", "casa:tv", "casa:ventilador"])
+	assert_eq(ids, ["casa:avo", "casa:cadeira_cafe", "casa:filtro_barro", "casa:fogao", "casa:geladeira", "casa:mae",
+			"casa:mesa_cafe", "casa:pia", "casa:porta_quarto", "casa:radio_relogio", "casa:sofa", "casa:telefone",
+			"casa:tv", "casa:ventilador"])
 	for c in manager.interior.objects.get_children():
 		assert_eq(c.data.visual_rect.size, Vector2.ZERO, "sem retângulo provisório")
 

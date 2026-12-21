@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://src/neighborhood/evening_call_controller.gd" id="23"]
 [ext_resource type="Script" path="res://src/phone/phone_screen.gd" id="24"]
 [ext_resource type="Script" path="res://src/phone/phone_controller.gd" id="25"]
+[ext_resource type="Script" path="res://src/quests/morning_controller.gd" id="26"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -106,3 +107,6 @@ script = ExtResource("24")
 
 [node name="PhoneController" type="Node" parent="."]
 script = ExtResource("25")
+
+[node name="MorningController" type="Node" parent="."]
+script = ExtResource("26")

@@ -14,6 +14,11 @@ var grid: Array = []
 ## Cada item: {id, kind ("prop"|"npc"), asset, base: Vector2, canvas: Vector2i,
 ##             footprint: Rect2 (canvas), frame: Vector2i (npc), interaction_id, interaction_rect: Rect2}
 var props: Array[Dictionary] = []
+## Salas desenhadas numa imagem só (ex.: o quarto): fundo 480×270 sem tiles, retângulos sólidos e
+## saídas laterais {rect, to, spawn}. Sem `exits`, a sala usa a saída de baixo para a rua.
+var backdrop := ""
+var blocks: Array[Rect2] = []
+var exits: Array[Dictionary] = []
 
 static func for_area(area_id: StringName) -> InteriorData:
 	return load_file("res://data/interiors/%s.json" % area_id)
@@ -35,11 +40,16 @@ static func from_dict(raw: Dictionary) -> InteriorData:
 	d.size = _v2i(raw["size"])
 	d.offset = Vector2(_v2i(raw["offset"]))
 	d.spawn = Vector2(_v2i(raw["spawn"]))
-	d.exit_rect = _rect(raw["exit"])
+	d.exit_rect = _rect(raw["exit"]) if raw.has("exit") else Rect2()
 	d.floor_rect = _rect(raw["floor"])
-	d.tileset_path = raw["tileset"]
-	d.grid = raw["grid"]
-	for p in raw["props"]:
+	d.tileset_path = raw.get("tileset", "")
+	d.grid = raw.get("grid", [])
+	d.backdrop = raw.get("backdrop", "")
+	for b in raw.get("blocks", []):
+		d.blocks.append(_rect(b))
+	for e in raw.get("exits", []):
+		d.exits.append({"rect": _rect(e["rect"]), "to": StringName(e["to"]), "spawn": Vector2(_v2i(e["spawn"]))})
+	for p in raw.get("props", []):
 		var item := {
 			"id": StringName(p["id"]),
 			"kind": p["kind"],

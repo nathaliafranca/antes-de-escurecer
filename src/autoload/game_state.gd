@@ -12,6 +12,8 @@ var day := 1
 var chore: ChoreQuest
 ## Cartões do orelhão (coleção, seleção e saldo de cada um) e os eventos para o caderno de férias.
 var phone: PhoneCards
+## A primeira manhã (quarto, rosto, café, pedido para brincar).
+var morning: MorningState
 var notebook_events: Array[StringName] = []
 ## A chuva (WeatherModel) e como a criança está (molhada).
 var weather: WeatherModel
@@ -42,6 +44,8 @@ func _ready() -> void:
 	chore = ChoreQuest.new()
 	phone = PhoneCards.new()
 	phone.changed.connect(save_progress)
+	morning = MorningState.new()
+	morning.changed.connect(save_progress)
 	weather = WeatherModel.new()
 	weather.ramp_seconds = BALANCE.rain_ramp_seconds
 	weather.dry_seconds = BALANCE.puddle_dry_seconds
@@ -55,19 +59,23 @@ func _ready() -> void:
 	EventBus.mother_called.connect(func(_r): mother_calls_today += 1)
 	patience.changed.connect(_on_patience_changed)
 	EventBus.time_changed.connect(_on_time_changed)
+	inventory.changed.connect(save_progress)
+	chore.state_changed.connect(func(_s): save_progress())
+	shopping.state_changed.connect(func(_s): save_progress())
 
 ## Começa um jogo do zero: dia 1, inventário vazio, chinelo bom.
 func start_new_game() -> void:
+	_suspend_save = true       # começar do zero não pode apagar o save antes de ele ser recarregado
 	day = 1
 	inventory.clear()
 	chinelo.reset()
 	shopping.reset()
 	house.reset()
-	_suspend_save = true       # começar do zero não pode apagar o save antes de ele ser recarregado
 	phone.reset()
 	notebook_events.clear()
-	_suspend_save = false
+	morning.reset(GameSettings.run_intro)
 	_begin_day()
+	_suspend_save = false
 
 ## Passa para o dia seguinte. Mantém inventário e missões; reinicia relógio e paciência.
 func start_new_day() -> void:
@@ -156,10 +164,34 @@ func export_progress() -> Dictionary:
 	var events: Array = []
 	for e in notebook_events:
 		events.append(String(e))
-	return {"phone": phone.to_dict(), "notebook": events}
+	var items := {}
+	for id in inventory.items():
+		items[String(id)] = inventory.count(id)
+	return {"phone": phone.to_dict(), "notebook": events, "morning": morning.to_dict(),
+			"chore": String(chore.state), "inventory": items,
+			"shopping": {"state": String(shopping.state), "ending": String(shopping.ending), "change": shopping.change_cents},
+			"beans": house.beans_discovered}
 
 func import_progress(data: Dictionary) -> void:
+	_suspend_save = true
 	phone.from_dict(data.get("phone", {}))
+	if data.has("morning"):
+		morning.from_dict(data["morning"])
+	if data.has("chore"):
+		chore.state = StringName(data["chore"])
+		chore.state_changed.emit(chore.state)
+	if data.has("inventory"):
+		inventory.clear()
+		for id in data["inventory"]:
+			inventory.add(StringName(id), int(data["inventory"][id]))
+	var sh: Dictionary = data.get("shopping", {})
+	if not sh.is_empty():
+		shopping.state = StringName(sh.get("state", "not_started"))
+		shopping.ending = StringName(sh.get("ending", ""))
+		shopping.change_cents = int(sh.get("change", 0))
+		shopping.state_changed.emit(shopping.state)
+	house.beans_discovered = bool(data.get("beans", false))
+	_suspend_save = false
 	notebook_events.clear()
 	for e in data.get("notebook", []):
 		notebook_events.append(StringName(str(e)))
