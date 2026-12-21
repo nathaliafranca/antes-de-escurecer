@@ -87,6 +87,12 @@ Tudo que dá cara de Brasil de 2005 ao jogo. Serve para **anotar ideias**, **ped
 | 🟦 | Espada-de-são-jorge | prop | P1 | Vaso na porta das casas |
 | ⬜ | Cachorro | animal | P2 | O cachorro do vizinho (evento da bola) e vira-latas pela rua |
 
+### Dentro do orelhão
+
+🟦 [Adesivos e discagem](../art_source/orelhao/previa.png) · Padaria Pão Quente, Açougue do Neco, Venda Sol e lembrete do 9090. No [protótipo offline](../art_source/orelhao/discagem.html), ampliar o adesivo deixa a discagem por conta de quem joga.
+
+🟦 [Cartão telefônico usado](../art_source/orelhao/colecao.png) · Seis estampas e um ícone de inventário. A descoberta na rua, o saldo e as conversas ainda precisam entrar no jogo.
+
 ## 5. Brincadeiras
 
 🟦 [Enxurrada de verão](../art_source/chuva/temporal.gif) · Estudo animado de chuva, poças e correnteza junto ao meio-fio. Evento ainda sem regras implementadas. Fora da contagem de itens.
