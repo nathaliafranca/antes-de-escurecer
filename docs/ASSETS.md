@@ -57,6 +57,8 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Praça | coreto/banco, canteiros | P2 |
 
 ### 3.3 Props de rua (o que dá cara de Brasil)
+
+**Registro de licenças · bairro** — Cachorro no portão, vizinha varrendo, galinha, varal, luzes e carrinho de picolé. `art_source/bairro`, `assets/fx/bairro`, `assets/sprites/npcs/bairro`. Codex (IA), pixel art original por código e adaptação do acervo de Antes de Escurecer. Licença do projeto. 2026-12-20.
 | Asset | Prio |
 |---|---|
 | **Orelhão** (azul-turquesa/laranja, 2 versões) | P0 |
