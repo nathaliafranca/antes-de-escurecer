@@ -24,12 +24,14 @@ var step_label: Label
 var other_titles: Array[String] = []
 var patience_view: PatienceBar
 var energy_bar: EnergyBar
-@onready var call_banner: Label = $CallBanner
-@onready var summons_label: Label = $SummonsLabel
+## O recado da mãe (retrato, mensagem e segundos). Substitui os textos soltos antigos.
+var call_card: CallCard
 
 var _target: Interactable
 var _dialog_open := false
-var _banner_id := 0
+## Nos interiores o cartão de missão desce 162 px (y 228): fica abaixo da sala e do quarto.
+const INTERIOR_MISSION_SHIFT := Vector2(0, 162)
+const CALL_HOLD := 5.0         # quanto tempo o recado sem prazo fica na tela
 
 func _ready() -> void:
 	EventBus.interaction_target_changed.connect(_on_target_changed)
@@ -43,7 +45,7 @@ func _ready() -> void:
 	EventBus.mother_called.connect(_on_mother_called)
 	EventBus.summons_started.connect(_on_summons_started)
 	EventBus.summons_ended.connect(_on_summons_ended)
-	EventBus.day_started.connect(func(_d): call_banner.visible = false; summons_label.visible = false; _on_time_changed(GameClock.model.whole_minutes()))
+	EventBus.day_started.connect(func(_d): _hide_call(); _on_time_changed(GameClock.model.whole_minutes()))
 	GameState.patience.changed.connect(_on_patience_changed)
 	GameState.inventory.changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
@@ -69,15 +71,21 @@ func _on_target_changed(target: Interactable) -> void:
 func _set_dialog_open(value: bool) -> void:
 	_dialog_open = value
 	_update_prompt()
+	_update_quest()           # o cartão de missão sai de cena durante diálogos, lojas e telas
 
 func _update_prompt() -> void:
-	var show_prompt := _target != null and is_instance_valid(_target) and not _dialog_open
+	var show_prompt := _target != null and is_instance_valid(_target) and not _dialog_open \
+			and not GameState.sleeping and not GameClock.day_over
 	prompt.visible = show_prompt
 	if show_prompt:
 		prompt.text = "E: %s" % _target.get_prompt()
 
 ## Cartão de missão (ui_missao 152×42) e barra de energia, criados por código.
 func _build_extras() -> void:
+	call_card = CallCard.new()
+	add_child(call_card)
+	EventBus.area_changed.connect(_on_area_changed)
+	call_card.visibility_changed.connect(func(): inventory_bar.visible = not call_card.visible)
 	energy_bar = EnergyBar.new()
 	energy_bar.name = "EnergyBar"
 	energy_bar.position = Vector2(7, 24)
@@ -133,7 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## ativa o cartão some. Missões cumpridas saem da lista sozinhas (o estado muda, a lista muda).
 func _update_quest() -> void:
 	var objectives := ObjectiveList.active(GameState.chinelo, GameState.chore, GameState.inventory, GameState.shopping, GameState.morning, GameState.garden)
-	quest_label.visible = not objectives.is_empty()
+	quest_label.visible = not objectives.is_empty() and not _dialog_open
 	if mission_card != null:
 		mission_card.visible = quest_label.visible
 		step_label.visible = quest_label.visible
@@ -217,29 +225,42 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 	return slot
 
 func _process(_delta: float) -> void:
-	if summons_label.visible:
-		summons_label.text = "A mãe está chamando! %ds" % ceili(GameState.summons.remaining)
+	if call_card != null and call_card.is_active() and GameState.summons.active:
+		call_card.set_seconds(ceili(GameState.summons.remaining))
 
 func _on_mother_called(reason: StringName) -> void:
 	# Texto provisório.
-	_show_banner("Mãe: \"Eu tô ficando sem paciência com você!\"" if reason == &"patience" \
-			else "Mãe: \"Já tá escurecendo, hein! Daqui a pouco é pra entrar!\"")
+	if reason == &"patience":
+		_show_call("Eu tô ficando sem paciência com você!", -1, &"serio", CALL_HOLD)
+	else:
+		_show_call("Já tá escurecendo, hein! Daqui a pouco é pra entrar!", -1, &"normal", CALL_HOLD)
 
 func _on_summons_started(_window: float) -> void:
-	summons_label.visible = true
 	var reason: String = GameState.summons_reason.get("text", "Vem cá um minutinho!")
-	_show_banner("Mãe: \"%s\"" % reason)
+	_show_call(reason, ceili(GameState.summons.remaining))
 
 func _on_summons_ended(obeyed: bool) -> void:
-	summons_label.visible = false
-	if not obeyed:
-		_show_banner("Mãe: \"Eu chamei três vezes! Depois não reclama.\"")
+	if obeyed:
+		_hide_call()
+	else:
+		_show_call("Eu chamei três vezes! Depois não reclama.", -1, &"serio", CALL_HOLD)
 
-func _show_banner(text: String) -> void:
-	call_banner.text = text
-	call_banner.visible = true
-	_banner_id += 1
-	var id := _banner_id
-	await get_tree().create_timer(5.0).timeout
-	if id == _banner_id and is_instance_valid(call_banner):
-		call_banner.visible = false
+## Todo chamado da mãe usa o mesmo cartão. A fileira de itens fica escondida enquanto ele aparece.
+func _show_call(text: String, left: int = -1, mood: StringName = &"normal", hold: float = 0.0) -> void:
+	call_card.show_call(text, left, mood, hold)
+	inventory_bar.visible = false
+
+func _on_area_changed(area_id: StringName) -> void:
+	var shift := Vector2.ZERO if area_id == AreaManager.STREET else INTERIOR_MISSION_SHIFT
+	if mission_card == null:
+		return
+	mission_card.position = MISSION_AT + shift
+	quest_label.position = MISSION_AT + Vector2(9, 1) + shift
+	step_label.position = MISSION_AT + Vector2(9, 15) + shift
+	more_label.position = MISSION_AT + Vector2(112, 1) + shift
+
+func _hide_call() -> void:
+	if call_card != null:
+		call_card.hide_call()
+	if inventory_bar != null:
+		inventory_bar.visible = true

@@ -82,9 +82,9 @@ func test_tela_ignora_a_tecla_logo_apos_aparecer():
 	assert_eq(GameState.day, 1)
 
 func test_hud_mostra_o_aviso_da_mae():
-	var banner: Label = street.get_node("HUD/CallBanner")
-	assert_false(banner.visible)
+	var card: CallCard = street.get_node("HUD/CallCard")
+	assert_false(card.visible)
 	GameClock.tick(410.0)
 	await wait_physics_frames(1)
-	assert_true(banner.visible)
-	assert_string_contains(banner.text, "escurecendo")
+	assert_true(card.visible)
+	assert_string_contains(card.message, "escurecendo")

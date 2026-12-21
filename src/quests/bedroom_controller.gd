@@ -151,6 +151,8 @@ func _sleep_scene() -> void:
 	var interior := (_street.get_node("AreaManager") as AreaManager).interior
 	player.begin_cutscene()
 	player.visible = false
+	GameState.sleeping = true
+	EventBus.interaction_target_changed.emit(null)
 	var appearance := GameState.appearance()
 	_sleeper = Sprite2D.new()
 	_sleeper.texture = KidSprites.clip_sheet(appearance, &"dormir", [&"body", &"eyes", &"hair_front"])
@@ -191,6 +193,7 @@ func _sleep_scene() -> void:
 
 ## Um dia novo: desfaz a cena de dormir, a luz volta e a criança acorda dizendo a fala da soneca.
 func _on_day_started(_day: int) -> void:
+	GameState.sleeping = false
 	if _sleeper == null:
 		return
 	if is_instance_valid(_sleeper):
