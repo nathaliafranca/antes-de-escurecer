@@ -119,3 +119,6 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 - `char_player_segurar_haste` nas poses de costas, esquerda e direita (hoje só a de frente; nas outras o guarda-chuva aparece sem a mão no cabo).
 - Bia e Dudu sentados no balanço (para ocuparem o outro lugar com o relógio independente) e a turma se abrigando na chuva em pose própria.
 - Conferir o encaixe da criança sentada no balanço, no escorregador e no gira-gira com o recorte final (hoje usa o último quadro de "sentar").
+
+## Portas da casa — pendência para o Codex
+- Porta do banheiro e porta do quarto na parede da esquerda da casa (8×34 cada, em (-1,107) e (-1,147) do interior). Hoje são placeholders de engenharia em `assets/placeholder/porta_*_casa.png`; a interação já existia, mas sem desenho.
