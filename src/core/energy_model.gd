@@ -28,6 +28,10 @@ func reset() -> void:
 	value = max_value
 	changed.emit()
 
+## Acorda com `amount` de energia (o jogo de verdade começa abaixo do máximo).
+func wake_up(amount: float) -> void:
+	_apply_value(amount)
+
 func drain_walk(seconds: float) -> void:
 	_apply_value(value - seconds * walk_drain)
 

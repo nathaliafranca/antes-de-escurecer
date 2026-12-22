@@ -34,7 +34,7 @@ const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 const HOLD := &"brincar"
 const MODAL := &"brincar"
 ## Cada brincadeira gasta isto de energia e passa este tanto de minutos do jogo (PROPOSTAS).
-const ENERGY_COST := 6.0
+const ENERGY_COST := 4.0               # um pequeno custo por brincadeira (proposta do Codex: 4)
 const MINUTES_PER_GAME := 15
 const MIN_ENERGY := 10.0
 

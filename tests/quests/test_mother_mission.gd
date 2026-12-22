@@ -98,7 +98,7 @@ func test_jogar_o_lixo_e_contar_pra_mae_aumenta_a_paciencia():
 	await _close_dialog()
 	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.REWARDED)
-	assert_almost_eq(GameState.patience.value, antes + 20.0, 1.0)
+	assert_almost_eq(GameState.patience.value, antes + GameState.BALANCE.chore_patience_reward, 1.0)
 	await _close_dialog()
 
 func test_depois_de_recompensada_a_mae_so_manda_brincar():
@@ -122,7 +122,7 @@ func test_atender_o_chamado_sobe_a_paciencia():
 	GameState.start_summons()
 	await _enter_house()
 	assert_false(GameState.summons.active)
-	assert_almost_eq(GameState.patience.value, antes + 10.0, 1.0)
+	assert_almost_eq(GameState.patience.value, antes + GameState.BALANCE.summons_obeyed_reward, 1.0)
 	assert_string_contains(_dialog_text(), "Demorou")
 	assert_false(street.get_node("HUD/CallCard").visible)
 	assert_true(street.get_node("HUD/InventoryBar").visible, "os itens voltam")

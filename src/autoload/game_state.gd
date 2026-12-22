@@ -167,6 +167,8 @@ func _begin_day() -> void:
 	patience.reset(BALANCE.patience_start)
 	chore.reset()
 	energy.reset()
+	if GameSettings.start_day_at_home:
+		energy.wake_up(BALANCE.energy_start_morning)      # acorda com 72: o café, a água e os doces fazem o resto
 	weather.reset()
 	mother_calls_today = 0
 	evening_called = false

@@ -283,6 +283,7 @@ func _have_breakfast(token: int) -> void:
 	await get_tree().create_timer(1.6 / _speed()).timeout
 	if token != _token:
 		return
+	GameState.energy.recover(GameState.BALANCE.energy_food)        # o café da manhã: +20 (72 → 92)
 	var name: String = MorningState.MEAL_NAMES[GameState.morning.meal]
 	_narrate(["%s, com a vó contando causo e a mãe mexendo a panela." % name, "Hmm! Delícia."])
 	await EventBus.dialog_finished

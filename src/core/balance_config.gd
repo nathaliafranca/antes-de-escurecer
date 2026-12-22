@@ -23,7 +23,7 @@ extends Resource
 
 @export_group("Tarefa da mãe")
 ## Paciência que a mãe ganha quando o jogador leva o lixo e conta pra ela.
-@export var chore_patience_reward: float = 20.0
+@export var chore_patience_reward: float = 8.0
 
 @export_group("Chamado da mãe no portão")
 @export var summons_per_day: int = 2
@@ -76,9 +76,11 @@ extends Resource
 ## Com a energia zerada a criança anda a 80% (nunca trava).
 @export var energy_empty_speed: float = 0.8
 ## Recuperação: água (com espera), manga, comida, doce e picolé.
-@export var energy_water: float = 8.0
+@export var energy_water: float = 6.0
+## A energia ao acordar (a barra não começa cheia: o café fecha o resto). Proposta do Codex.
+@export var energy_start_morning: float = 72.0
 @export var energy_water_cooldown_seconds: float = 20.0
-@export var energy_mango: float = 15.0
-@export var energy_food: float = 30.0
-@export var energy_sweet: float = 8.0
-@export var energy_popsicle: float = 12.0
+@export var energy_mango: float = 12.0
+@export var energy_food: float = 20.0
+@export var energy_sweet: float = 6.0
+@export var energy_popsicle: float = 10.0
