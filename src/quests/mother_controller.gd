@@ -39,7 +39,7 @@ func _talk_to_mother() -> void:
 	if GameState.morning.is_active():
 		match GameState.morning.stage:
 			MorningState.WOKE:
-				_say(["\"Bom dia, meu bem! Lava o rosto na pia e vem tomar café.\""])
+				_say(["\"Bom dia, meu bem! Vai ao banheiro: %s. Depois vem tomar café.\"" % MorningState.HYGIENE_NAMES[GameState.morning.next_hygiene()]])
 			MorningState.WASHED:
 				_say(["\"Senta aí que o café tá na mesa.\""])
 			_:
@@ -65,15 +65,18 @@ func _enter_house() -> void:
 	if GameState.morning.is_active():
 		return        # a mãe da primeira manhã é do MorningController (o lixo só vem depois do café)
 	var lines: Array[String] = []
-	# 0) Fim do dia: depois do primeiro chamado das 18h, voltar para casa encerra o dia.
-	if GameState.evening_called:
+	# 0) A noite: depois do primeiro chamado das 18h, voltar para casa começa a rotina da noite
+	#    (jantar, banho, dentes e reza) e não dá mais para voltar à rua.
+	if GameState.evening_called or GameState.night.active:
 		if GameState.summons.answer():
-			EventBus.summons_ended.emit(true)
+			EventBus.summons_ended.emit(true)           # encerra o aviso sem perda de paciência
 		GameState.summons_reason = {}
+		if not GameState.night.active:
+			GameState.night.start()
+			GameState.save_progress()
 		_mood = &"alegre"
 		lines.append("\"Que bom que você veio! O jantar já tá na mesa.\"")
-		lines.append("\"Lava as mãos antes de sentar, meu bem.\"")
-		_pending_end = &"home"
+		lines.append("\"Janta, toma banho, escova os dentes e reza antes de dormir, meu bem.\"")
 		_say(lines)
 		return
 	# 1) A mãe estava chamando (sempre por um motivo) e o jogador veio.

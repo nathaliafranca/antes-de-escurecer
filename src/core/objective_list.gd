@@ -16,12 +16,16 @@ static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventor
 		ChoreQuest.DONE:
 			out.append({"id": &"lixo", "priority": 2, "title": "Lixo jogado", "step": "Contar pra mãe"})
 	if morning != null and morning.is_active():
-		var step := "Ir à cozinha e lavar o rosto na pia"
+		var step := "Banheiro: %s" % MorningState.HYGIENE_NAMES.get(morning.next_hygiene(), "higiene")
 		if morning.stage == MorningState.WASHED:
 			step = "Sentar à mesa e tomar café"
 		elif morning.stage == MorningState.ATE:
 			step = "Pedir pra brincar"
-		out.append({"id": &"manha", "priority": 0, "title": "Primeira manhã", "step": step})
+		out.append({"id": &"manha", "priority": 0, "title": "Primeira manhã" if GameState.day <= 1 else "Bom dia", "step": step})
+	if GameState.night != null and GameState.night.active:
+		var night_steps := {&"jantar": "Jantar na cozinha", &"banho": "Tomar banho no banheiro",
+				&"dentes": "Escovar os dentes no banheiro", &"reza": "Rezar na cama e dormir"}
+		out.append({"id": &"noite", "priority": -1, "title": "Hora de dormir", "step": night_steps.get(GameState.night.next_step(), "Dormir")})
 	if garden != null and garden.is_active():
 		var garden_step := "Falar com a vó"
 		if garden.stage == GardenMission.HAS_CAN:

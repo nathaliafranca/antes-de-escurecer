@@ -1,0 +1,12 @@
+{
+ "id": "banheiro",
+ "size": [192, 136],
+ "offset": [144, 67],
+ "spawn": [96, 112],
+ "backdrop": "res://assets/fx/pracinha/fx_banheiro.png",
+ "backdrop_local": true,
+ "floor": [6, 70, 180, 58],
+ "blocks": [[10, 50, 52, 34], [76, 56, 34, 40], [112, 30, 72, 62]],
+ "exits": [{"rect": [80, 126, 32, 10], "to": "casa", "spawn": [26, 166]}],
+ "props": []
+}

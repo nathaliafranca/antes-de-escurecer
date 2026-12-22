@@ -134,7 +134,26 @@ func _open_wardrobe() -> void:
 
 # --- cama: dormir até amanhã ---
 
+const PRAYER := ["Jesus, obrigado por mais um dia de férias.", "Abençoa a mãe, a vó e o bairro todo.", "E que amanhã tenha picolé. Amém."]
+
 func _lie_down() -> void:
+	var night := GameState.night
+	if GameState.morning.is_active():
+		EventBus.dialog_requested.emit(PackedStringArray(["Agora não: primeiro a higiene e o café da manhã."]))
+		return
+	if night.active:
+		var next := night.next_step()
+		if next != &"reza":
+			EventBus.dialog_requested.emit(PackedStringArray(["Ainda não: antes de dormir, preciso %s." % NightState.STEP_NAMES[next]]))
+			return
+		_busy = true
+		EventBus.dialog_requested.emit(PackedStringArray(PRAYER))       # reza antes de dormir (sem penalidade)
+		await EventBus.dialog_finished
+		night.do_step(&"reza")
+		GameState.save_progress()
+		await _sleep_scene()
+		_busy = false
+		return
 	_busy = true
 	var menu := _street.get_node("ChoiceMenu") as ChoiceMenu
 	var pick := await menu.ask(["Dormir até amanhã", "Agora não"] as Array[String])

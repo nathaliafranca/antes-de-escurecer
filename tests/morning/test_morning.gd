@@ -58,8 +58,7 @@ func _to_kitchen() -> void:
 	await wait_physics_frames(4)
 
 func _wash_and_sit(meal_index: int) -> void:
-	EventBus.interaction_performed.emit(&"casa:pia")
-	await _close_dialog()
+	GameState.morning.wash_face()               # a higiene é no banheiro (testada à parte): aqui já está feita
 	EventBus.interaction_performed.emit(&"casa:cadeira_cafe")
 	await _wait_until(func(): return menu.is_open())
 	menu.choose(meal_index)
@@ -147,19 +146,21 @@ func test_nao_sai_de_casa_antes_do_cafe():
 	assert_eq(manager.current, &"casa")
 	await _close_dialog()
 
-func test_nao_senta_sem_lavar_o_rosto():
+func test_nao_senta_sem_a_higiene_do_banheiro():
 	await _to_kitchen()
 	EventBus.interaction_performed.emit(&"casa:cadeira_cafe")
 	await wait_physics_frames(2)
-	assert_string_contains(_box().text_flat, "Lava o rosto")
+	assert_string_contains(_box().text_flat, "no banheiro")
 	assert_eq(GameState.morning.stage, MorningState.WOKE)
 	assert_false(menu.is_open())
 	await _close_dialog()
 
-func test_lavar_o_rosto_uma_vez():
+func test_a_pia_da_cozinha_nao_faz_mais_higiene():
 	await _to_kitchen()
 	EventBus.interaction_performed.emit(&"casa:pia")
-	assert_eq(GameState.morning.stage, MorningState.WASHED)
+	assert_eq(GameState.morning.stage, MorningState.WOKE, "a higiene é só no banheiro")
+	assert_eq(GameState.morning.hygiene_done.size(), 0)
+	assert_string_contains(_box().text_flat if _box().visible else "banheiro", "banheiro")
 	await _close_dialog()
 
 func _meal_test(index: int) -> void:

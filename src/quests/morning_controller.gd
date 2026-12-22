@@ -46,13 +46,19 @@ func _ready() -> void:
 	EventBus.area_entered.connect(_on_area_entered)
 	EventBus.interaction_performed.connect(_on_interaction)
 	EventBus.exit_blocked.connect(_on_exit_blocked)
-	EventBus.day_started.connect(func(_d): _cancel())
+	EventBus.day_started.connect(_on_day_started)
 	if not GameSettings.title_enabled:
 		_start_intro.call_deferred()      # sem menu (testes): começa direto no quarto
 
 ## O jogo começa no quarto, a não ser que a manhã já tenha passado (save) ou os testes a desliguem.
 func _start_intro() -> void:
 	begin(false)
+
+## Dia novo: solta tudo e, a partir do dia 2, acorda no quarto com a manhã de sempre (sem a introdução).
+func _on_day_started(day: int) -> void:
+	_cancel()
+	if GameSettings.start_day_at_home and day > 1:
+		_wake_scene = true
 
 ## Começa (ou retoma) a manhã: vai para o quarto se ela ainda não terminou. `wake_scene` = a cena de
 ## acordar (a mãe chama para o café), que a introdução pulada ou o "Continuar" não repetem.
@@ -89,9 +95,12 @@ func _build_bedroom() -> void:
 
 ## Cena de acordar: o pensamento do protagonista e a mãe chamando para o café. Depois, controle livre.
 func _wake_up() -> void:
-	EventBus.dialog_requested.emit(PackedStringArray(["Ainda bem que eu não fiquei de recuperação..."]))
+	if GameState.day <= 1:
+		EventBus.dialog_requested.emit(PackedStringArray(["Ainda bem que eu não fiquei de recuperação..."]))
+	else:
+		EventBus.dialog_requested.emit(PackedStringArray(["Mais um dia de férias! Primeiro o banheiro, depois o café."]))
 	await EventBus.dialog_finished
-	var lines: Array[String] = ["\"O CAFÉ TÁ NA MESA!\""]
+	var lines: Array[String] = ["\"O CAFÉ TÁ NA MESA! Mas antes, banheiro!\""]
 	EventBus.dialog_requested.emit(DialogLine.speech_lines(lines, &"mae", &"alegre"))
 
 func _set_window(open: bool) -> void:
@@ -121,6 +130,7 @@ func _build_kitchen() -> void:
 	_interior.add_interaction(&"pia", Rect2(232, 67, 34, 14), "Lavar o rosto")
 	_interior.add_interaction(&"cadeira_cafe", Rect2(256, 158, 24, 12), "Sentar pra tomar café")
 	_interior.add_interaction(&"porta_quarto", Rect2(4, 106, 14, 34), "Ir para o quarto")
+	_interior.add_interaction(&"porta_banheiro", Rect2(4, 146, 14, 34), "Ir ao banheiro")
 	if GameState.morning.is_active():
 		# só nesta manhã: a mãe ao fogão e a vó sentada à esquerda (os mesmos personagens, sem duplicar)
 		var mae := _interior.npc(&"mae")
@@ -173,6 +183,8 @@ func _on_interaction(id: StringName) -> void:
 			_narrate(["Gibis, um dicionário e o livro de contos que a vó empresta."])
 		&"casa:porta_quarto":
 			_manager.switch_room(&"quarto", Vector2(236, 123))
+		&"casa:porta_banheiro":
+			_manager.switch_room(&"banheiro", Vector2(96, 112))
 		&"casa:pia":
 			_wash()
 		&"casa:cadeira_cafe":
@@ -189,30 +201,55 @@ func _say_mother(lines: Array, mood: StringName = &"normal") -> void:
 func _wash() -> void:
 	if GameState.garden.stage in [GardenMission.HAS_CAN, GardenMission.FILLED]:
 		return        # a pia é do regador agora (GardenController)
-	if GameState.morning.wash_face():
-		EventBus.sfx_requested.emit(&"sfx_agua_pia")
-		_narrate(["Você lavou o rosto. Água geladinha, sono nenhum!"])
-	elif GameState.morning.is_active():
-		_narrate(["O rosto já tá limpinho."])
+	# a higiene (mãos, rosto, dentes, cabelo) é só no banheiro; a pia da cozinha é para a louça e o regador
+	if GameState.morning.is_active() or GameState.night.active:
+		_narrate(["A pia da cozinha é da louça. A higiene é no banheiro, meu bem."])
 	else:
 		_narrate(["A pia da cozinha, pingando de leve."])
 
 func _on_exit_blocked() -> void:
-	_say_mother(["\"Ei, primeiro o café da manhã, meu bem!\""], &"serio")
+	if GameState.night.active:
+		_say_mother(["\"Já é noite, meu bem! Hoje não sai mais.\""], &"serio")
+	else:
+		var next := GameState.morning.next_hygiene()
+		if next != &"":
+			_say_mother(["\"Antes de sair: %s no banheiro, meu bem!\"" % MorningState.HYGIENE_NAMES[next]], &"serio")
+		else:
+			_say_mother(["\"Ei, primeiro o café da manhã, meu bem!\""], &"serio")
 	var player := _street.player
 	player.position.y -= 16.0
 
 func _sit_down() -> void:
+	if GameState.night.active:
+		_have_dinner()
+		return
 	var m := GameState.morning
 	match m.stage:
 		MorningState.WOKE:
-			_say_mother(["\"Lava o rosto na pia antes de sentar, meu bem!\""], &"serio")
+			_say_mother(["\"Antes de sentar: %s no banheiro, meu bem!\"" % MorningState.HYGIENE_NAMES[m.next_hygiene()]], &"serio")
 		MorningState.WASHED:
 			_choose_meal()
 		MorningState.ATE:
 			pass
 		_:
 			_narrate(["Já tomei café. Barriga cheia!"])
+
+## O jantar da noite: um prato feito, a energia volta e o passo está cumprido.
+func _have_dinner() -> void:
+	var night := GameState.night
+	if night.next_step() != &"jantar":
+		_narrate(["Já jantei. Barriga cheia!"])
+		return
+	_busy = true
+	_narrate(["Arroz, feijão e um bifinho. A mãe serve, a vó conta causo.", "Hmm! Delícia."])
+	await EventBus.dialog_finished
+	if GameSettings.snack_animations:
+		await (_street.get_node("SnackAnimator") as SnackAnimator).play(&"lanche")
+	GameState.energy.recover(GameState.BALANCE.energy_food)
+	night.do_step(&"jantar")
+	GameState.save_progress()
+	_busy = false
+	_narrate(["Agora: tomar banho no banheiro."])
 
 func _choose_meal() -> void:
 	_busy = true

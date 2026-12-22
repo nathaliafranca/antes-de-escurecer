@@ -55,7 +55,7 @@ func _build_backdrop() -> void:
 	sprite.name = "Backdrop"
 	sprite.texture = load(data.backdrop)
 	sprite.centered = false
-	sprite.position = -data.offset
+	sprite.position = Vector2.ZERO if data.backdrop_local else -data.offset
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(sprite)
 	move_child(sprite, background.get_index() + 1)

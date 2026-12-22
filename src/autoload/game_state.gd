@@ -38,6 +38,14 @@ var records := MinigameRecords.new()
 var look := PlayerLook.new()
 ## O álbum de figurinhas (24 em 3 páginas), repetidas, selos. Vai para o save.
 var album := StickerAlbum.new()
+## A rotina da noite (jantar, banho, dentes, reza). Vai para o save.
+var night := NightState.new()
+## Onde a criança está agora (id da área; "rua" na rua). Os chamados da mãe só valem na rua.
+var area: StringName = &"rua"
+## A criança está dentro de casa (sala, quarto ou banheiro)? Sem chamado, contagem nem perda de paciência.
+var in_house: bool:
+	get:
+		return area != &"rua" and area != &"mercearia"
 ## A criança está dormindo na cama (a cena de dormir): some a dica de deitar. Não vai para o save.
 var sleeping := false
 ## Bia e Dudu estão no portão agora (dá para trocar figurinhas). Não vai para o save.
@@ -97,6 +105,7 @@ func _ready() -> void:
 	inventory.changed.connect(save_progress)
 	chore.state_changed.connect(func(_s): save_progress())
 	shopping.state_changed.connect(func(_s): save_progress())
+	EventBus.area_changed.connect(func(a): area = a)
 
 ## Começa um jogo do zero: dia 1, inventário vazio, chinelo bom.
 func start_new_game() -> void:
@@ -116,6 +125,8 @@ func start_new_game() -> void:
 	album.reset()
 	friends_nearby = false
 	sleeping = false
+	night.reset()
+	area = &"rua"
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false
@@ -124,10 +135,12 @@ func start_new_game() -> void:
 func start_new_day() -> void:
 	day += 1
 	_begin_day()
+	morning.reset(GameSettings.start_day_at_home)       # todo dia começa no quarto: higiene e café antes de sair
 	save_progress()
 
 func _begin_day() -> void:
 	shopping.start_day(day)
+	night.reset()
 	_last_minute = -1
 	_called_for_time = false
 	_called_for_patience = false
@@ -170,6 +183,8 @@ func tick_summons(real_seconds: float) -> void:
 
 ## A mãe chama no portão. Todo chamado tem motivo; sem motivo que faça sentido hoje, não chama.
 func start_summons(forced_reason: StringName = &"") -> void:
+	if in_house or night.active:
+		return            # dentro de casa a mãe conversa direto: nada de chamado, contagem ou perda de paciência
 	var minutes := int(GameClock.model.minutes)
 	var reason: Dictionary
 	if forced_reason != &"":
@@ -189,7 +204,7 @@ func _on_summons_expired() -> void:
 	EventBus.summons_ended.emit(false)
 
 func _on_time_changed(minutes: int) -> void:
-	if _last_minute >= 0 and minutes > _last_minute:
+	if _last_minute >= 0 and minutes > _last_minute and not in_house and not night.active:
 		patience.decay(minutes - _last_minute, BALANCE.patience_decay_per_game_hour)
 	_last_minute = minutes
 	if minutes % 30 == 0 and minutes > int(GameClock.model.start_minute):
@@ -206,7 +221,7 @@ func _on_time_changed(minutes: int) -> void:
 		if not summons.active:
 			start_summons()
 	var call_at := BALANCE.day_end_hour * 60 - BALANCE.mother_call_minutes_before_end
-	if not _called_for_time and minutes >= call_at:
+	if not _called_for_time and minutes >= call_at and not in_house:
 		_called_for_time = true
 		EventBus.mother_called.emit(&"time")
 
@@ -241,7 +256,7 @@ func export_progress() -> Dictionary:
 					"order": shopping.order.to_dict()},
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
-			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict(), "album": album.to_dict()}
+			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict(), "album": album.to_dict(), "night": night.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -271,6 +286,7 @@ func import_progress(data: Dictionary) -> void:
 	garden.from_dict(data.get("garden", {}))
 	mango.from_dict(data.get("mango", {}))
 	records.from_dict(data.get("records", {}))
+	night.from_dict(data.get("night", {}))
 	album.from_dict(data.get("album", {}))      # save antigo: álbum vazio; as figurinhas viram pacotes na mochila
 	look = PlayerLook.legacy()
 	if data.has("look"):

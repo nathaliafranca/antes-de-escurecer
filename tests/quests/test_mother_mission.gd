@@ -151,18 +151,17 @@ func test_antes_do_chamado_entrar_em_casa_nao_encerra_o_dia():
 	await _close_dialog()
 	assert_false(GameClock.day_over)
 
-func test_depois_do_chamado_das_18h_voltar_para_casa_encerra_o_dia_sem_falar_de_agua():
+func test_depois_do_chamado_das_18h_voltar_para_casa_comeca_a_rotina_da_noite_sem_falar_de_agua():
 	GameState.evening_called = true
 	await _enter_house()
 	assert_string_contains(_dialog_text(), "jantar")
 	assert_false(_dialog_text().contains("água"), "sem a mensagem de beber água")
-	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
+	assert_true(GameState.night.active, "a rotina da noite começou")
+	assert_eq(GameState.night.next_step(), &"jantar")
+	assert_false(GameClock.day_over, "o dia não acaba na hora: falta jantar, banho, dentes e reza")
 	await _close_dialog()
 	await wait_physics_frames(2)
-	assert_true(GameClock.day_over)
-	var screen: DayEndScreen = street.get_node("DayEndScreen")
-	assert_true(screen.visible)
-	assert_string_contains(screen.body_text, "quando a mãe chamou")
+	assert_false(GameClock.day_over)
 
 func test_o_dia_seguinte_preserva_moedas_colecionaveis_e_progresso():
 	GameState.inventory.add(&"moeda_100")
