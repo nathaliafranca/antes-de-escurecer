@@ -569,3 +569,23 @@ func test_a_lista_da_mae_aparece_no_visor_com_l():
 	view.open()
 	assert_true(view.is_open())
 	view.close()
+
+func test_menino_e_menina_completam_a_arvore_e_as_compras():
+	for girl in [true, false]:
+		GameState.start_new_game()
+		var look := PlayerLook.starter()
+		look.girl = girl
+		GameState.set_look(look)
+		await _start(&"casa", 3)
+		_make_tree(GameState.christmas)
+		GameState.christmas.changed.emit()
+		await wait_physics_frames(2)
+		assert_not_null(xmas.tree_node(), "árvore na sala (menina: %s)" % girl)
+		GameState.christmas_shop.ask(GameState.inventory)
+		for i in ChristmasShopping.PRODUCTS.size():
+			for k in ChristmasShopping.qty(i):
+				GameState.christmas_shop.take(i)
+		assert_true(GameState.christmas_shop.pay(GameState.inventory))
+		assert_true(GameState.inventory.has(ChristmasShopping.BAG_ITEM))
+		street.queue_free()
+		await wait_physics_frames(2)
