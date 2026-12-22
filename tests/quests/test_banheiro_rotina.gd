@@ -366,3 +366,49 @@ func test_a_porta_do_banheiro_e_a_do_quarto_aparecem_desenhadas_na_parede_da_cas
 	var top := bath.offset.y
 	assert_true(area.position.y >= top and area.position.y <= top + bath.texture.get_height(), "o aviso 'Ir ao banheiro' fica na porta")
 	assert_eq(e.get_children().filter(func(c): return c.name == &"porta_banheiro_visual").size(), 1, "sem duplicar ao voltar")
+
+## Todos os pontos de interação do banheiro precisam ser alcançáveis ANDANDO a partir da porta (a criança tem o
+## tamanho real e as paredes e louças bloqueiam). Procura, em passos de 2 px, onde dá para chegar e onde o
+## detector de interação (círculo de 10 px) toca cada área.
+func _reachable_points() -> Array:
+	var p := street.player
+	var start := p.global_position
+	var seen := {}
+	var queue: Array[Vector2i] = [Vector2i(start)]
+	seen[Vector2i(start)] = true
+	var step := 2
+	while not queue.is_empty():
+		var cur: Vector2i = queue.pop_front()
+		for d in [Vector2i(step, 0), Vector2i(-step, 0), Vector2i(0, step), Vector2i(0, -step)]:
+			var nxt: Vector2i = cur + d
+			if seen.has(nxt):
+				continue
+			var local := manager.interior.to_local(Vector2(nxt))
+			if local.x < 0 or local.y < 0 or local.x > 192 or local.y > 136:
+				continue
+			if p.test_move(Transform2D(0.0, Vector2(cur)), Vector2(d)):
+				continue
+			seen[nxt] = true
+			queue.append(nxt)
+	return seen.keys()
+
+func _touches(point: Vector2i, area: Interactable) -> bool:
+	var center := Vector2(point) + Vector2(0, -2)
+	var half: Vector2 = area.data.area_size / 2.0
+	var closest := Vector2(clampf(center.x, area.global_position.x - half.x, area.global_position.x + half.x),
+			clampf(center.y, area.global_position.y - half.y, area.global_position.y + half.y))
+	return center.distance_to(closest) <= 10.0
+
+func test_pia_toalha_chuveiro_e_vaso_sao_alcancaveis_andando_desde_a_porta():
+	await _to_bathroom()
+	await wait_physics_frames(2)
+	var points := _reachable_points()
+	assert_gt(points.size(), 200, "dá para andar pelo banheiro")
+	for key in [&"pia", &"toalha", &"chuveiro", &"vaso"]:
+		var area := manager.interior.objects.get_node("banheiro_%s" % key) as Interactable
+		var ok := false
+		for pt in points:
+			if _touches(pt, area):
+				ok = true
+				break
+		assert_true(ok, "dá para chegar até: %s" % key)

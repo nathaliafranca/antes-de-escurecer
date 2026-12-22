@@ -66,7 +66,7 @@ func _on_area_entered(area_id: StringName) -> void:
 	_stool.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_interior.entities.add_child(_stool)
 	_interior.add_interaction(&"pia", Rect2(14, 98, 44, 14), "Usar a pia")
-	_interior.add_interaction(&"toalha", Rect2(64, 46, 30, 12), "Pegar a toalha")
+	_interior.add_interaction(&"toalha", Rect2(56, 60, 36, 22), "Pegar a toalha")
 	_interior.add_interaction(&"chuveiro", Rect2(116, 94, 64, 14), "Tomar banho")
 	_interior.add_interaction(&"vaso", Rect2(76, 100, 34, 12), "Usar o vaso")
 
