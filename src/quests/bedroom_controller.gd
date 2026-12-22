@@ -14,7 +14,17 @@ const RADIO_HZ := [330, 392, 440, 392, 494, 440, 330, 294]
 const TEX_DETAILS: Texture2D = preload("res://assets/ui/turma/ui_detalhes_quarto.png")
 const TEX_WARDROBE_SHUT: Texture2D = preload("res://assets/ui/turma/ui_armario_fechado.png")
 const TEX_WARDROBE_OPEN: Texture2D = preload("res://assets/ui/turma/ui_armario_aberto.png")
-const TEX_BLANKET: Texture2D = preload("res://assets/ui/turma/ui_cobertor.png")
+const TEX_BLANKET: Texture2D = preload("res://assets/fx/pracinha/fx_cobertor.png")
+const TEX_MIOLO: Texture2D = preload("res://assets/fx/pracinha/fx_miolo_quarto.png")
+const TEX_FLOOR_DESK: Texture2D = preload("res://assets/fx/pracinha/fx_piso_mesa.png")
+const TEX_FLOOR_CHEST: Texture2D = preload("res://assets/fx/pracinha/fx_piso_bau.png")
+const TEX_FAN: Texture2D = preload("res://assets/fx/pracinha/fx_ventilador_quarto.png")
+const TEX_CHEST: Texture2D = preload("res://assets/fx/pracinha/fx_bau.png")
+const FAN_AT := Vector2(155, 42)               # canto superior esquerdo; 24×30, 6 quadros, 9 fps
+const FAN_FPS := 9.0
+const CHEST_AT := Vector2(186, 132)            # 56×40, 4 quadros, 7 fps
+const CHEST_FPS := 7.0
+
 ## Posições dentro do quarto (a arte do Codex dá as de tela; o quarto começa em (110,40)).
 const WARDROBE_AT := Vector2(185, 13)
 const BLANKET_AT := Vector2(19, 63)
@@ -34,6 +44,13 @@ var _sleeper: Sprite2D
 var _blanket: Sprite2D
 var _fade: ColorRect
 var _fade_layer: CanvasLayer
+var _fan: Sprite2D
+var _fan_on := true          # é verão: o ventilador do quarto começa ligado
+var _fan_time := 0.0
+var _chest: Sprite2D
+var _chest_open := false
+var _rest_blanket: Sprite2D
+var _card: TreasureCard
 
 func _ready() -> void:
 	_street = get_parent() as Street
@@ -61,10 +78,36 @@ func _on_area_entered(area_id: StringName) -> void:
 	interior.add_interaction(&"armario", Rect2(185, 70, 59, 12), "Abrir o guarda-roupa")
 	interior.add_interaction(&"cama", Rect2(72, 76, 12, 44), "Deitar na cama")
 	interior.add_interaction(&"radio", Rect2(76, 67, 28, 12), "Ligar o rádio-relógio")
+	interior.add_interaction(&"ventilador", Rect2(152, 72, 30, 12), "Desligar o ventilador" if _fan_on else "Ligar o ventilador")
+	interior.add_interaction(&"brinquedos", Rect2(196, 135, 36, 12), "Abrir o baú de brinquedos")
 	_refresh()
 
 ## A decoração nova (pôsteres, bandeirinhas, escrivaninha, chinelos, bola) e o guarda-roupa.
 func _build_details(interior: Interior) -> void:
+	_chest_open = false
+	# pisos novos por cima dos desenhos antigos (pai em y 0: ordena logo depois do fundo, abaixo dos móveis)
+	var floors := Node2D.new()
+	floors.name = "pisos_quarto"
+	interior.entities.add_child(floors)
+	for item in [[TEX_MIOLO, Vector2(88, 122)], [TEX_FLOOR_DESK, Vector2(12, 142)], [TEX_FLOOR_CHEST, Vector2(185, 129)]]:
+		var piece := Sprite2D.new()
+		piece.texture = item[0]
+		piece.centered = false
+		piece.position = item[1]
+		piece.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		floors.add_child(piece)
+	_rest_blanket = Sprite2D.new()
+	_rest_blanket.name = "cobertor_cama"
+	_rest_blanket.texture = TEX_BLANKET
+	_rest_blanket.centered = false
+	_rest_blanket.position = BLANKET_AT
+	_rest_blanket.visible = not GameState.sleeping
+	_rest_blanket.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	interior.entities.add_child(_rest_blanket)
+	_fan = _sheet(interior, TEX_FAN, 6, Vector2(FAN_AT.x, FAN_AT.y + 30.0), Vector2(0, -30))
+	_fan.name = "ventilador_quarto"
+	_chest = _sheet(interior, TEX_CHEST, 4, Vector2(CHEST_AT.x, CHEST_AT.y + 40.0), Vector2(0, -40))
+	_chest.name = "bau_brinquedos"
 	var details := Sprite2D.new()
 	details.name = "detalhes_quarto"
 	details.texture = TEX_DETAILS
@@ -80,6 +123,25 @@ func _build_details(interior: Interior) -> void:
 	_wardrobe.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	interior.entities.add_child(_wardrobe)
 	interior.entities.move_child(_wardrobe, 1)
+
+func _sheet(interior: Interior, texture: Texture2D, frames: int, feet: Vector2, offset: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = texture
+	s.hframes = frames
+	s.centered = false
+	s.offset = offset
+	s.position = feet
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	interior.entities.add_child(s)
+	return s
+
+func _process(delta: float) -> void:
+	if not _inside:
+		return
+	if _fan != null and is_instance_valid(_fan):
+		if _fan_on:
+			_fan_time += delta
+			_fan.frame = int(_fan_time * FAN_FPS) % 6
 
 func _refresh() -> void:
 	if GameState.house.radio_on and not _player.playing:
@@ -100,6 +162,15 @@ func _on_interaction(id: StringName) -> void:
 			_lie_down()
 		&"quarto:calendario":
 			EventBus.dialog_requested.emit(PackedStringArray(GameCalendar.lines(GameState.day)))
+		&"quarto:ventilador":
+			_fan_on = not _fan_on
+			EventBus.sfx_requested.emit(&"sfx_ventilador")
+			var node := (_street.get_node("AreaManager") as AreaManager).interior.objects.get_node_or_null("quarto_ventilador") as Interactable
+			if node != null:
+				node.data.prompt = "Desligar o ventilador" if _fan_on else "Ligar o ventilador"
+			EventBus.dialog_requested.emit(PackedStringArray(["O ventilador volta a girar." if _fan_on else "Ventilador desligado. Já já o calor aperta."]))
+		&"quarto:brinquedos":
+			_open_chest()
 		&"quarto:radio":
 			GameState.house.toggle_radio()
 			EventBus.sfx_requested.emit(&"sfx_radio")
@@ -109,6 +180,33 @@ func _on_interaction(id: StringName) -> void:
 				EventBus.dialog_requested.emit(PackedStringArray(["O rádio-relógio marca %s." % hora, "Rádio • " + ClockModel.radio_greeting(GameClock.model.whole_minutes())]))
 			else:
 				EventBus.dialog_requested.emit(PackedStringArray(["Silêncio de novo."]))
+
+# --- baú de brinquedos ---
+
+## Abre o baú (4 quadros a 7 fps, fica aberto no último), mostra o cartão "Meus tesouros" com a mola, a pipa
+## e o pião, e fecha o baú quando o cartão é fechado. Só para olhar: nada vai para a mochila.
+func _open_chest() -> void:
+	_busy = true
+	EventBus.sfx_requested.emit(&"sfx_armario")
+	var scale := maxf(GameSettings.cutscene_time_scale, 0.001)
+	for f in 4:
+		_chest.frame = f
+		await get_tree().create_timer(1.0 / CHEST_FPS / scale).timeout
+		if not is_instance_valid(_chest):
+			_busy = false
+			return
+	_chest_open = true
+	_card = TreasureCard.new()
+	_street.add_child(_card)
+	_card.open()
+	await _card.closed
+	_card.queue_free()
+	_card = null
+	_chest_open = false
+	if is_instance_valid(_chest):
+		_chest.frame = 0
+	EventBus.sfx_requested.emit(&"sfx_armario")
+	_busy = false
 
 # --- guarda-roupa ---
 
@@ -171,6 +269,8 @@ func _sleep_scene() -> void:
 	player.begin_cutscene()
 	player.visible = false
 	GameState.sleeping = true
+	if is_instance_valid(_rest_blanket):
+		_rest_blanket.visible = false
 	EventBus.interaction_target_changed.emit(null)
 	var appearance := GameState.appearance()
 	_sleeper = Sprite2D.new()
@@ -213,6 +313,8 @@ func _sleep_scene() -> void:
 ## Um dia novo: desfaz a cena de dormir, a luz volta e a criança acorda dizendo a fala da soneca.
 func _on_day_started(_day: int) -> void:
 	GameState.sleeping = false
+	if is_instance_valid(_rest_blanket):
+		_rest_blanket.visible = true
 	if _sleeper == null:
 		return
 	if is_instance_valid(_sleeper):
