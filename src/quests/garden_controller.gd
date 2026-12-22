@@ -82,7 +82,7 @@ func _offer() -> void:
 	if token != _token:
 		return
 	if snack == 1 and GameState.inventory.add(GardenMission.SNACK_ITEM):
-		_narrate(["Você guardou o pão com mortadela na mochila. (B)"])
+		_narrate(["Você guardou o pão com mortadela na mochila. (M)"])
 	else:
 		GameState.energy.recover(BALANCE.energy_food)
 		_narrate(["Você comeu o pão com mortadela. (a energia voltou)"])

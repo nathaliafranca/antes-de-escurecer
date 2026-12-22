@@ -38,6 +38,24 @@ var records := MinigameRecords.new()
 var look := PlayerLook.new()
 ## O álbum de figurinhas (24 em 3 páginas), repetidas, selos. Vai para o save.
 var album := StickerAlbum.new()
+## O item na mão (escolhido pelas teclas 1 a 9 e 0). Fica até acabar ou ser guardado. Não vai para o save.
+var held_item: StringName = &""
+signal held_changed
+
+## Escolhe o espaço `index` (0 a 9) da mochila: põe o item na mão ou, se já estava, guarda.
+func select_slot(index: int) -> void:
+	var ids := inventory.items().keys()
+	if index < 0 or index >= ids.size():
+		return
+	var id: StringName = ids[index]
+	held_item = &"" if held_item == id else id
+	held_changed.emit()
+
+func _check_held() -> void:
+	if held_item != &"" and not inventory.has(held_item):
+		held_item = &""
+		held_changed.emit()
+
 ## A rotina da noite (jantar, banho, dentes, reza). Vai para o save.
 var night := NightState.new()
 ## Onde a criança está agora (id da área; "rua" na rua). Os chamados da mãe só valem na rua.
@@ -106,6 +124,7 @@ func _ready() -> void:
 	chore.state_changed.connect(func(_s): save_progress())
 	shopping.state_changed.connect(func(_s): save_progress())
 	EventBus.area_changed.connect(func(a): area = a)
+	inventory.changed.connect(_check_held)
 
 ## Começa um jogo do zero: dia 1, inventário vazio, chinelo bom.
 func start_new_game() -> void:
@@ -127,6 +146,7 @@ func start_new_game() -> void:
 	sleeping = false
 	night.reset()
 	area = &"rua"
+	held_item = &""
 	morning.reset(GameSettings.run_intro)
 	_begin_day()
 	_suspend_save = false

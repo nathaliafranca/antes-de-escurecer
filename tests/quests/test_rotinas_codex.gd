@@ -132,12 +132,13 @@ func test_caixa_de_dialogo_mostra_a_reacao_no_retrato():
 
 func test_vidros_da_chuva_usam_a_arte_de_cada_tamanho():
 	for r in [Vector2i(48, 28), Vector2i(50, 28), Vector2i(48, 38)]:
-		var path := "res://assets/fx/rotinas/fx_vidro_%dx%d.png" % [r.x, r.y]
+		var path := "res://assets/fx/pracinha/fx_janela_%dx%d.png" % [r.x, r.y]
 		assert_true(ResourceLoader.exists(path), path)
 		assert_eq((load(path) as Texture2D).get_size(), Vector2(r.x * 8, r.y))
 	for room in WeatherView.WINDOWS:
 		for rect in WeatherView.WINDOWS[room]:
-			assert_true(ResourceLoader.exists("res://assets/fx/rotinas/fx_vidro_%dx%d.png" % [int(rect.size.x), int(rect.size.y)]), "%s %s" % [room, rect])
+			var key := Vector2i(int(rect.size.x), int(rect.size.y))
+			assert_true(key in [Vector2i(48, 28), Vector2i(50, 28), Vector2i(48, 38)], "%s %s tem arte própria" % [room, rect])
 
 func test_chuva_na_janela_acompanha_a_intensidade_do_clima():
 	await _enter(10.0 * 60.0, &"quarto")

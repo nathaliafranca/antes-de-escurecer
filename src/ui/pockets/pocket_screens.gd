@@ -1,6 +1,6 @@
 class_name PocketScreens
 extends CanvasLayer
-## A mochila (tecla B) e o caderno de férias (tecla N). A mochila é o inventário único: lista os
+## A mochila (tecla M) e o caderno de férias (tecla C). A mochila é o inventário único: lista os
 ## itens, mostra a carteira da criança (as moedas dela; o troco da vó fica à parte) e deixa usar
 ## doces, picolé e frutas (energia). O caderno mostra só as lembranças já vividas e a coleção.
 ## Esc/B/N fecham. O relógio fica retido enquanto aberto.

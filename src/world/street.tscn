@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://src/world/street.gd" id="1"]
 [ext_resource type="TileSet" path="res://data/tilesets/rua.tres" id="2"]
@@ -55,6 +55,8 @@
 [ext_resource type="Script" path="res://src/neighborhood/critter_controller.gd" id="crit1"]
 
 [ext_resource type="Script" path="res://src/quests/bathroom_controller.gd" id="bath1"]
+
+[ext_resource type="Script" path="res://src/entities/player/hand_controller.gd" id="hand1"]
 
 [node name="Street" type="Node2D"]
 y_sort_enabled = true
@@ -188,3 +190,6 @@ script = ExtResource("crit1")
 
 [node name="BathroomController" type="Node" parent="."]
 script = ExtResource("bath1")
+
+[node name="HandController" type="Node" parent="."]
+script = ExtResource("hand1")
