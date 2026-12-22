@@ -90,7 +90,7 @@ func _build_bedroom() -> void:
 	e.add_child(_window)
 	_set_window(_window_open)
 	_interior.add_interaction(&"janela", Rect2(108, 48, 44, 12), "Abrir a janela")
-	_interior.add_interaction(&"estante", Rect2(76, 150, 12, 24), "Olhar a estante")
+	_interior.add_interaction(&"estante", Rect2(88, 150, 12, 24), "Olhar a estante")
 
 ## Cena de acordar: o pensamento do protagonista e a mãe chamando para o café. Depois, controle livre.
 func _wake_up() -> void:

@@ -95,9 +95,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if not event.is_pressed() or event.is_echo() or Time.get_ticks_msec() - _shown_at < 150:
 			return
-		if event.is_action_pressed("abrir_mochila") or event.is_action_pressed("abrir_caderno") \
+		if mode == &"desenhos" and event is InputEventKey and event.keycode == KEY_ESCAPE:
+			mode = &"caderno"           # da galeria volta para o caderno
+			_canvas.queue_redraw()
+		elif event.is_action_pressed("abrir_mochila") or event.is_action_pressed("abrir_caderno") \
 				or (event is InputEventKey and event.keycode == KEY_ESCAPE):
 			close()
+		elif mode == &"desenhos":
+			if event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
+				turn_drawing(1)
+			elif event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
+				turn_drawing(-1)
 		elif mode == &"mochila":
 			if event.is_action_pressed("move_up"):
 				move(-1)
@@ -106,7 +114,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.is_action_pressed("interact"):
 				use_selected()
 		elif mode == &"caderno":
-			if event.is_action_pressed("interact"):
+			if event is InputEventKey and event.keycode == KEY_V:
+				open_gallery()
+			elif event.is_action_pressed("interact"):
 				_open_album()
 			elif event.is_action_pressed("move_down") or event.is_action_pressed("move_right"):
 				turn_memory_page(1)
@@ -208,6 +218,8 @@ func _draw_screen() -> void:
 	_canvas.draw_rect(Rect2(0, 0, 480, 270), Color(0.05, 0.03, 0.1, 0.6))
 	if mode == &"mochila":
 		_draw_backpack()
+	elif mode == &"desenhos":
+		_draw_gallery()
 	else:
 		_draw_notebook()
 
@@ -325,6 +337,7 @@ func _draw_notebook() -> void:
 	for pair in COLLECTION:
 		rows.append([pair[1], str(GameState.inventory.count(pair[0]))])
 	rows.append(["Cartões", "%d de %d" % [GameState.phone.count_discovered(), PhoneCards.COUNT]])
+	rows.append(["Desenhos", str(GameState.drawings.count())])
 	for k in rows.size():
 		var y := NOTE_TOP + k * NOTE_STEP
 		_text(rows[k][0], Vector2(COLLECTION_X, y), INK)
@@ -334,10 +347,51 @@ func _draw_notebook() -> void:
 	if count > 1:
 		var w := _keycap("Setas", Vector2(30, 237))
 		_text("Página %d de %d" % [memory_page + 1, count], Vector2(30 + w + 8, 237), COLOR_TEXT)
+	var v_w := _keycap("V", Vector2(212, 237))
+	_text("Desenhos", Vector2(212 + v_w + 5, 237), COLOR_TEXT)
 	var e_w := _keycap("E", Vector2(296, 237))
 	_text("Álbum", Vector2(296 + e_w + 5, 237), COLOR_TEXT)
 	var esc_w := _keycap("Esc", Vector2(373, 237))
 	_text("Fechar", Vector2(373 + esc_w + 5, 237), COLOR_TEXT)
+
+# --- galeria de desenhos (V no caderno) ---
+
+var drawing_page := 0
+
+func open_gallery() -> void:
+	drawing_page = maxi(GameState.drawings.count() - 1, 0)      # começa no mais recente
+	mode = &"desenhos"
+	_canvas.queue_redraw()
+
+func turn_drawing(step: int) -> void:
+	var n := GameState.drawings.count()
+	if n > 0:
+		drawing_page = posmod(drawing_page + step, n)
+	_canvas.queue_redraw()
+
+func _draw_gallery() -> void:
+	_canvas.draw_texture(TEX_NOTEBOOK_OPEN, Vector2(16, 9))
+	_canvas.draw_texture(TEX_NOTEBOOK_FOOTER, Vector2(16, 232))
+	_text("Meus desenhos", Vector2(42, 26), COLOR_TEXT)
+	var book := GameState.drawings
+	if book.count() == 0:
+		_text("Ainda não há desenhos.", Vector2(NOTE_X, NOTE_TOP), INK)
+		_text("Sente na escrivaninha do quarto e desenhe!", Vector2(NOTE_X, NOTE_TOP + NOTE_STEP), INK)
+	else:
+		drawing_page = clampi(drawing_page, 0, book.count() - 1)
+		var page: Dictionary = book.pages[drawing_page]
+		var tex := ImageTexture.create_from_image(page["image"])
+		_canvas.draw_rect(Rect2(45, 45, 212 + 8, 122 + 8), Color("FFF9EA"))
+		_canvas.draw_texture(tex, Vector2(49, 49))
+		_text("%s — %d de %d" % [DrawingBook.TARGET_NAMES[page["target"]], drawing_page + 1, book.count()], Vector2(49, 180), INK)
+		_text("Na coleção: %d" % book.count_for(&"colecao"), Vector2(284, 60), INK)
+		_text("Dadas à mãe: %d" % book.count_for(&"mae"), Vector2(284, 75), INK)
+		_text("Dadas à vó: %d" % book.count_for(&"avo"), Vector2(284, 90), INK)
+	if book.count() > 1:
+		var w := _keycap("Setas", Vector2(30, 237))
+		_text("Próximo desenho", Vector2(30 + w + 8, 237), COLOR_TEXT)
+	var esc_w := _keycap("Esc", Vector2(373, 237))
+	_text("Caderno", Vector2(373 + esc_w + 5, 237), COLOR_TEXT)
 
 ## A estrela de pixels do começo de cada lembrança.
 func _star(c: Vector2) -> void:
