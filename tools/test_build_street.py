@@ -13,12 +13,12 @@ class BuildStreetTest(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads(b.build())
 
-    def test_86_objetos_nas_quatro_camadas(self):
-        self.assertEqual(len(self.data["objects"]), 86)
+    def test_85_objetos_nas_quatro_camadas_sem_o_varal_de_baixo(self):
+        self.assertEqual(len(self.data["objects"]), 85)
         layers = {}
         for o in self.data["objects"]:
             layers[o["layer"]] = layers.get(o["layer"], 0) + 1
-        self.assertEqual(layers, {"ground": 40, "entities": 38, "overhead": 5, "roof": 3})
+        self.assertEqual(layers, {"ground": 40, "entities": 37, "overhead": 5, "roof": 3})
 
     def test_ids_unicos(self):
         ids = [o["id"] for o in self.data["objects"]]

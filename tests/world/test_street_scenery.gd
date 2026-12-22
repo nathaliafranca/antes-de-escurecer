@@ -131,14 +131,10 @@ func test_orelhao_e_solido_mas_da_para_passar_por_baixo_na_calcada():
 	Input.action_release("move_right")
 	assert_gt(player.position.x, 280.0, "passa por baixo")
 
-func test_varal_so_segura_nos_dois_suportes_e_deixa_passar_entre_eles():
-	var varal := _sprite("prop_varal_0")
-	var body: StaticBody2D = varal.get_node("Body")
-	assert_eq(body.get_child_count(), 2, "dois suportes")
-	for shape in body.get_children():
-		assert_eq((shape.shape as RectangleShape2D).size, Vector2(3, 4))
-	assert_false(_free_at(Vector2(346.5, 348)), "no suporte da esquerda")
-	assert_true(_free_at(Vector2(380, 348)), "entre os suportes")
+func test_o_varal_de_baixo_saiu_com_o_desenho_e_a_colisao():
+	assert_null(street.get_node_or_null("prop_varal_0"), "removido para a pracinha")
+	assert_true(_free_at(Vector2(346.5, 348)), "sem o suporte da esquerda")
+	assert_true(_free_at(Vector2(413.5, 346)), "sem o suporte da direita")
 
 func test_copas_das_arvores_ficam_acima_do_jogador_e_o_tronco_e_pequeno():
 	var arvore := _sprite("veg_arvore_grande_0")
