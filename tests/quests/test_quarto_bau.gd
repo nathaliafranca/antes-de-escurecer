@@ -65,27 +65,21 @@ func test_ventilador_tem_seis_quadros_e_liga_e_desliga():
 	EventBus.interaction_performed.emit(&"quarto:ventilador")
 	assert_true(bedroom._fan_on)
 
-func test_bau_abre_com_quatro_quadros_mostra_os_tres_brinquedos_e_fecha():
+func test_bau_abre_com_quatro_quadros_mostra_o_cartao_com_os_tres_brinquedos_e_fecha():
 	var chest := manager.interior.entities.get_node("bau_brinquedos") as Sprite2D
 	assert_eq(chest.hframes, 4)
-	EventBus.interaction_performed.emit(&"quarto:brinquedos")
-	var menu := street.get_node("ChoiceMenu") as ChoiceMenu
-	await _wait_until(func(): return menu.visible)
-	assert_eq(chest.frame, 3, "aberto: fica no último quadro")
-	assert_eq(bedroom._toys.size(), 3, "mola, pipa e pião")
 	var before := GameState.inventory.items()
-	menu.choose(0)
-	await _wait_until(func(): return street.get_node("DialogBox").visible)
-	assert_string_contains((street.get_node("DialogBox") as DialogBox).text_flat, "mola")
-	var n := 0
-	while street.get_node("DialogBox").visible and n < 12:
-		await _press_interact()
-		n += 1
-	await _wait_until(func(): return menu.visible)
-	menu.choose(4)
+	EventBus.interaction_performed.emit(&"quarto:brinquedos")
+	await _wait_until(func(): return bedroom._card != null and bedroom._card.is_open())
+	assert_eq(chest.frame, 3, "aberto: fica no último quadro")
+	assert_true(bedroom._card.is_open(), "o cartão Meus tesouros")
+	assert_eq(TreasureCard.NAMES, ["Mola", "Pipa", "Pião"])
+	assert_true(GameClock.holds.has(&"tesouros"), "relógio parado enquanto olha")
+	await wait_seconds(0.3)
+	bedroom._card.close()
 	await _wait_until(func(): return not bedroom._busy)
-	assert_eq(chest.frame, 0)
-	assert_eq(bedroom._toys.size(), 0)
+	assert_eq(chest.frame, 0, "fecha o baú ao guardar")
+	assert_false(GameClock.holds.has(&"tesouros"))
 	assert_eq(GameState.inventory.items(), before, "só para olhar")
 
 func _press_interact() -> void:

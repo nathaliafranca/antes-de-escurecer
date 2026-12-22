@@ -20,15 +20,11 @@ const TEX_FLOOR_DESK: Texture2D = preload("res://assets/fx/pracinha/fx_piso_mesa
 const TEX_FLOOR_CHEST: Texture2D = preload("res://assets/fx/pracinha/fx_piso_bau.png")
 const TEX_FAN: Texture2D = preload("res://assets/fx/pracinha/fx_ventilador_quarto.png")
 const TEX_CHEST: Texture2D = preload("res://assets/fx/pracinha/fx_bau.png")
-const TEX_SPRING: Texture2D = preload("res://assets/fx/pracinha/fx_mola.png")
-const TEX_KITE: Texture2D = preload("res://assets/fx/pracinha/fx_pipa.png")
-const TEX_TOP: Texture2D = preload("res://assets/fx/pracinha/fx_piao.png")
 const FAN_AT := Vector2(155, 42)               # canto superior esquerdo; 24×30, 6 quadros, 9 fps
 const FAN_FPS := 9.0
 const CHEST_AT := Vector2(186, 132)            # 56×40, 4 quadros, 7 fps
 const CHEST_FPS := 7.0
-const SPRING_FPS := 5.0
-const TOY_SPOTS := [Vector2(112, 138), Vector2(140, 138), Vector2(160, 138)]
+
 ## Posições dentro do quarto (a arte do Codex dá as de tela; o quarto começa em (110,40)).
 const WARDROBE_AT := Vector2(185, 13)
 const BLANKET_AT := Vector2(19, 63)
@@ -54,8 +50,7 @@ var _fan_time := 0.0
 var _chest: Sprite2D
 var _chest_open := false
 var _rest_blanket: Sprite2D
-var _toys: Array[Sprite2D] = []
-var _spring: Sprite2D
+var _card: TreasureCard
 
 func _ready() -> void:
 	_street = get_parent() as Street
@@ -90,7 +85,6 @@ func _on_area_entered(area_id: StringName) -> void:
 ## A decoração nova (pôsteres, bandeirinhas, escrivaninha, chinelos, bola) e o guarda-roupa.
 func _build_details(interior: Interior) -> void:
 	_chest_open = false
-	_toys.clear()
 	# pisos novos por cima dos desenhos antigos (pai em y 0: ordena logo depois do fundo, abaixo dos móveis)
 	var floors := Node2D.new()
 	floors.name = "pisos_quarto"
@@ -148,8 +142,6 @@ func _process(delta: float) -> void:
 		if _fan_on:
 			_fan_time += delta
 			_fan.frame = int(_fan_time * FAN_FPS) % 6
-	if _spring != null and is_instance_valid(_spring):
-		_spring.frame = int(Time.get_ticks_msec() / 1000.0 * SPRING_FPS) % 4
 
 func _refresh() -> void:
 	if GameState.house.radio_on and not _player.playing:
@@ -191,14 +183,8 @@ func _on_interaction(id: StringName) -> void:
 
 # --- baú de brinquedos ---
 
-const TOY_LINES := {
-	"urso": ["O urso de pelúcia e o carrinho de lata. Os tesouros ficam aí, de guarda."],
-	"mola": ["A mola mágica! Desce a escada sozinha, tchac, tchac, tchac."],
-	"pipa": ["A pipa de papel de seda. Falta só um dia de vento bom."],
-	"piao": ["O pião de madeira. Dá pra ficar rodando até a mãe chamar."],
-}
-
-## Abre o baú (4 quadros a 7 fps, fica aberto), mostra a mola, a pipa e o pião para olhar e fecha ao final.
+## Abre o baú (4 quadros a 7 fps, fica aberto no último), mostra o cartão "Meus tesouros" com a mola, a pipa
+## e o pião, e fecha o baú quando o cartão é fechado. Só para olhar: nada vai para a mochila.
 func _open_chest() -> void:
 	_busy = true
 	EventBus.sfx_requested.emit(&"sfx_armario")
@@ -210,42 +196,17 @@ func _open_chest() -> void:
 			_busy = false
 			return
 	_chest_open = true
-	var interior := (_street.get_node("AreaManager") as AreaManager).interior
-	_toys.clear()
-	_spring = null
-	var list := [[TEX_SPRING, 4], [TEX_KITE, 1], [TEX_TOP, 1]]
-	for i in 3:
-		var toy := Sprite2D.new()
-		toy.texture = list[i][0]
-		toy.hframes = list[i][1]
-		toy.centered = false
-		toy.position = TOY_SPOTS[i]
-		toy.z_index = 3
-		toy.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		interior.entities.add_child(toy)
-		_toys.append(toy)
-	_spring = _toys[0]
-	var menu := _street.get_node("ChoiceMenu") as ChoiceMenu
-	while true:
-		var pick := await menu.ask(["Olhar a mola", "Olhar a pipa", "Olhar o pião", "Olhar o urso e o carrinho", "Fechar o baú"] as Array[String])
-		var keys := ["mola", "pipa", "piao", "urso"]
-		if pick < 0 or pick >= keys.size():
-			break
-		EventBus.dialog_requested.emit(PackedStringArray(TOY_LINES[keys[pick]]))
-		await EventBus.dialog_finished
-	_close_chest()
-	_busy = false
-
-func _close_chest() -> void:
-	for toy in _toys:
-		if is_instance_valid(toy):
-			toy.queue_free()
-	_toys.clear()
-	_spring = null
+	_card = TreasureCard.new()
+	_street.add_child(_card)
+	_card.open()
+	await _card.closed
+	_card.queue_free()
+	_card = null
 	_chest_open = false
 	if is_instance_valid(_chest):
 		_chest.frame = 0
 	EventBus.sfx_requested.emit(&"sfx_armario")
+	_busy = false
 
 # --- guarda-roupa ---
 
