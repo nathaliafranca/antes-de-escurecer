@@ -175,6 +175,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Sombras (círculo suave sob personagens e objetos) | P0 |
 | [Cinco brincadeiras](../art_source/brincar/brincar.ora) | Codex (IA por código), licença do projeto, 21/12/2026 · P1 |
 | Poeira ao andar | P2 |
+| [Pracinha, quarto, banheiro e janelas](../art_source/pracinha/pracinha.ora) | Codex (IA por código), arte e paleta do projeto, licença do projeto, 21/12/2026 · P1 |
 | Chuva, respingos | P2 |
 | [Varal, mangas e tênis](../art_source/varal/varal.ora) | Codex (IA por código), paleta e sprites do projeto, licença do projeto, 21/12/2026 · P1 |
 | Filtro de luz do entardecer (shader/overlay) | P1 |
