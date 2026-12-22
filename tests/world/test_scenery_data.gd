@@ -14,10 +14,10 @@ func _objects(layer: String) -> Array:
 func _by_asset(asset: String) -> Array:
 	return data.objects.filter(func(o): return o.asset == asset)
 
-func test_86_posicionamentos_nas_quatro_camadas():
-	assert_eq(data.objects.size(), 86)
+func test_85_posicionamentos_nas_quatro_camadas_sem_o_varal_de_baixo():
+	assert_eq(data.objects.size(), 85)
 	assert_eq(_objects("ground").size(), 40)
-	assert_eq(_objects("entities").size(), 38)
+	assert_eq(_objects("entities").size(), 37)
 	assert_eq(_objects("overhead").size(), 5)
 	assert_eq(_objects("roof").size(), 3)
 	assert_eq([int(data.canvas[0]), int(data.canvas[1])], [768, 384])

@@ -114,3 +114,8 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 - Vitrine de produtos de dezembro (panetone, chocotone, bombons, papel de presente) dentro da Venda Sol: a faixa `fx_produtos_ceia` já existe, falta o posicionamento nas prateleiras.
 - Presentes: hoje aparecem em três recortes da mesma imagem; se quiserem, uma folha com os presentes separados.
 - Conferir a posição dos pisca-piscas das fachadas à noite com a luz real do jogo (o protótipo usa uma simulação).
+
+## Pracinha e guarda-chuva — pendências para o Codex
+- `char_player_segurar_haste` nas poses de costas, esquerda e direita (hoje só a de frente; nas outras o guarda-chuva aparece sem a mão no cabo).
+- Bia e Dudu sentados no balanço (para ocuparem o outro lugar com o relógio independente) e a turma se abrigando na chuva em pose própria.
+- Conferir o encaixe da criança sentada no balanço, no escorregador e no gira-gira com o recorte final (hoje usa o último quadro de "sentar").
