@@ -9,6 +9,7 @@ const FONT: FontFile = preload("res://assets/fonts/varanda.fnt")
 const TEX_BACKPACK: Texture2D = preload("res://assets/ui/bolso/ui_mochila_sol.png")
 const TEX_NOTEBOOK_OPEN: Texture2D = preload("res://assets/ui/recados/ui_caderno_aberto.png")
 const TEX_NOTEBOOK_FOOTER: Texture2D = preload("res://assets/ui/recados/ui_rodape_caderno.png")
+const TEX_STICKER: Texture2D = preload("res://assets/fx/natal/fx_adesivo.png")       # o adesivo da árvore de Natal (32×32)
 const BALANCE: BalanceConfig = preload("res://data/config/balance.tres")
 const HOLD := &"pockets"
 const MODAL := &"pockets"
@@ -342,6 +343,9 @@ func _draw_notebook() -> void:
 		var y := NOTE_TOP + k * NOTE_STEP
 		_text(rows[k][0], Vector2(COLLECTION_X, y), INK)
 		_text(rows[k][1], Vector2(0, y), WINE, 12, 446.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	if &"natal_arvore" in GameState.notebook_events:
+		_canvas.draw_texture(TEX_STICKER, Vector2(COLLECTION_X, 168))
+		_text("Natal de 2005", Vector2(COLLECTION_X + 38, 176), WINE)
 	# o rodapé: Setas e página (se houver mais de uma), E Álbum e Esc Fechar
 	var count := maxi(1, pages.size())
 	if count > 1:

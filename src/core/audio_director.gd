@@ -23,6 +23,8 @@ const RAIN_INDOORS_DB := -8.0       # a chuva fica mais baixa dentro de casa
 var theme: StringName = &""
 var area: StringName = AreaManager.STREET
 var duck := 0.0                     # 0 = normal, 1 = abaixado (suavizado)
+## Outra música ambiente (o pisca-pisca da árvore) está tocando: o fundo abaixa para não brigar com ela.
+var external_duck := false
 
 var _a: AudioStreamPlayer
 var _b: AudioStreamPlayer
@@ -114,7 +116,7 @@ func rain_player() -> AudioStreamPlayer:
 	return _rain
 
 func _wants_duck() -> bool:
-	return _dialog_open > 0 or (GameState.house != null and GameState.house.radio_on)
+	return external_duck or _dialog_open > 0 or (GameState.house != null and GameState.house.radio_on)
 
 func _process(delta: float) -> void:
 	duck = move_toward(duck, 1.0 if _wants_duck() else 0.0, delta * 2.5)

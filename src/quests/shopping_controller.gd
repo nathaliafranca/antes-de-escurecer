@@ -36,6 +36,8 @@ func _ready() -> void:
 func _on_interaction(id: StringName) -> void:
 	if _busy or not takes_over(id):
 		return
+	if id != &"casa:avo" and ChristmasController.shop_turn():
+		return        # as compras da ceia da mãe são do ChristmasController
 	if id == &"casa:avo":
 		_talk_to_avo()
 	else:

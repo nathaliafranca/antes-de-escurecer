@@ -35,6 +35,8 @@ var weather: WeatherModel
 var condition: PlayerCondition
 var records := MinigameRecords.new()
 var drawings := DrawingBook.new()
+var christmas := ChristmasState.new()
+var christmas_shop := ChristmasShopping.new()
 ## A escolha de personagem (menina ou menino, pele, cabelo, camiseta). Vai para o save.
 var look := PlayerLook.new()
 ## O álbum de figurinhas (24 em 3 páginas), repetidas, selos. Vai para o save.
@@ -142,6 +144,8 @@ func start_new_game() -> void:
 	notebook_events.clear()
 	records.reset()
 	drawings.reset()
+	christmas.reset()
+	christmas_shop.reset()
 	look = PlayerLook.legacy()
 	album.reset()
 	friends_nearby = false
@@ -281,7 +285,7 @@ func export_progress() -> Dictionary:
 			"beans": house.beans_discovered, "energy": energy.value,
 			"collected": collectibles.to_array(), "garden": garden.to_dict(), "mango": mango.to_dict(),
 			"records": records.to_dict(), "day_state": _export_day(), "look": look.to_dict(), "album": album.to_dict(), "night": night.to_dict(),
-			"drawings": drawings.to_dict()}
+			"drawings": drawings.to_dict(), "christmas": christmas.to_dict(), "christmas_shop": christmas_shop.to_dict()}
 
 func import_progress(data: Dictionary) -> void:
 	_suspend_save = true
@@ -313,6 +317,8 @@ func import_progress(data: Dictionary) -> void:
 	records.from_dict(data.get("records", {}))
 	night.from_dict(data.get("night", {}))
 	drawings.from_dict(data.get("drawings", {}))
+	christmas.from_dict(data.get("christmas", {}))
+	christmas_shop.from_dict(data.get("christmas_shop", {}))
 	album.from_dict(data.get("album", {}))      # save antigo: álbum vazio; as figurinhas viram pacotes na mochila
 	look = PlayerLook.legacy()
 	if data.has("look"):

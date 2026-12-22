@@ -218,8 +218,14 @@ func _open_wardrobe() -> void:
 	var names: Array[String] = []
 	for i in PlayerLook.OUTFIT_NAMES.size():
 		names.append("Camiseta %s%s" % [PlayerLook.OUTFIT_NAMES[i], " (já estou com ela)" if i == GameState.look.outfit else ""])
+	var has_box := GameState.christmas.quest == ChristmasState.ASKED
+	if has_box:
+		names.append("Pegar a caixa de enfeites (em cima do guarda-roupa)")
 	names.append("Fechar")
 	var pick := await menu.ask(names)
+	if has_box and pick == PlayerLook.OUTFIT_NAMES.size():
+		(_street.get_node("ChristmasController") as ChristmasController).take_box()
+		pick = -1
 	if pick >= 0 and pick < PlayerLook.OUTFIT_NAMES.size() and pick != GameState.look.outfit:
 		var look := GameState.look.copy()
 		look.outfit = pick

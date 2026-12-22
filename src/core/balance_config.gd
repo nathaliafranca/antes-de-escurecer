@@ -25,6 +25,14 @@ extends Resource
 ## Paciência que a mãe ganha quando o jogador leva o lixo e conta pra ela.
 @export var chore_patience_reward: float = 8.0
 
+@export_group("Natal de 2005 (PROVISÓRIO: a autora decide a progressão)")
+## Dia do jogo a partir do qual a mãe pede a árvore (e a missão do lixo já foi feita).
+@export var christmas_tree_day: int = 2
+## Dia a partir do qual a mãe pede as compras da ceia (e a árvore já foi montada).
+@export var christmas_shop_day: int = 3
+## Dia a partir do qual o bairro e a Venda Sol já estão enfeitados.
+@export var christmas_street_day: int = 1
+
 @export_group("Chamado da mãe no portão")
 @export var summons_per_day: int = 2
 ## Chamados acontecem entre estas horas de jogo, com no mínimo `summons_min_gap_minutes` entre eles.

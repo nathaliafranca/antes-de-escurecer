@@ -25,7 +25,7 @@ func _ready() -> void:
 func _on_interaction(id: StringName) -> void:
 	match id:
 		&"casa:mae":
-			if not DailyGreetings.pending(DailyGreetings.MOTHER):      # o cumprimento do dia é do GreetingController
+			if not DailyGreetings.pending(DailyGreetings.MOTHER) and not ChristmasController.takes_over(id):      # o cumprimento do dia é do GreetingController; o Natal, do ChristmasController
 				_talk_to_mother()
 
 ## A lógica da mãe roda UMA vez por entrada em casa (a porta da rua leva para dentro).

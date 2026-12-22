@@ -12,6 +12,8 @@ var _open := false
 var _blocked := 0       # diálogos, recompensas e outras telas abertas
 var _shown_at := 0
 var _sheet: OrderSheet
+var _mother_sheet: ChristmasListSheet
+var _toggle := 0
 
 func _ready() -> void:
 	layer = 5
@@ -30,14 +32,22 @@ func is_open() -> bool:
 
 func can_open() -> bool:
 	return not _open and _blocked == 0 and not GameClock.day_over \
-			and GameState.inventory.has(ShoppingMission.LIST_ITEM)
+			and (GameState.inventory.has(ShoppingMission.LIST_ITEM) or GameState.inventory.has(ChristmasShopping.LIST_ITEM))
 
 func open() -> void:
 	if not can_open():
 		return
 	_open = true
 	_shown_at = Time.get_ticks_msec()
-	_sheet.show_order(GameState.shopping.order)          # a lista de hoje
+	var has_avo := GameState.inventory.has(ShoppingMission.LIST_ITEM)
+	var has_mae := GameState.inventory.has(ChristmasShopping.LIST_ITEM)
+	var mother := has_mae and (not has_avo or _toggle % 2 == 1)       # com as duas listas, cada L mostra uma
+	_toggle += 1
+	_sheet.visible = not mother
+	_mother_sheet.visible = mother
+	_mother_sheet.queue_redraw()
+	if not mother:
+		_sheet.show_order(GameState.shopping.order)          # a lista de hoje
 	visible = true
 	GameClock.hold(HOLD)
 	EventBus.modal_opened.emit(MODAL)
@@ -71,6 +81,10 @@ func _build() -> void:
 	_sheet = OrderSheet.new()
 	_sheet.position = Vector2(148, 40)
 	add_child(_sheet)
+	_mother_sheet = ChristmasListSheet.new()
+	_mother_sheet.position = Vector2(129, 17)
+	_mother_sheet.visible = false
+	add_child(_mother_sheet)
 	var hint := Label.new()
 	hint.text = "[L] Fechar"
 	hint.position = Vector2(0, 228)
