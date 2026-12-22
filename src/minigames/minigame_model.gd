@@ -7,6 +7,18 @@ extends RefCounted
 
 signal finished(ok: bool)
 
+## Brincadeiras que ficam fora desta versão (a demo): ainda sem a arte e o acabamento finais. O código continua
+## no jogo; para liberar uma, é só tirar o número daqui. Índices de NAMES: 4 pedrinha, 5 avião, 6 poças, 7 plástico-bolha, 8 sofá.
+const HIDDEN: Array[int] = [4, 5, 6, 7, 8]
+
+## Os índices das brincadeiras que aparecem na lista, na ordem.
+static func playable() -> Array[int]:
+	var out: Array[int] = []
+	for i in NAMES.size():
+		if not i in HIDDEN:
+			out.append(i)
+	return out
+
 const NAMES: Array[String] = ["Gol de chinelo", "Amarelinha", "Corrida até o poste", "Equilíbrio no meio-fio",
 		"Chutar pedrinha", "Avião de papel", "Pular poças", "Plástico-bolha", "Bater perna no sofá", "Bolhas de sabão"]
 const HINTS: Array[String] = ["Mire, trave a força e chute! Força demais estoura o dedão.", "Ache de 1 a 8, na ordem. Errar custa uma tentativa.",

@@ -83,6 +83,11 @@ func _ready() -> void:
 	hop.hop_result.connect(_on_hop_result)
 	EventBus.day_started.connect(func(_d): close())
 
+## O próximo jogo da lista (só os que aparecem), dando a volta.
+func _hub_step(step: int) -> int:
+	var list := MinigameModel.playable()
+	return list[posmod(list.find(hub_cursor) + step, list.size())]
+
 func is_open() -> bool:
 	return _open
 
@@ -92,7 +97,7 @@ func open() -> void:
 	var look_appearance := GameState.appearance()
 	_kid = KidSprites.sheet(look_appearance, look_appearance.skin_ramp, look_appearance.hair_ramp, &"walk")
 	mode = &"hub"
-	hub_cursor = 0
+	hub_cursor = MinigameModel.playable()[0]
 	_open = true
 	_shown_at = Time.get_ticks_msec()
 	visible = true
@@ -223,9 +228,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if escape:
 				close()
 			elif event.is_action_pressed("move_up"):
-				hub_cursor = posmod(hub_cursor - 1, MinigameModel.NAMES.size())
+				hub_cursor = _hub_step(-1)
 			elif event.is_action_pressed("move_down"):
-				hub_cursor = posmod(hub_cursor + 1, MinigameModel.NAMES.size())
+				hub_cursor = _hub_step(1)
 			elif confirm:
 				play(hub_cursor)
 		&"play":
@@ -354,16 +359,18 @@ func _draw_screen() -> void:
 		_canvas.draw_texture(_backdrop(0), Vector2.ZERO)
 		_panel(Rect2(60, 22, 360, 226))
 		_text("Hora de brincar", Vector2(0, 31), Color("FFDA7B"), 24, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
-		for i in MinigameModel.NAMES.size():
-			var y := 62.0 + i * 16.0
+		var list := MinigameModel.playable()
+		for row in list.size():
+			var i: int = list[row]
+			var y := 62.0 + row * 16.0
 			var done := StringName(MinigameModel.MEMORY_IDS[i]) in GameState.notebook_events
 			_text(("> " if i == hub_cursor else "  ") + MinigameModel.NAMES[i], Vector2(90, y),
 					Color("FFDA7B") if i == hub_cursor else Color("FFF9EA"))
 			if done:
 				_symbol(0, Vector2(340, y))
 		for gi in [0, 1, 2, 3, 9]:
-			if GameState.records.has(gi):
-				_stars(Vector2(386, 68 + gi * 16), GameState.records.best_stars(gi))
+			if gi in list and GameState.records.has(gi):
+				_stars(Vector2(386, 68 + list.find(gi) * 16), GameState.records.best_stars(gi))
 		_text(model.message if model.message.begins_with("Tô") else "[E] Brincar   [Esc] Voltar", Vector2(0, 232), Color("97DDD1"), 12, 480.0, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	_canvas.draw_texture(_backdrop(current), Vector2.ZERO)

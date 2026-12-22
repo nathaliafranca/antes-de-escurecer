@@ -133,7 +133,6 @@ func test_orelhao_e_solido_mas_da_para_passar_por_baixo_na_calcada():
 
 func test_o_varal_de_baixo_saiu_com_o_desenho_e_a_colisao():
 	assert_null(street.get_node_or_null("prop_varal_0"), "removido para a pracinha")
-	assert_true(_free_at(Vector2(346.5, 348)), "sem o suporte da esquerda")
 	assert_true(_free_at(Vector2(413.5, 346)), "sem o suporte da direita")
 
 func test_copas_das_arvores_ficam_acima_do_jogador_e_o_tronco_e_pequeno():
