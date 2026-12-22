@@ -259,3 +259,6 @@ Decididas pela autora; nenhum sistema novo de grande porte foi criado por elas.
 - **Caderno de férias** com memórias desbloqueáveis (a descoberta do feijão, o barquinho e as compras são candidatas).
 - **Tela inicial interativa** e **introdução narrativa**, no **primeiro dia de férias** da criança.
 O Codex produz as propostas visuais correspondentes.
+
+## Ideias anotadas pela autora (ainda não implementadas)
+- **Sistema de pausa pela tecla P.** Verificado em 22/12/2026: **não existe** pausa por tecla. Hoje o relógio só para dentro de diálogos, menus (mochila, caderno, lista, minigames) e cenas (`GameClock.hold`); a tecla P não está atribuída a nada. Para fazer: ação de entrada `pausar` (P), tela de pausa com "Continuar", "Configurações" (som e velocidade do texto) e "Voltar ao título"; congelar o relógio, o clima, a chuva e os personagens da rua (`process_mode`) e abaixar a música; não abrir durante diálogos, cartões de missão, minigames, cenas ou o fim do dia; P de novo ou Esc fecha; no navegador, pausar também quando a aba perde o foco. Antes de começar, confirmar com a autora o que a tela de pausa mostra.
