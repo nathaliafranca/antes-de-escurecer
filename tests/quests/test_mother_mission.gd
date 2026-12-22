@@ -98,7 +98,7 @@ func test_jogar_o_lixo_e_contar_pra_mae_aumenta_a_paciencia():
 	await _close_dialog()
 	await _enter_house()
 	assert_eq(GameState.chore.state, ChoreQuest.REWARDED)
-	assert_almost_eq(GameState.patience.value, antes + 20.0, 1.0)
+	assert_almost_eq(GameState.patience.value, antes + GameState.BALANCE.chore_patience_reward, 1.0)
 	await _close_dialog()
 
 func test_depois_de_recompensada_a_mae_so_manda_brincar():
@@ -122,7 +122,7 @@ func test_atender_o_chamado_sobe_a_paciencia():
 	GameState.start_summons()
 	await _enter_house()
 	assert_false(GameState.summons.active)
-	assert_almost_eq(GameState.patience.value, antes + 10.0, 1.0)
+	assert_almost_eq(GameState.patience.value, antes + GameState.BALANCE.summons_obeyed_reward, 1.0)
 	assert_string_contains(_dialog_text(), "Demorou")
 	assert_false(street.get_node("HUD/CallCard").visible)
 	assert_true(street.get_node("HUD/InventoryBar").visible, "os itens voltam")
@@ -151,18 +151,17 @@ func test_antes_do_chamado_entrar_em_casa_nao_encerra_o_dia():
 	await _close_dialog()
 	assert_false(GameClock.day_over)
 
-func test_depois_do_chamado_das_18h_voltar_para_casa_encerra_o_dia_sem_falar_de_agua():
+func test_depois_do_chamado_das_18h_voltar_para_casa_comeca_a_rotina_da_noite_sem_falar_de_agua():
 	GameState.evening_called = true
 	await _enter_house()
 	assert_string_contains(_dialog_text(), "jantar")
 	assert_false(_dialog_text().contains("água"), "sem a mensagem de beber água")
-	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
+	assert_true(GameState.night.active, "a rotina da noite começou")
+	assert_eq(GameState.night.next_step(), &"jantar")
+	assert_false(GameClock.day_over, "o dia não acaba na hora: falta jantar, banho, dentes e reza")
 	await _close_dialog()
 	await wait_physics_frames(2)
-	assert_true(GameClock.day_over)
-	var screen: DayEndScreen = street.get_node("DayEndScreen")
-	assert_true(screen.visible)
-	assert_string_contains(screen.body_text, "quando a mãe chamou")
+	assert_false(GameClock.day_over)
 
 func test_o_dia_seguinte_preserva_moedas_colecionaveis_e_progresso():
 	GameState.inventory.add(&"moeda_100")

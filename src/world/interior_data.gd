@@ -17,6 +17,8 @@ var props: Array[Dictionary] = []
 ## Salas desenhadas numa imagem só (ex.: o quarto): fundo 480×270 sem tiles, retângulos sólidos e
 ## saídas laterais {rect, to, spawn}. Sem `exits`, a sala usa a saída de baixo para a rua.
 var backdrop := ""
+## A imagem do fundo é do tamanho da sala (192×136, p. ex.) e fica em (0,0) local, não na tela inteira.
+var backdrop_local := false
 var blocks: Array[Rect2] = []
 var exits: Array[Dictionary] = []
 
@@ -45,6 +47,7 @@ static func from_dict(raw: Dictionary) -> InteriorData:
 	d.tileset_path = raw.get("tileset", "")
 	d.grid = raw.get("grid", [])
 	d.backdrop = raw.get("backdrop", "")
+	d.backdrop_local = bool(raw.get("backdrop_local", false))
 	for b in raw.get("blocks", []):
 		d.blocks.append(_rect(b))
 	for e in raw.get("exits", []):

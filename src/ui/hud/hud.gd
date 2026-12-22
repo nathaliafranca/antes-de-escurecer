@@ -20,7 +20,7 @@ var mission_index := 0
 var mission_card: TextureRect
 var more_label: Label
 var step_label: Label
-## Títulos das outras missões (o cartão mostra só "M +N").
+## Títulos das outras missões (o cartão mostra só "J +N").
 var other_titles: Array[String] = []
 var patience_view: PatienceBar
 var energy_bar: EnergyBar
@@ -48,6 +48,7 @@ func _ready() -> void:
 	EventBus.day_started.connect(func(_d): _hide_call(); _on_time_changed(GameClock.model.whole_minutes()))
 	GameState.patience.changed.connect(_on_patience_changed)
 	GameState.inventory.changed.connect(_rebuild_inventory)
+	GameState.held_changed.connect(_rebuild_inventory)
 	GameState.inventory.changed.connect(_update_quest)
 	GameState.chinelo.state_changed.connect(func(_s): _update_quest())
 	GameState.shopping.state_changed.connect(func(_s): _update_quest())
@@ -162,7 +163,7 @@ func _update_quest() -> void:
 			other_titles.append(objectives[i]["title"])
 	if mission_card != null:
 		step_label.text = quest_label.text
-		more_label.text = "" if other_titles.is_empty() else "M +%d" % other_titles.size()
+		more_label.text = "" if other_titles.is_empty() else "J +%d" % other_titles.size()
 
 func _on_time_changed(minutes: int) -> void:
 	clock_label.text = "Dia %d  %s" % [GameState.day, ClockModel.format_minutes(minutes)]
@@ -194,6 +195,10 @@ func _make_slot(item_id: StringName, stacks: Dictionary) -> Control:
 	style.bg_color = Color(0.13, 0.09, 0.18, 0.85)
 	style.set_border_width_all(1)
 	style.border_color = Color(0.95, 0.75, 0.45, 0.8)
+	if item_id != &"" and item_id == GameState.held_item:
+		style.bg_color = Color(0.14, 0.43, 0.5, 0.95)             # o espaço escolhido (item na mão)
+		style.set_border_width_all(2)
+		style.border_color = Color("FFDA7B")
 	slot.add_theme_stylebox_override("panel", style)
 	if item_id != &"":
 		var data := ItemDB.find(item_id)

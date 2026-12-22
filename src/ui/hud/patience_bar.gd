@@ -23,11 +23,17 @@ func _draw() -> void:
 	draw_rect(Rect2(3, 3, 53, 11), NAVY)                # apaga o rótulo e o raio da energia
 	draw_string(FONT, Vector2(6, 12), "Mãe", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, CREAM)
 	var p := GameState.patience
-	var cells := ceili(p.ratio() * 10.0 - 0.0001) if p.value > 0.0 else 0
+	var exact := p.ratio() * 10.0
+	var cells := ceili(exact - 0.0001) if p.value > 0.0 else 0
+	var part := exact - floorf(exact)
 	var color := Color.WHITE
 	if p.value <= BALANCE.patience_low_threshold:
 		color = LOW
 	elif p.value <= BALANCE.patience_warn_threshold:
 		color = WARN
 	for i in cells:
-		draw_texture(DOT, Vector2(57 + 5 * i, 5), color)
+		if i == cells - 1 and part > 0.0001:
+			var w := maxi(1, roundi(DOT.get_width() * part))          # a última célula, parcial
+			draw_texture_rect_region(DOT, Rect2(57 + 5 * i, 5, w, DOT.get_height()), Rect2(0, 0, w, DOT.get_height()), color)
+		else:
+			draw_texture(DOT, Vector2(57 + 5 * i, 5), color)

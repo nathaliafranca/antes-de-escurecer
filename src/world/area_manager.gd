@@ -60,8 +60,8 @@ func go_to(area_id: StringName) -> void:
 func return_to_street() -> void:
 	if busy or current == STREET:
 		return
-	if GameState.morning.is_active() and current == &"casa":
-		EventBus.exit_blocked.emit()      # primeiro o café da manhã
+	if (GameState.morning.is_active() or GameState.night.active) and current == &"casa":
+		EventBus.exit_blocked.emit()      # de manhã: primeiro a higiene e o café; à noite: não volta mais à rua
 		return
 	busy = true
 	_freeze(true)
@@ -161,7 +161,7 @@ func _on_day_started(day: int) -> void:
 	if busy:
 		return
 	# todo novo dia começa em casa, no quarto (o primeiro dia é da primeira manhã guiada)
-	if GameSettings.start_day_at_home and day > 1 and not GameState.morning.is_active():
+	if GameSettings.start_day_at_home and day > 1:
 		_wake_at_home()
 		return
 	if current != STREET and not busy:

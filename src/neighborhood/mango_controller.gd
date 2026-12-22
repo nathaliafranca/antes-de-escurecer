@@ -133,7 +133,7 @@ func _harvest(id: StringName) -> void:
 		m.harvest(id, GameState.day, minutes)
 		GameState.save_progress()
 		_refresh_canopy(id)
-		EventBus.dialog_requested.emit(PackedStringArray(["Você colheu uma manga madura! Tá na mochila (B)."]))
+		EventBus.dialog_requested.emit(PackedStringArray(["Você colheu uma manga madura! Tá na mochila (M)."]))
 	else:
 		_refresh_canopy(id)
 

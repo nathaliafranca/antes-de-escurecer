@@ -198,7 +198,7 @@ func test_os_objetos_com_texto_os_dois_personagens_e_os_dois_novos_tem_interacao
 		ids.append(String(c.data.id))
 	ids.sort()
 	assert_eq(ids, ["casa:avo", "casa:cadeira_cafe", "casa:filtro_barro", "casa:fogao", "casa:geladeira", "casa:mae",
-			"casa:mesa_cafe", "casa:pia", "casa:porta_quarto", "casa:radio_relogio", "casa:sofa", "casa:telefone",
+			"casa:mesa_cafe", "casa:pia", "casa:porta_banheiro", "casa:porta_quarto", "casa:radio_relogio", "casa:sofa", "casa:telefone",
 			"casa:tv", "casa:vaso", "casa:ventilador"])
 	for c in manager.interior.objects.get_children():
 		assert_eq(c.data.visual_rect.size, Vector2.ZERO, "sem retângulo provisório")
@@ -318,7 +318,7 @@ func test_mae_reconhece_o_lixo_na_conversa_sem_precisar_sair_e_entrar():
 	await _stand_at(_object("mae").position + Vector2(-24, 8))
 	await _press_interact()
 	assert_eq(GameState.chore.state, ChoreQuest.REWARDED)
-	assert_almost_eq(GameState.patience.value, antes + 20.0, 1.0)
+	assert_almost_eq(GameState.patience.value, antes + GameState.BALANCE.chore_patience_reward, 1.0)
 
 func test_logica_da_mae_roda_uma_vez_por_entrada():
 	GameState.start_summons()
@@ -347,15 +347,15 @@ func test_dialogo_dentro_de_casa_pausa_o_relogio_e_prende_o_jogador():
 
 # --- fim de dia dentro de casa ---
 
-func test_chamado_das_18h_o_dia_acaba_dentro_e_o_novo_dia_comeca_na_rua():
+func test_chamado_das_18h_comeca_a_rotina_da_noite_e_o_novo_dia_comeca_na_rua():
 	GameState.evening_called = true
 	await _enter_house()
 	assert_string_contains(_box().text_flat, "jantar")
-	assert_false(GameClock.day_over, "o dia só acaba depois da fala")
+	assert_false(GameClock.day_over, "o dia não acaba com a fala")
 	await _close_dialog()
 	await wait_physics_frames(2)
-	assert_true(GameClock.day_over)
-	assert_eq(manager.current, &"casa", "o dia acabou com o jogador em casa")
+	assert_true(GameState.night.active, "começa a rotina da noite")
+	assert_eq(manager.current, &"casa")
 	GameState.inventory.add(&"prego")
 	GameState.start_new_day()
 	await wait_physics_frames(3)

@@ -106,7 +106,7 @@ func confirm() -> void:
 		EventBus.sfx_requested.emit(&"sfx_compra")
 		close()
 		EventBus.dialog_requested.emit(PackedStringArray(["\"Aqui está seu picolé de limão. Geladinho!\"",
-				"Você comprou um picolé por %s. Tá na mochila (B)." % Money.format(price())]))
+				"Você comprou um picolé por %s. Tá na mochila (M)." % Money.format(price())]))
 	elif res["reason"] == "faltam":
 		message = "Faltam %s." % Money.format(res["missing"])
 	else:

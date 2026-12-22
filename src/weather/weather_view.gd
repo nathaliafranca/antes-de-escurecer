@@ -356,16 +356,22 @@ class _RainGlass extends Node2D:
 		_t += delta
 		queue_redraw()
 
-	## Cada janela usa a faixa de vidro com chuva do seu tamanho (fx_vidro_LxA.png, 8 quadros a 8/s).
+	## As três faixas de vidro com chuva (PR #89: já incluem o fundo da janela; 8 quadros a 8/s). As
+	## texturas ficam em constantes (referência forte), nunca carregadas dentro de _draw: era a causa do
+	## quadrado branco quando o recurso ainda não estava pronto.
+	const GLASS := {
+		Vector2i(48, 28): preload("res://assets/fx/pracinha/fx_janela_48x28.png"),
+		Vector2i(50, 28): preload("res://assets/fx/pracinha/fx_janela_50x28.png"),
+		Vector2i(48, 38): preload("res://assets/fx/pracinha/fx_janela_48x38.png"),
+	}
+
 	func _draw() -> void:
 		if model == null or model.intensity <= 0.05:
 			return
 		var frame := int(_t * 8.0) % 8
 		for r in rects:
-			var path := "res://assets/fx/rotinas/fx_vidro_%dx%d.png" % [int(r.size.x), int(r.size.y)]
-			if ResourceLoader.exists(path):
-				var tex: Texture2D = load(path)
-				var w := int(r.size.x)
-				draw_texture_rect_region(tex, r, Rect2(frame * w, 0, w, int(r.size.y)), Color(1, 1, 1, model.intensity))
-			else:
-				draw_rect(r, Color(0.43, 0.5, 0.6, 0.75 * model.intensity))
+			var key := Vector2i(int(r.size.x), int(r.size.y))
+			var tex: Texture2D = GLASS.get(key)
+			if tex == null:
+				continue                  # janela sem arte própria: não desenha nada (nunca um bloco sólido)
+			draw_texture_rect_region(tex, r, Rect2(frame * key.x, 0, key.x, key.y), Color(1, 1, 1, clampf(model.intensity, 0.0, 1.0)))
