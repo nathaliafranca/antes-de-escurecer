@@ -46,6 +46,7 @@ Prioridade: **P0** MVP · **P1** logo após · **P2** depois · **P3** futuro.
 | Casa da família | telhado de cerâmica, portão, grade, garagem simples | P0 |
 | Mercearia / "venda" | toldo, placa pintada à mão, caixotes na frente | P0 |
 | Casa do vizinho | muro com portão, quintal visível | P0 |
+| [Natal de 2005](../art_source/natal/integracao.md) | 19 faixas de arte e gravação própria de Jingle Bells (James Lord Pierpont, domínio público), arranjo eletrônico por código, licença do projeto para arte e gravação, 21/12/2026 | P1 |
 | Casa da avó | varanda, plantas, cadeira de balanço | P1 |
 | Padaria | vitrine, placa | P1 |
 | Lan house | placa neon, janela com monitores | P2 |
