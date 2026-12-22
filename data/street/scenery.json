@@ -1329,43 +1329,6 @@
    "cell": null
   },
   {
-   "id": "prop_varal_0",
-   "asset": "prop_varal",
-   "texture": "res://assets/sprites/props/rua/prop_varal.png",
-   "layer": "entities",
-   "base": [
-    380,
-    348
-   ],
-   "canvas": [
-    72,
-    34
-   ],
-   "origin": "bottom_center",
-   "footprint": null,
-   "overhead": null,
-   "supports": [
-    [
-     345,
-     344,
-     3,
-     4
-    ],
-    [
-     412,
-     344,
-     3,
-     4
-    ]
-   ],
-   "shadow": null,
-   "symbol": null,
-   "interaction_center": null,
-   "hide_on_pickup": false,
-   "replace": null,
-   "cell": null
-  },
-  {
    "id": "prop_bola_rua_0",
    "asset": "prop_bola_rua",
    "texture": "res://assets/sprites/props/rua/prop_bola_rua.png",

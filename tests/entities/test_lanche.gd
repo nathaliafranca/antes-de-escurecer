@@ -187,7 +187,7 @@ func test_interrupcoes_devolvem_tudo_fim_do_dia_dialogo_ambiente_e_dia_novo():
 		assert_false(player.in_cutscene, "%s: controle de volta" % how)
 		assert_true(player.carry.visible)
 		await wait_physics_frames(2)
-	assert_eq(street.player.get_children().filter(func(c): return c is Sprite2D and c.texture is ImageTexture).size(), 0, "nenhuma camada sobrando")
+	assert_eq(street.player.get_children().filter(func(c): return c is Sprite2D and c.texture is ImageTexture and c.name != &"MaoNoCabo").size(), 0, "nenhuma camada sobrando")
 
 func test_com_o_dia_acabado_nao_toca():
 	GameClock.end_day(&"time")

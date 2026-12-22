@@ -32,6 +32,12 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+## Objetos do layout do Codex que a engenharia tira do jogo (id gerado → motivo). O layout em art_source não é editado.
+REMOVED = {
+    "prop_varal_0": "PR #89: o varal de baixo dá lugar à pracinha (o varal da vizinha é outro e fica)",
+}
+
+
 def build() -> str:
     layout = load(LAYOUT)
     files = {name: ROOT / rel for name, rel in layout["files"].items()}
@@ -44,6 +50,8 @@ def build() -> str:
         side = load(png.with_suffix(".json"))
         n = counts.get(asset, 0)
         counts[asset] = n + 1
+        if f"{asset}_{n}" in REMOVED:
+            continue
         entry = {
             "id": f"{asset}_{n}",
             "asset": asset,

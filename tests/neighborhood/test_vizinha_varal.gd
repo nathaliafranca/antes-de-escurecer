@@ -39,12 +39,12 @@ func _advance(seconds: float) -> float:
 		t += 1.0 / 30.0
 	return biggest
 
-func test_o_varal_fica_ao_lado_da_casa_dela_e_o_do_quintal_continua():
+func test_o_varal_da_vizinha_fica_ao_lado_da_casa_dela_e_o_de_baixo_deu_lugar_a_pracinha():
 	assert_eq(NeighborhoodController.VARAL_AT, Vector2(503, 110))
 	assert_eq(nb._varal.position.x, 503.0)
 	assert_true(nb._varal.visible)
 	assert_false(nb._varal_rain.visible, "tempo seco: o varal ao vento")
-	assert_not_null(street.find_child("prop_varal_0", true, false), "o varal estático do quintal não foi tocado")
+	assert_null(street.find_child("prop_varal_0", true, false), "o varal de baixo saiu para a pracinha (PR #89)")
 
 func test_com_tempo_seco_ela_varre_e_fica_no_lugar():
 	assert_eq(nb.neighbor_state, NeighborRoutine.SWEEPING)
