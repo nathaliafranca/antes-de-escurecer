@@ -15,6 +15,8 @@ const TEX_SPREAD: Texture2D = preload("res://assets/sprites/props/cafe/prop_cafe
 const TEX_WINDOW_OPEN: Texture2D = preload("res://assets/sprites/props/cafe/prop_janela_aberta.png")
 const TEX_WINDOW_SHUT: Texture2D = preload("res://assets/sprites/props/cafe/prop_janela_fechada.png")
 const TEX_AVO_SITTING: Texture2D = preload("res://assets/sprites/npcs/cafe/npc_avo_cafe_sentada.png")
+const TEX_DOOR_BEDROOM: Texture2D = preload("res://assets/placeholder/porta_quarto_casa.png")
+const TEX_DOOR_BATH: Texture2D = preload("res://assets/placeholder/porta_banheiro_casa.png")
 const CLIPS: ClipSet = preload("res://data/character/player_clips.tres")
 
 const TABLE_BASE := Vector2(278, 134)
@@ -130,6 +132,8 @@ func _build_kitchen() -> void:
 	_interior.add_interaction(&"cadeira_cafe", Rect2(256, 158, 24, 12), "Sentar pra tomar café")
 	_interior.add_interaction(&"porta_quarto", Rect2(4, 106, 14, 34), "Ir para o quarto")
 	_interior.add_interaction(&"porta_banheiro", Rect2(4, 146, 14, 34), "Ir ao banheiro")
+	_door(TEX_DOOR_BEDROOM, Vector2(-1, 107), "porta_quarto_visual")
+	_door(TEX_DOOR_BATH, Vector2(-1, 147), "porta_banheiro_visual")
 	if GameState.morning.is_active():
 		# só nesta manhã: a mãe ao fogão e a vó sentada à esquerda (os mesmos personagens, sem duplicar)
 		var mae := _interior.npc(&"mae")
@@ -145,6 +149,21 @@ func _build_kitchen() -> void:
 		var mom_talk := _interior.objects.get_node_or_null("casa_mae") as Node2D
 		if mom_talk != null:
 			mom_talk.position = MOTHER_AT_STOVE + Vector2(0, -14)
+
+## A porta desenhada na parede da esquerda (placeholder da engenharia; a arte final é pedido ao Codex). Ordena logo
+## depois do fundo, então nada que anda ou fica no chão é coberto por ela.
+func _door(texture: Texture2D, top_left: Vector2, node_name: String) -> void:
+	var old := _interior.entities.get_node_or_null(node_name)
+	if old != null:
+		old.free()
+	var door := Sprite2D.new()
+	door.name = node_name
+	door.texture = texture
+	door.centered = false
+	door.position = Vector2(top_left.x, 0.0)
+	door.offset = Vector2(0, top_left.y)
+	door.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_interior.entities.add_child(door)
 
 func _prop(parent: Node2D, texture: Texture2D, base: Vector2, canvas: Vector2, footprint: Rect2) -> Sprite2D:
 	var s := Sprite2D.new()

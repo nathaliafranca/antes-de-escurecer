@@ -352,3 +352,17 @@ func test_continuar_no_meio_da_rotina_da_manha_mantem_os_passos():
 	GameState.import_progress(data)
 	assert_eq(GameState.morning.next_hygiene(), &"toalha")
 	assert_eq(GameState.morning.stage, MorningState.WOKE)
+
+func test_a_porta_do_banheiro_e_a_do_quarto_aparecem_desenhadas_na_parede_da_casa():
+	manager.switch_room(&"casa", Vector2(176, 150))
+	await _wait_until(func(): return manager.current == &"casa" and not manager.busy)
+	await wait_physics_frames(3)
+	var e := manager.interior.entities
+	var bath := e.get_node_or_null("porta_banheiro_visual") as Sprite2D
+	var room := e.get_node_or_null("porta_quarto_visual") as Sprite2D
+	assert_not_null(bath, "porta do banheiro visível")
+	assert_not_null(room, "porta do quarto visível")
+	var area := manager.interior.objects.get_node("casa_porta_banheiro") as Node2D
+	var top := bath.offset.y
+	assert_true(area.position.y >= top and area.position.y <= top + bath.texture.get_height(), "o aviso 'Ir ao banheiro' fica na porta")
+	assert_eq(e.get_children().filter(func(c): return c.name == &"porta_banheiro_visual").size(), 1, "sem duplicar ao voltar")
