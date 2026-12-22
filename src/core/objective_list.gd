@@ -40,6 +40,20 @@ static func active(chinelo: ChineloQuest, chore: ChoreQuest, inventory: Inventor
 					"step": "Comprar na Venda Sol (L: lista)"})
 			ShoppingMission.PURCHASED:
 				out.append({"id": &"compras", "priority": 1, "title": "Compras da Vó", "step": "Levar as compras e o troco pra vó"})
+	var tree := GameState.christmas
+	if tree != null:
+		match tree.quest:
+			ChristmasState.ASKED:
+				out.append({"id": &"arvore", "priority": 1, "title": "A árvore de Natal", "step": "Pegar a caixa em cima do guarda-roupa"})
+			ChristmasState.HAS_BOX:
+				out.append({"id": &"arvore", "priority": 1, "title": "A árvore de Natal", "step": "Levar a caixa até a sala"})
+			ChristmasState.IN_ROOM:
+				out.append({"id": &"arvore", "priority": 1, "title": "A árvore de Natal", "step": "Montar a árvore na sala"})
+		match GameState.christmas_shop.state:
+			ChristmasShopping.ASKED:
+				out.append({"id": &"ceia", "priority": 1, "title": "Compras da ceia", "step": "Comprar na Venda Sol (L: lista)"})
+			ChristmasShopping.PURCHASED:
+				out.append({"id": &"ceia", "priority": 1, "title": "Compras da ceia", "step": "Levar a sacolinha e o troco pra mãe"})
 	out.sort_custom(func(a, b): return int(a.get("priority", 9)) < int(b.get("priority", 9)))
 	return out
 

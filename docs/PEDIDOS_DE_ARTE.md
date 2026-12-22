@@ -108,3 +108,9 @@ Feitos por mim por código, só para não travar (o Codex pode refinar/substitui
 ## Sobras da rodada do lanche (PR #86): áudio e arte
 **Sons que faltam** (hoje só há o estouro do chiclete com o som de bolha, o plim da moeda e o canto provisório do pardal): mastigar e lamber (picolé, geladinho, pirulito, paçoca, salgadinho, pão), o gole de água e de achocolatado, o crocante da manga, o ronronar do gato, o piado dos pintinhos e o bater de asas do pardal.
 **Arte:** (1) as flores onde as borboletas rodam não têm lugar marcado no cenário: usei três pontos do gramado (346,256), (88,262) e (560,258); se houver flores desenhadas, me diga onde. (2) O gesto da moeda tem só quatro quadros; um quadro de "olhar a moeda" antes de levantá-la ajudaria. (3) O gato no muro tem 4 quadros de cochilo; um quadro de "acorda e olha para a criança" quando ela passa por perto daria vida.
+
+## Natal de 2005 — pendências para o Codex
+- Ícone de 16×16 da caixa de enfeites para a mochila (hoje um placeholder reduzido de `fx_caixa_natal`, em `assets/placeholder/item_caixa_natal.png`) e, se possível, a caixa na mão da criança (carry de 10×12).
+- Vitrine de produtos de dezembro (panetone, chocotone, bombons, papel de presente) dentro da Venda Sol: a faixa `fx_produtos_ceia` já existe, falta o posicionamento nas prateleiras.
+- Presentes: hoje aparecem em três recortes da mesma imagem; se quiserem, uma folha com os presentes separados.
+- Conferir a posição dos pisca-piscas das fachadas à noite com a luz real do jogo (o protótipo usa uma simulação).

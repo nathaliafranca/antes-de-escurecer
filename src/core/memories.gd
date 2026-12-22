@@ -25,6 +25,8 @@ const TITLES := {
 	&"album_pagina_2": "Álbum: página da hora de brincar",
 	&"album_pagina_3": "Álbum: página dos doces da venda",
 	&"album_completo": "O álbum de férias completo!",
+	&"natal_arvore": "A árvore de Natal da sala",
+	&"natal_compras": "Compras da ceia com a mãe",
 }
 
 ## Os títulos das lembranças já vividas, na ordem em que aconteceram.
