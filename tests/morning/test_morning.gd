@@ -105,7 +105,7 @@ func test_janela_abre_e_fecha_e_brinquedos_nao_sao_coletados():
 	assert_false(ctl._window_open)
 	await _close_dialog()
 	var before := GameState.inventory.items()
-	EventBus.interaction_performed.emit(&"quarto:brinquedos")
+	EventBus.interaction_performed.emit(&"quarto:estante")
 	await _close_dialog()
 	assert_eq(GameState.inventory.items(), before)
 

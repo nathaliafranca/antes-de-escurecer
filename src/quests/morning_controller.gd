@@ -90,8 +90,7 @@ func _build_bedroom() -> void:
 	e.add_child(_window)
 	_set_window(_window_open)
 	_interior.add_interaction(&"janela", Rect2(108, 48, 44, 12), "Abrir a janela")
-	_interior.add_interaction(&"brinquedos", Rect2(186, 172, 56, 12), "Olhar os brinquedos")
-	_interior.add_interaction(&"estante", Rect2(14, 178, 60, 10), "Olhar a estante")
+	_interior.add_interaction(&"estante", Rect2(76, 150, 12, 24), "Olhar a estante")
 
 ## Cena de acordar: o pensamento do protagonista e a mãe chamando para o café. Depois, controle livre.
 func _wake_up() -> void:
@@ -176,9 +175,6 @@ func _on_interaction(id: StringName) -> void:
 			_set_window(not _window_open)
 			_narrate(["Entrou um ventinho gostoso. Dá pra ouvir a rua acordando."] if _window_open \
 					else ["Fechei a janela. A luz passa só pela cortina."])
-		&"quarto:brinquedos":
-			_narrate(["O urso de pelúcia e o carrinho de lata. Os tesouros ficam aí, de guarda.",
-					"(Dá pra olhar, mas não precisa carregar nada agora.)"])
 		&"quarto:estante":
 			_narrate(["Gibis, um dicionário e o livro de contos que a vó empresta."])
 		&"casa:porta_quarto":
